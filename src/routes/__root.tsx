@@ -17,21 +17,22 @@ const jsonLd = {
       url: 'https://billingsbuilds.com',
       email: 'dbillings100@gmail.com',
       description:
-        'Freelance full-stack development: web applications, APIs, and mobile apps built with React, Node.js, and React Native.',
+        'Hand-built websites, Google and AI search optimization, digital advertising, and website hosting for small businesses.',
       founder: {
         '@type': 'Person',
         name: 'David Billings',
         email: 'dbillings100@gmail.com',
-        jobTitle: 'Full-Stack Developer',
+        jobTitle: 'Founder',
       },
       knowsAbout: [
-        'React',
-        'Next.js',
-        'Node.js',
-        'TypeScript',
-        'React Native',
-        'GraphQL',
-        'Full-Stack Web Development',
+        'Web Design',
+        'Website Development',
+        'Search Engine Optimization',
+        'Local SEO',
+        'AI Search Optimization',
+        'Google Ads',
+        'Meta Ads',
+        'Website Hosting',
       ],
       areaServed: 'Worldwide',
       priceRange: '$$$',
@@ -41,7 +42,7 @@ const jsonLd = {
       '@id': 'https://billingsbuilds.com/#website',
       url: 'https://billingsbuilds.com',
       name: 'Billings Builds',
-      description: 'High quality digital products fast',
+      description: 'Websites, SEO & ads for small businesses',
       publisher: { '@id': 'https://billingsbuilds.com/#business' },
     },
   ],
@@ -61,7 +62,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     links: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
   }),
   component: () => (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="grain min-h-screen bg-background text-foreground">
       <HeadContent />
       <Navbar />
       <Outlet />

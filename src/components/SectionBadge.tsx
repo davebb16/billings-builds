@@ -8,7 +8,7 @@ export function SectionBadge({ className, ...props }: SectionBadgeProps) {
   return (
     <Badge
       variant="outline"
-      className={cn('border-white/10 text-zinc-500 bg-transparent mb-4', className)}
+      className={cn('mb-5 border-0 bg-transparent px-0 text-xs font-semibold uppercase tracking-[0.2em] text-red-500', className)}
       {...props}
     />
   )

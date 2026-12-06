@@ -3,9 +3,10 @@ import { createRoot } from 'react-dom/client'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { TanStackRouterDevtools } from '@tanstack/router-devtools'
-import '@fontsource-variable/inter'
 
 import { routeTree } from './routeTree.gen'
+import { NotFound } from '@/components/NotFound'
+import { initAnalytics } from '@/lib/analytics'
 import './App.css'
 
 const queryClient = new QueryClient({
@@ -20,8 +21,11 @@ const queryClient = new QueryClient({
 const router = createRouter({
   routeTree,
   defaultPreload: 'intent',
+  defaultNotFoundComponent: NotFound,
   context: { queryClient },
 })
+
+initAnalytics()
 
 declare module '@tanstack/react-router' {
   interface Register {

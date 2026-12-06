@@ -60,7 +60,7 @@ const DATA_CATEGORIES = [
   {
     label: 'F. Internet or other similar network activity',
     examples: 'Browsing history, search history, online behavior, interest data, and interactions with our and other websites, applications, systems, and advertisements',
-    collected: false,
+    collected: true,
   },
   {
     label: 'G. Geolocation data',
@@ -105,7 +105,7 @@ function PrivacyPolicyPage() {
             <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-4">
               Privacy Policy
             </h1>
-            <p className="text-zinc-500 text-sm">Last updated May 27, 2026</p>
+            <p className="text-zinc-500 text-sm">Last updated December 6, 2026</p>
           </div>
 
           <div className="space-y-8">
@@ -166,13 +166,14 @@ function PrivacyPolicyPage() {
                   We do not collect any information from third parties.
                 </SummaryPoint>
                 <SummaryPoint label="How do we process your information?">
-                  We process your information solely to respond to your project inquiries and
-                  communicate with you about potential or ongoing engagements.
+                  We process your information to respond to your inquiries, communicate with you
+                  about potential or ongoing engagements, and understand how visitors use our
+                  website so we can improve it.
                 </SummaryPoint>
                 <SummaryPoint label="In what situations and with which parties do we share personal information?">
-                  We share your information with EmailJS to deliver contact form submissions to us,
-                  and may share it in connection with a business transfer. We do not sell your data.
-                  Learn more in Section 3.
+                  We share your information with EmailJS to deliver contact form submissions to us
+                  and with Google Analytics to measure website usage, and may share it in connection
+                  with a business transfer. We do not sell your data. Learn more in Section 3.
                 </SummaryPoint>
                 <SummaryPoint label="How do we keep your information safe?">
                   We have adequate organizational and technical processes in place to protect your
@@ -240,6 +241,36 @@ function PrivacyPolicyPage() {
                   Please ensure the information you provide is accurate so we can respond to your
                   inquiry effectively.
                 </p>
+
+                <div className="mt-8">
+                  <Eyebrow>Information automatically collected</Eyebrow>
+                </div>
+                <p className="mt-2">
+                  <em>
+                    In Short: When you visit our website, Google Analytics automatically collects
+                    some information about your device and how you use the site.
+                  </em>
+                </p>
+                <p className="mt-3">
+                  We use Google Analytics to understand how visitors find and use our website.
+                  Google Analytics uses cookies and similar technologies to collect information
+                  such as:
+                </p>
+                <ul className="mt-3 space-y-2">
+                  <BulletItem>Pages you view and how long you stay on them</BulletItem>
+                  <BulletItem>How you arrived at our website (for example, a search engine or another website)</BulletItem>
+                  <BulletItem>Device, browser, and operating system type, and screen size</BulletItem>
+                  <BulletItem>Approximate location (city, region, and country), derived from your IP address</BulletItem>
+                  <BulletItem>
+                    Interactions such as clicks on our buttons and email links, and whether a
+                    contact form was submitted
+                  </BulletItem>
+                </ul>
+                <p className="mt-3">
+                  When you submit our contact form, we record that a submission happened along with
+                  the service and budget range you selected. We do not send your name, email
+                  address, phone number, or message to Google Analytics.
+                </p>
               </Section>
 
               <Divider />
@@ -248,12 +279,13 @@ function PrivacyPolicyPage() {
               <Section id="process" title="2. How Do We Process Your Information?">
                 <p>
                   <em>
-                    In Short: We process your information solely to respond to your project
-                    inquiries and communicate with you about potential or ongoing engagements.
+                    In Short: We process your information to respond to your inquiries,
+                    communicate with you about potential or ongoing engagements, and improve our
+                    website.
                   </em>
                 </p>
                 <p className="mt-3">
-                  We process your personal information for the following reason:
+                  We process your personal information for the following reasons:
                 </p>
                 <ul className="mt-3 space-y-2">
                   <BulletItem>
@@ -262,10 +294,16 @@ function PrivacyPolicyPage() {
                     evaluate your project, respond to your message, and communicate with you
                     about scope, pricing, and next steps.
                   </BulletItem>
+                  <BulletItem>
+                    <strong className="text-zinc-300">To understand and improve our website.</strong>{' '}
+                    We use aggregated Google Analytics data to see which pages are visited, how
+                    people find us, and which parts of the site lead to inquiries.
+                  </BulletItem>
                 </ul>
                 <p className="mt-3">
-                  We do not use your information for advertising, analytics, fraud scoring, or
-                  any purpose beyond direct communication related to your inquiry.
+                  We do not use your information for targeted advertising, fraud scoring, or
+                  profiling, and we do not combine analytics data with the details you submit
+                  through our contact form.
                 </p>
               </Section>
 
@@ -276,8 +314,8 @@ function PrivacyPolicyPage() {
                 <p>
                   <em>
                     In Short: We share your information with EmailJS to deliver your form
-                    submission to us, and may share it in the event of a business transfer.
-                    We do not sell your data.
+                    submission to us and with Google Analytics to measure website usage, and may
+                    share it in the event of a business transfer. We do not sell your data.
                   </em>
                 </p>
                 <p className="mt-3">
@@ -308,6 +346,30 @@ function PrivacyPolicyPage() {
                     </a>
                     . We do not authorize EmailJS to use your data for any purpose other than
                     delivering your message to us.
+                  </BulletItem>
+                  <BulletItem>
+                    <strong className="text-zinc-300">Service Providers — Google Analytics.</strong>{' '}
+                    Information collected automatically when you visit our website (see Section 1)
+                    is processed by Google LLC through Google Analytics. You can learn more about{' '}
+                    <a
+                      href="https://policies.google.com/technologies/partner-sites"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-red-400 hover:text-red-300 transition-colors"
+                    >
+                      how Google uses information from sites that use its services
+                    </a>
+                    . You can prevent Google Analytics from collecting your data by blocking cookies
+                    in your browser or by installing the{' '}
+                    <a
+                      href="https://tools.google.com/dlpage/gaoptout"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-red-400 hover:text-red-300 transition-colors"
+                    >
+                      Google Analytics Opt-out Browser Add-on
+                    </a>
+                    .
                   </BulletItem>
                   <BulletItem>
                     <strong className="text-zinc-300">Business Transfers.</strong> We may share or
@@ -414,7 +476,8 @@ function PrivacyPolicyPage() {
                 <p className="mt-3">
                   <strong className="text-zinc-300">Legal basis for processing:</strong> We process
                   your personal information on the basis of <em>legitimate interest</em> — specifically,
-                  our legitimate interest in responding to your project inquiry. You may object to
+                  our legitimate interest in responding to your project inquiry and in understanding
+                  how our website is used. You may object to
                   this processing at any time by contacting us, in which case we will cease
                   processing your information for that purpose.
                 </p>
@@ -500,7 +563,7 @@ function PrivacyPolicyPage() {
                           <td className="p-3 text-zinc-400 align-top">{label}</td>
                           <td className="p-3 text-zinc-500 align-top">{examples}</td>
                           <td className="p-3 align-top">
-                            <span className={collected ? 'text-yellow-500' : 'text-zinc-600'}>
+                            <span className={collected ? 'text-red-400' : 'text-zinc-600'}>
                               {collected ? 'YES' : 'NO'}
                             </span>
                           </td>

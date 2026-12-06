@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { Mail } from 'lucide-react'
 import { Signature } from '@/components/Signature'
+import { trackEmailClick } from '@/lib/analytics'
 
 function GithubIcon({ className }: { className?: string }) {
   return (
@@ -37,11 +38,15 @@ export function Footer() {
             <Link to="/" className="hover:text-white transition-colors cursor-pointer">
               Home
             </Link>
+            <Link to="/about" className="hover:text-white transition-colors cursor-pointer">
+              About
+            </Link>
             <Link to="/contact" className="hover:text-white transition-colors cursor-pointer">
               Contact
             </Link>
             <a
               href="mailto:dbillings100@gmail.com"
+              onClick={() => trackEmailClick('footer')}
               className="hover:text-white transition-colors cursor-pointer"
             >
               dbillings100@gmail.com
@@ -57,6 +62,7 @@ export function Footer() {
                 aria-label={label}
                 target={href.startsWith('mailto') ? undefined : '_blank'}
                 rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+                onClick={href.startsWith('mailto') ? () => trackEmailClick('footer') : undefined}
                 className="h-8 w-8 rounded-lg border border-white/10 flex items-center justify-center text-zinc-500 hover:text-red-500 hover:border-red-500/30 transition-all duration-200 cursor-pointer"
               >
                 <Icon className="h-4 w-4" />

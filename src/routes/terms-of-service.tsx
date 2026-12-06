@@ -6,7 +6,7 @@ export const Route = createFileRoute('/terms-of-service')({
       { title: 'Terms of Service | Billings Builds' },
       {
         name: 'description',
-        content: 'Terms of Service for Billings Builds LLC — the terms that govern freelance project engagements.',
+        content: 'Terms of Service for Billings Builds LLC — the terms that govern client engagements.',
       },
       { name: 'robots', content: 'noindex, follow' },
     ],
@@ -35,7 +35,7 @@ function TermsOfServicePage() {
             {/* 1 */}
             <Section title="1. Agreement">
               <p>
-                These Terms of Service ("Terms") govern all freelance services provided by Billings
+                These Terms of Service ("Terms") govern all services provided by Billings
                 Builds LLC ("we," "us," or "Contractor") to clients ("you" or "Client"). By
                 engaging our services — whether by accepting a project proposal, signing a contract,
                 or making a payment — you agree to these Terms.
@@ -64,8 +64,9 @@ function TermsOfServicePage() {
             {/* 3 */}
             <Section title="3. Services">
               <p>
-                Billings Builds LLC provides freelance software development services including web
-                applications, mobile apps, APIs, and technical consulting. The specific scope,
+                Billings Builds LLC provides website design and development, search engine
+                optimization, digital advertising management, website hosting and maintenance, and
+                related marketing services. The specific scope,
                 deliverables, and timeline for each engagement are defined in a written project
                 proposal or statement of work ("Proposal") provided prior to project start.
               </p>

@@ -15,6 +15,7 @@ import {
   AlertCircle,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { trackEvent } from '@/lib/analytics'
 import { CtaButton } from '@/components/CtaButton'
 import { SectionBadge } from '@/components/SectionBadge'
 import { Input } from '@/components/ui/input'
@@ -38,26 +39,26 @@ import {
 export const Route = createFileRoute('/contact')({
   head: () => ({
     meta: [
-      { title: 'Start a Project | Billings Builds' },
+      { title: 'Free Marketing Audit | Billings Builds' },
       {
         name: 'description',
         content:
-          'Get in touch with Billings Builds. Start your web, mobile, or API project with senior-level craft and fast turnaround. Response within 24 hours.',
+          'Get a free audit of your website, Google presence, and ads from Billings Builds. Tell us about your business and we respond within 24 hours.',
       },
       { property: 'og:type', content: 'website' },
-      { property: 'og:title', content: 'Start a Project | Billings Builds' },
+      { property: 'og:title', content: 'Free Marketing Audit | Billings Builds' },
       {
         property: 'og:description',
         content:
-          'Get in touch with Billings Builds. Start your web, mobile, or API project with senior-level craft and fast turnaround. Response within 24 hours.',
+          'Get a free audit of your website, Google presence, and ads from Billings Builds. Tell us about your business and we respond within 24 hours.',
       },
       { property: 'og:url', content: 'https://billingsbuilds.com/contact' },
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'Start a Project | Billings Builds' },
+      { name: 'twitter:title', content: 'Free Marketing Audit | Billings Builds' },
       {
         name: 'twitter:description',
         content:
-          'Get in touch with Billings Builds. Start your web, mobile, or API project with senior-level craft and fast turnaround.',
+          'Get a free audit of your website, Google presence, and ads from Billings Builds.',
       },
     ],
     links: [{ rel: 'canonical', href: 'https://billingsbuilds.com/contact' }],
@@ -80,7 +81,7 @@ const contactSchema = z.object({
   lastName: z.string().min(1, 'Last name is required'),
   email: z.string().email('Please enter a valid email address'),
   phone: z.string().optional(),
-  projectType: z.string().min(1, 'Please select a project type'),
+  projectType: z.string().min(1, 'Please select what you need help with'),
   budget: z.string().min(1, 'Please select a budget range'),
   message: z.string().min(20, 'Please describe your project in at least 20 characters'),
 })
@@ -105,17 +106,18 @@ const contactInfo = [
   {
     icon: MessageSquare,
     label: 'Preferred Contact',
-    value: 'Email or the form →',
+    value: 'Email or the form',
     href: null,
   },
 ]
 
 const projectTypes = [
-  { value: 'web-app', label: 'Web Application' },
-  { value: 'mobile-app', label: 'Mobile App' },
-  { value: 'api', label: 'API / Backend' },
-  { value: 'ui-ux', label: 'UI/UX Engineering' },
-  { value: 'consulting', label: 'Technical Consulting' },
+  { value: 'audit', label: 'Free Marketing Audit' },
+  { value: 'new-website', label: 'New Website' },
+  { value: 'redesign', label: 'Website Redesign' },
+  { value: 'seo', label: 'SEO & AI Search' },
+  { value: 'ads', label: 'Google or Meta Ads' },
+  { value: 'hosting', label: 'Hosting & Care' },
   { value: 'other', label: 'Something Else' },
 ]
 
@@ -164,7 +166,14 @@ function ContactForm() {
 
   const mutation = useMutation({
     mutationFn: sendEmail,
-    onSuccess: () => setSubmitted(true),
+    onSuccess: (_data, values) => {
+      setSubmitted(true)
+      // Key event in GA4. Only the selected service and budget, never personal details.
+      trackEvent('generate_lead', {
+        service: projectTypes.find((p) => p.value === values.projectType)?.label ?? values.projectType,
+        budget: budgetRanges.find((b) => b.value === values.budget)?.label ?? values.budget,
+      })
+    },
   })
 
   function onSubmit(values: ContactFormValues) {
@@ -179,8 +188,7 @@ function ContactForm() {
         </div>
         <h3 className="text-2xl font-bold text-white mb-3">Message Sent!</h3>
         <p className="text-zinc-400 max-w-sm leading-relaxed">
-          Thanks for reaching out. I'll review your project details and get back to you within 24
-          hours.
+          Thanks for reaching out. We'll review your details and get back to you within 24 hours.
         </p>
         <Button
           variant="outline"
@@ -294,12 +302,12 @@ function ContactForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-zinc-300 text-sm font-medium">
-                  Project Type <span className="text-red-400">*</span>
+                  What do you need help with? <span className="text-red-400">*</span>
                 </FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger className="bg-white/5 border-white/10 text-white focus:border-red-500/50 focus:ring-red-500/20 cursor-pointer">
-                      <SelectValue placeholder="Select type" className="text-zinc-600" />
+                      <SelectValue placeholder="Select one" className="text-zinc-600" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent className="bg-zinc-900 border-white/10 text-white">
@@ -362,7 +370,7 @@ function ContactForm() {
               <FormControl>
                 <Textarea
                   rows={5}
-                  placeholder="Tell me about your project — what are you building, what problem does it solve, and what's your timeline?"
+                  placeholder="Tell us about your business: what services you offer, where you work, and what you want more of."
                   className="bg-white/5 border-white/10 text-white placeholder:text-zinc-600 focus:border-red-500/50 focus:ring-red-500/20 transition-colors resize-none"
                   {...field}
                 />
@@ -379,8 +387,12 @@ function ContactForm() {
             <div>
               <p className="font-medium">Failed to send message.</p>
               <p className="text-red-400/70 mt-0.5">
-                Please email me directly at{' '}
-                <a href="mailto:dbillings100@gmail.com" className="underline hover:text-red-300">
+                Please email us directly at{' '}
+                <a
+                  href="mailto:dbillings100@gmail.com"
+                  className="underline hover:text-red-300"
+                  onClick={() => trackEvent('email_click', { location: 'contact_error' })}
+                >
                   dbillings100@gmail.com
                 </a>
               </p>
@@ -425,13 +437,11 @@ function ContactPage() {
       <div className="section-container mb-16">
         <div className="text-center max-w-2xl mx-auto">
           <SectionBadge>Get in Touch</SectionBadge>
-          <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-5">
-            Let's Build{' '}
-            <span className="accent-gradient-text">Something Great</span>
+          <h1 className="font-display text-4xl sm:text-6xl font-semibold text-white tracking-tight leading-none mb-5">
+            Let's talk about your business
           </h1>
           <p className="text-zinc-400 text-lg leading-relaxed">
-            Have a project in mind? Fill out the form and I'll get back to you within 24 hours.
-            No commitments, just a conversation.
+            Tell us where things stand. We'll get back to you within 24 hours, and if you want a free audit, we'll show you what your online marketing is missing.
           </p>
         </div>
       </div>
@@ -458,6 +468,7 @@ function ContactPage() {
                     <a
                       href={href}
                       className="text-white font-medium hover:text-red-400 transition-colors cursor-pointer text-sm"
+                      onClick={() => trackEvent('email_click', { location: 'contact_page' })}
                     >
                       {value}
                     </a>
@@ -473,9 +484,9 @@ function ContactPage() {
               <h3 className="font-bold text-white mb-4 text-sm">What happens next?</h3>
               <ol className="space-y-3">
                 {[
-                  'I review your message within 24 hours',
-                  'We schedule a quick discovery call',
-                  'I send a proposal with scope & pricing',
+                  'We reply within 24 hours',
+                  'We review your website and online presence',
+                  'We walk you through what we found and send a plan with pricing',
                   'We kick off if it\'s a good fit',
                 ].map((step, i) => (
                   <li key={step} className="flex items-start gap-3 text-zinc-400 text-sm">
@@ -492,9 +503,9 @@ function ContactPage() {
           {/* Right — Form */}
           <div className="lg:col-span-3">
             <div className="p-8 sm:p-10 rounded-3xl glass-card border border-white/8">
-              <h2 className="text-2xl font-bold text-white mb-1">Tell me about your project</h2>
+              <h2 className="text-2xl font-bold text-white mb-1">Tell us about your project</h2>
               <p className="text-zinc-500 text-sm mb-8">
-                The more detail, the better I can help.
+                The more detail, the better we can help.
               </p>
               <ContactForm />
             </div>
