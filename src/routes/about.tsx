@@ -6,7 +6,7 @@ import kcSkyline from '@/assets/images/kc-skyline.webp'
 
 const TITLE = 'About Us | Billings Builds'
 const DESCRIPTION =
-  "Based in the Kansas City area, Billings Builds isn't just another bloated agency. Work with the founder on every deal, giving you access to someone who personally cares about your results as much as you do."
+  "Based in the Kansas City area, Billings Builds isn't another bloated agency. Work with the founder on every deal, giving you access to someone who personally cares about your results as much as you do."
 
 export const Route = createFileRoute('/about')({
   head: () => ({
