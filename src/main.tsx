@@ -1,43 +1,34 @@
-import { StrictMode } from 'react'
+import { StrictMode, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
-import { RouterProvider, createRouter } from '@tanstack/react-router'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { TanStackRouterDevtools } from '@tanstack/router-devtools'
+import { RouterProvider } from '@tanstack/react-router'
+import { QueryClientProvider } from '@tanstack/react-query'
 
-import { routeTree } from './routeTree.gen'
-import { NotFound } from '@/components/NotFound'
+import { createAppRouter } from './router'
 import { initAnalytics } from '@/lib/analytics'
 import './App.css'
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 1000 * 10,
-      gcTime: 1000 * 60 * 5,
-    },
-  },
-})
+const { router, queryClient } = createAppRouter()
 
-const router = createRouter({
-  routeTree,
-  defaultPreload: 'intent',
-  defaultNotFoundComponent: NotFound,
-  context: { queryClient },
-})
+// Dev only: kept out of the production bundle entirely
+const RouterDevtools = import.meta.env.DEV
+  ? lazy(() => import('@tanstack/router-devtools').then((m) => ({ default: m.TanStackRouterDevtools })))
+  : () => null
 
 initAnalytics()
 
-declare module '@tanstack/react-router' {
-  interface Register {
-    router: typeof router
-  }
-}
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-      {import.meta.env.DEV && <TanStackRouterDevtools router={router} />}
-    </QueryClientProvider>
-  </StrictMode>,
-)
+// Pages are prerendered at build time (scripts/prerender.mjs). Load the route's code first so React
+// swaps the static HTML for the live app in one step, then drop the prerendered head tags, which
+// <HeadContent /> re-adds.
+router.load().then(() => {
+  document.querySelectorAll('[data-prerendered]').forEach((el) => el.remove())
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+        <Suspense>
+          <RouterDevtools router={router} />
+        </Suspense>
+      </QueryClientProvider>
+    </StrictMode>,
+  )
+})

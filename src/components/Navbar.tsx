@@ -22,6 +22,8 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const onServicePage = useLocation({ select: (location) => location.pathname.startsWith('/services') })
+  // The home hero is always dark, so the header stays dark there even in light mode
+  const onHomePage = useLocation({ select: (location) => location.pathname === '/' })
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20)
@@ -30,10 +32,12 @@ export function Navbar() {
   }, [])
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 px-4">
+    <header className={cn('fixed top-0 left-0 right-0 z-50 pt-4', onHomePage && 'theme-dark')}>
+      {/* Same width and side padding as .section-container, so the bar lines up with page content */}
+      <div className="section-container">
       <nav
         className={cn(
-          'w-full max-w-5xl rounded-2xl px-5 py-3 transition-all duration-300',
+          'w-full rounded-2xl px-5 py-3 transition-all duration-300',
           scrolled
             ? 'bg-zinc-950/90 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/50'
             : 'bg-zinc-950/60 backdrop-blur-md border border-white/8',
@@ -42,19 +46,8 @@ export function Navbar() {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 cursor-pointer group">
-            <img src={bbLogo} alt="Billings Builds" className="h-8 w-8 rounded-lg" />
-            <div className='flex gap-1'>
-            <span
-              className="text-white text-base tracking-tight"
-              style={{ fontFamily: "'Conneqt', sans-serif" }}
-            >
-              Billings
-            </span>
-            <span
-              className="text-base tracking-tight"
-              style={{ fontFamily: "'Conneqt', sans-serif" }}
-            >Builds</span>
-            </div>
+            <img src={bbLogo} alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
+            <span className="font-['Conneqt'] text-base tracking-tight text-white">Billings Builds</span>
           </Link>
 
           {/* Desktop nav */}
@@ -83,40 +76,35 @@ export function Navbar() {
                   Services
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <div className="w-[34rem] p-2">
-                    <ul className="grid grid-cols-2 gap-1">
-                      {services.map(({ slug, icon: Icon, title, summary }) => (
+                  <div className="w-64 p-2">
+                    <ul className="flex flex-col">
+                      {services.map(({ slug, icon: Icon, title }) => (
                         <li key={slug}>
                           <NavigationMenuLink asChild>
                             <Link
                               to="/services/$slug"
                               params={{ slug }}
-                              className="group/item flex h-full gap-3 rounded-xl p-3 transition-colors hover:bg-white/5 focus:bg-white/5 focus:outline-none"
+                              className="group/item flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-zinc-300 transition-colors hover:bg-white/5 hover:text-white focus:bg-white/5 focus:text-white focus:outline-none"
                             >
-                              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-zinc-400 transition-colors group-hover/item:border-red-500/40 group-hover/item:text-red-500">
-                                <Icon className="h-4 w-4" aria-hidden="true" />
-                              </span>
-                              <span>
-                                <span className="block text-sm font-medium text-white">{title}</span>
-                                <span className="mt-1 block text-xs leading-relaxed text-zinc-500">
-                                  {summary}
-                                </span>
-                              </span>
+                              <Icon
+                                className="h-4 w-4 text-zinc-500 transition-colors group-hover/item:text-white"
+                                aria-hidden="true"
+                              />
+                              {title}
                             </Link>
                           </NavigationMenuLink>
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-2 flex items-center justify-between gap-4 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3">
-                      <p className="text-xs text-zinc-500">Not sure what you need? We'll audit it for free.</p>
+                    <div className="mt-1 border-t border-white/5 pt-1">
                       <NavigationMenuLink asChild>
                         <Link
-                          to="/contact"
+                          to="/free-audit"
                           onClick={() => trackAuditClick('nav_services_menu')}
-                          className="group/cta inline-flex flex-shrink-0 items-center text-xs font-medium text-red-500 hover:text-red-400"
+                          className="group/cta flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-red-500 transition-colors hover:bg-white/5 hover:text-red-400"
                         >
                           Get a free audit
-                          <ArrowRight className="ml-1 h-3 w-3 transition-transform group-hover/cta:translate-x-0.5" />
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover/cta:translate-x-0.5" />
                         </Link>
                       </NavigationMenuLink>
                     </div>
@@ -127,11 +115,23 @@ export function Navbar() {
               <NavigationMenuItem>
                 <NavigationMenuLink asChild>
                   <Link
+                    to="/contact"
+                    className={navLinkClass}
+                    activeProps={{ className: 'text-white bg-white/5' }}
+                  >
+                    Contact
+                  </Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <NavigationMenuLink asChild>
+                  <Link
                     to="/about"
                     className={navLinkClass}
                     activeProps={{ className: 'text-white bg-white/5' }}
                   >
-                    About
+                    About Us
                   </Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
@@ -140,9 +140,9 @@ export function Navbar() {
 
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <Link to="/contact" onClick={() => trackAuditClick('nav')}>
+            <Link to="/free-audit" onClick={() => trackAuditClick('nav')}>
               <CtaButton size="sm" className="hover:translate-y-0 shadow-lg shadow-red-500/25">
-                Free Audit
+                Get Started
               </CtaButton>
             </Link>
           </div>
@@ -185,27 +185,36 @@ export function Navbar() {
               </Link>
             ))}
             <Link
-              to="/about"
+              to="/contact"
               onClick={() => setIsOpen(false)}
               className="mt-2 px-3 py-2.5 text-sm text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-all cursor-pointer"
               activeProps={{ className: 'text-white bg-white/5' }}
             >
-              About
+              Contact
             </Link>
             <Link
-              to="/contact"
+              to="/about"
+              onClick={() => setIsOpen(false)}
+              className="px-3 py-2.5 text-sm text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-all cursor-pointer"
+              activeProps={{ className: 'text-white bg-white/5' }}
+            >
+              About Us
+            </Link>
+            <Link
+              to="/free-audit"
               onClick={() => {
                 setIsOpen(false)
                 trackAuditClick('nav_mobile')
               }}
             >
               <CtaButton className="w-full mt-2 hover:translate-y-0">
-                Free Audit
+                Get Started
               </CtaButton>
             </Link>
           </div>
         )}
       </nav>
+      </div>
     </header>
   )
 }

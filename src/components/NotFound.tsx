@@ -23,7 +23,7 @@ export function NotFound() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </CtaButton>
           </Link>
-          <Link to="/contact" className="w-full sm:w-auto" onClick={() => trackAuditClick('not_found')}>
+          <Link to="/free-audit" className="w-full sm:w-auto" onClick={() => trackAuditClick('not_found')}>
             <Button
               variant="outline"
               size="lg"

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import { CtaButton } from '@/components/CtaButton'
 import { SectionBadge } from '@/components/SectionBadge'
 import { SpaceBackground } from '@/components/SpaceBackground'
@@ -7,10 +7,11 @@ import { AuditCta } from '@/components/AuditCta'
 import { services } from '@/lib/services'
 import { ServiceCard } from '@/components/ServiceCard'
 import { trackAuditClick } from '@/lib/analytics'
+import kcSkyline from '@/assets/images/kc-skyline.webp'
 
-const TITLE = 'Billings Builds | Websites, SEO & Ads for Small Businesses'
+const TITLE = 'Billings Builds | Websites, SEO, GEO, & Ads'
 const DESCRIPTION =
-  'Hand-built websites, Google & AI search optimization, and ads for small businesses. Get a free audit of what your online marketing is missing.'
+  'Hand-built websites, Google & AI search optimization, and ads that bring in customers. Get a free audit of what your online marketing is missing.'
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -32,48 +33,11 @@ export const Route = createFileRoute('/')({
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
-const steps = [
-  {
-    title: 'Free audit',
-    description: "We review your website, Google presence, and ads, then show you what's missing. No charge.",
-  },
-  {
-    title: 'Plan',
-    description: 'We send a written plan with scope and price. Nothing gets built until you sign off.',
-  },
-  {
-    title: 'Build & launch',
-    description: 'We build the site and campaigns, you review, and we go live. Usually a few weeks.',
-  },
-  {
-    title: 'Grow',
-    description: 'Monthly reports show where new customers came from. We keep tuning what works.',
-  },
-]
-
-const differentiators = [
-  {
-    title: 'Built by people',
-    description:
-      'Every site is designed and written for your business. No template with your logo swapped in.',
-  },
-  {
-    title: 'Measured in customers',
-    description:
-      'We track calls, form fills, and bookings back to their source, so the report shows what each channel actually brought in.',
-  },
-  {
-    title: 'One point of contact',
-    description:
-      'You talk to the people doing the work. No ticket queue, no account manager relay.',
-  },
-]
-
 // ─── Sections ────────────────────────────────────────────────────────────────
 
 function HeroSection() {
   return (
-    <section className="relative min-h-svh flex flex-col justify-center overflow-hidden">
+    <section className="theme-dark relative min-h-svh flex flex-col justify-center overflow-hidden bg-background text-foreground">
       <SpaceBackground />
 
       <div className="section-container relative z-10 w-full pt-36 pb-16 sm:pb-24 flex flex-col items-center text-center">
@@ -87,14 +51,14 @@ function HeroSection() {
         <div className="mt-10 sm:mt-12 flex flex-col items-center gap-10">
           <p className="text-base sm:text-lg text-zinc-400 max-w-3xl mx-auto leading-relaxed">
           Maybe it's your Google ranking, how you show up in AI search, your
-  website, or your ads. <br/> We'll find what's costing you customers for free,
+  website, or your ads. <br/> We'll find what's costing you customers,
   then help you fix it.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-            <Link to="/contact" className="w-full sm:w-auto" onClick={() => trackAuditClick('hero')}>
+            <Link to="/free-audit" className="w-full sm:w-auto" onClick={() => trackAuditClick('hero')}>
               <CtaButton size="lg" className="w-full sm:w-auto px-8 py-5 text-sm">
-Find My Missing Piece               <ArrowRight className="ml-2 h-4 w-4" />
+What's Holding Me Back?               <ArrowRight className="ml-2 h-4 w-4" />
               </CtaButton>
             </Link>
             
@@ -102,6 +66,16 @@ Find My Missing Piece               <ArrowRight className="ml-2 h-4 w-4" />
         </div>
 
       </div>
+
+      {/* Scroll hint */}
+      <a
+        href="#services"
+        aria-label="Scroll to services"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-zinc-600 hover:text-zinc-400 transition-colors cursor-pointer z-10"
+      >
+        <span className="text-xs tracking-widest uppercase">Scroll</span>
+        <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
+      </a>
     </section>
   )
 }
@@ -117,15 +91,13 @@ function ServicesSection() {
               What we do
             </h2>
           </div>
-          <p className="text-zinc-400 text-base leading-relaxed max-w-md">
-            Four things, done well. Take one or take all of them. They work best together.
-          </p>
+          
         </div>
 
-        <ul className="grid gap-4 md:grid-cols-2">
-          {services.map((service, i) => (
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((service) => (
             <li key={service.slug}>
-              <ServiceCard service={service} index={i} />
+              <ServiceCard service={service} />
             </li>
           ))}
         </ul>
@@ -134,49 +106,34 @@ function ServicesSection() {
   )
 }
 
-function ProcessSection() {
-  return (
-    <section className="py-24 sm:py-32 border-t border-white/5">
-      <div className="section-container">
-        <SectionBadge>Process</SectionBadge>
-        <h2 className="font-display text-4xl sm:text-6xl font-semibold text-white tracking-tight leading-none mb-16">
-          How it works
-        </h2>
-
-        <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {steps.map(({ title, description }, i) => (
-            <li key={title} className="relative pt-8 border-t-2 border-white/10 first:border-red-500">
-              <span className="absolute -top-3 left-0 bg-background pr-3 font-display text-sm text-zinc-500">
-                Step {i + 1}
-              </span>
-              <h3 className="font-display text-xl font-medium text-white mb-2">{title}</h3>
-              <p className="text-zinc-400 text-sm leading-relaxed">{description}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  )
-}
-
 function WhySection() {
   return (
-    <section className="py-24 sm:py-32 border-t border-white/5">
-      <div className="section-container">
-        <SectionBadge>Why Billings Builds</SectionBadge>
-        <h2 className="font-display text-3xl sm:text-5xl font-medium text-white tracking-tight leading-tight max-w-4xl mb-16">
-          Big agencies hand you a template and an account manager. We build it by hand and
-          stick around until it brings in <span className="text-red-500">customers</span>.
-        </h2>
-
-        <div className="grid gap-10 md:grid-cols-3">
-          {differentiators.map(({ title, description }) => (
-            <div key={title}>
-              <h3 className="font-display text-lg font-medium text-white mb-3">{title}</h3>
-              <p className="text-zinc-400 text-sm leading-relaxed">{description}</p>
-            </div>
-          ))}
+    <section className="py-24 sm:py-32 border-t border-white/5 bg-card">
+      <div className="section-container grid items-center gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+        <div>
+          <SectionBadge className="text-zinc-500">Why Billings Builds</SectionBadge>
+          <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-[1.05] max-w-2xl">
+            KC-based agency that prioritizes <span className="text-red-500">quality and speed</span>.
+          </h2>
+          <div className="mt-8 max-w-2xl space-y-4 text-base sm:text-lg leading-relaxed text-zinc-400">
+           
+          <p>We don't believe in months-long timelines or cookie-cutter templates. Every project is built around your business, your customers, and your goals, and we move quickly without cutting corners.</p> <p>
+            Based out of Kansas City, our founder works personally with every client, giving you access to someone who cares about your results as much as you do.
+            </p>
+          </div>
         </div>
+
+        <figure className="mx-auto w-full max-w-sm lg:max-w-none">
+          <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/30">
+            {/* Zoomed toward the skyline and Union Station, trimming the lawn */}
+            <img
+              src={kcSkyline}
+              alt="Union Station and the downtown Kansas City skyline from Liberty Memorial"
+              loading="lazy"
+              className="h-full w-full scale-[1.45] object-cover origin-[50%_42%]"
+            />
+          </div>
+        </figure>
       </div>
     </section>
   )
@@ -189,7 +146,6 @@ function HomePage() {
     <main>
       <HeroSection />
       <ServicesSection />
-      <ProcessSection />
       <WhySection />
       <AuditCta />
     </main>

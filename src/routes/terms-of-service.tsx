@@ -65,7 +65,7 @@ function TermsOfServicePage() {
             <Section title="3. Services">
               <p>
                 Billings Builds LLC provides website design and development, search engine
-                optimization, digital advertising management, website hosting and maintenance, and
+                optimization, AI search optimization, digital advertising management, website hosting and maintenance, and
                 related marketing services. The specific scope,
                 deliverables, and timeline for each engagement are defined in a written project
                 proposal or statement of work ("Proposal") provided prior to project start.
@@ -323,12 +323,6 @@ function TermsOfServicePage() {
               <div className="mt-4 p-5 rounded-xl bg-white/4 border border-white/8">
                 <p className="text-white font-medium">Billings Builds LLC</p>
                 <p className="text-zinc-400 text-sm mt-1">21950 215th St, Gallatin, MO 64640</p>
-                <a
-                  href="mailto:dbillings100@gmail.com"
-                  className="text-red-400 hover:text-red-300 transition-colors text-sm mt-1 inline-block"
-                >
-                  dbillings100@gmail.com
-                </a>
               </div>
               <p className="mt-6 text-zinc-600 text-xs">
                 Have a project in mind?{' '}

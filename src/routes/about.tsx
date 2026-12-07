@@ -1,11 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { SectionBadge } from '@/components/SectionBadge'
-import { Signature } from '@/components/Signature'
 import { AuditCta } from '@/components/AuditCta'
+import founderPhoto from '@/assets/images/founder.webp'
+import kcSkyline from '@/assets/images/kc-skyline.webp'
 
-const TITLE = 'About | Billings Builds'
+const TITLE = 'About Us | Billings Builds'
 const DESCRIPTION =
-  'Billings Builds is a small web and marketing studio founded by David Billings. Hand-built websites, Google and AI search, and ads for small businesses.'
+  "Based in the Kansas City area, Billings Builds isn't just another bloated agency. Work with the founder on every deal, giving you access to someone who personally cares about your results as much as you do."
 
 export const Route = createFileRoute('/about')({
   head: () => ({
@@ -27,43 +28,33 @@ export const Route = createFileRoute('/about')({
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
-const principles = [
-  {
-    title: 'Built by people',
-    description:
-      'In a world of cheap AI slop websites, ours are designed and built by actual people. We use AI to speed up the busywork, never to replace the thinking.',
-  },
-  {
-    title: 'You own everything',
-    description:
-      'Your website, your domain, your content, and your ad accounts belong to you. If you ever leave, it all goes with you.',
-  },
-  {
-    title: 'No long-term contracts',
-    description:
-      "We'd rather keep your business by doing good work than by locking you in.",
-  },
-  {
-    title: 'Plain-English reporting',
-    description:
-      "Every month you see what we did and what it brought in, without the jargon.",
-  },
-]
-
 // ─── Sections ────────────────────────────────────────────────────────────────
 
 function AboutHero() {
   return (
-    <section className="pt-36 pb-20 sm:pb-28">
-      <div className="section-container">
-        <SectionBadge>About</SectionBadge>
-        <h1 className="font-display font-semibold tracking-tight leading-[0.95] text-white text-[clamp(2.75rem,7vw,5.5rem)] max-w-5xl">
-          A small studio that builds things <span className="text-red-500">by hand.</span>
-        </h1>
-        <p className="mt-10 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
-          Billings Builds is a web and marketing studio for small businesses. We build websites,
-          help businesses get found on Google and AI search, and run ads you can actually track.
-        </p>
+    <section className="relative flex flex-col overflow-hidden border-b border-white/5 bg-background lg:block lg:min-h-[78svh]">
+      <div aria-hidden="true" className="dot-texture absolute inset-0" />
+
+      <div className="section-container relative pt-10 pb-14 lg:flex lg:min-h-[78svh] lg:items-center lg:pt-36 lg:pb-24">
+        <div className="lg:max-w-[62%]">
+          <SectionBadge>About Us</SectionBadge>
+          <h1 className="font-display font-semibold tracking-tight leading-[0.95] text-white text-[clamp(2.5rem,6vw,5rem)]">
+            Work directly with <span className="block text-red-500">the founder.</span>
+          </h1>
+          <p className="mt-8 text-base sm:text-lg text-zinc-400 leading-relaxed lg:max-w-[84%]">
+            Based in the Kansas City area, Billings Builds isn't just another bloated agency. Work with the founder on every deal, giving you access to someone who personally cares about your results as much as you do.
+          </p>
+        </div>
+      </div>
+
+      {/* Kansas City photo, full color, cut on a diagonal on large screens */}
+      <div className="relative order-first h-80 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_82%,0_100%)] sm:h-[26rem] lg:absolute lg:inset-y-0 lg:right-0 lg:order-none lg:h-auto lg:w-[40%] lg:[clip-path:polygon(32%_0,100%_0,100%_100%,0_100%)]">
+        <img
+          src={kcSkyline}
+          alt="Union Station and the downtown Kansas City skyline from Liberty Memorial"
+          className="h-full w-full scale-[1.4] object-cover object-[center_40%] origin-[50%_38%] lg:translate-x-[10%]"
+        />
+        <span aria-hidden="true" className="photo-shade pointer-events-none absolute inset-0" />
       </div>
     </section>
   )
@@ -71,60 +62,40 @@ function AboutHero() {
 
 function FounderSection() {
   return (
-    <section className="py-24 sm:py-32 border-t border-white/5">
-      <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+    <section className="py-24 sm:py-32 border-t bg-card border-white/5">
+      <div className="section-container grid items-start gap-12 lg:grid-cols-[17rem_1fr] lg:gap-16">
+        <figure className="mx-auto w-full max-w-[17rem] lg:mx-0">
+          <img
+            src={founderPhoto}
+            alt="David Billings, founder of Billings Builds"
+            width={960}
+            height={1200}
+            loading="lazy"
+            className="aspect-[4/5] w-full rounded-2xl border border-white/10 object-cover shadow-2xl shadow-black/30"
+          />
+          <figcaption className="mt-4">
+            <span className="block font-display text-lg font-medium text-white">David Billings</span>
+            <span className="block text-sm text-zinc-500">Founder</span>
+          </figcaption>
+        </figure>
+
         <div>
-          <SectionBadge>Who we are</SectionBadge>
+          <SectionBadge>Our story</SectionBadge>
           <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none">
-            Meet the founder
+            Founded in 2026. <br/><span className="text-red-500">Built on years of experience.</span>
           </h2>
-        </div>
-
-        <div>
-          <div className="space-y-5 text-lg leading-relaxed text-zinc-300">
+          <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-zinc-300">
             <p>
-              Billings Builds was founded by David Billings, a full-stack software developer with
-              a background in web applications, APIs, and mobile apps.
-            </p>
-            <p className="text-zinc-400">
-              That engineering background shapes how we work. Our sites are fast, built by hand,
-              and made to last, and every recommendation we make is based on what we can measure.
-            </p>
-            <p className="text-zinc-400">
-              When you work with Billings Builds, you work with David directly. No hand-off to a
-              junior team, and no account manager passing messages back and forth.
-            </p>
-          </div>
+            Billings Builds was founded in 2026, and here's why that's an advantage for you. To large agencies, you're just another number. But we give you the extra time, attention, and care you deserve.
 
-          <div className="mt-12 border-t border-white/10 pt-8">
-            <Signature className="h-12 sm:h-14 w-auto text-zinc-300" />
-            <p className="mt-4 text-sm text-zinc-500">David Billings, Founder</p>
+
+            </p>
+            <p className="text-zinc-400">
+            And being new doesn't mean being inexperienced. Our founder, David Billings, has been helping businesses grow for years. He has a Computer Science degree and years of experience managing client accounts for other agencies, so he knows both the technical side and the marketing side. Put that expertise to work for your business, without the bloat or the long timelines.
+            </p>
+            
           </div>
         </div>
-      </div>
-    </section>
-  )
-}
-
-function PrinciplesSection() {
-  return (
-    <section className="py-24 sm:py-32 border-t border-white/5">
-      <div className="section-container">
-        <SectionBadge>How we work</SectionBadge>
-        <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none mb-16">
-          What you can count on
-        </h2>
-        <ol className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {principles.map(({ title, description }, i) => (
-            <li key={title} className="border-t-2 border-white/10 pt-6 first:border-red-500">
-              <span className="font-display text-sm text-zinc-600">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 className="mt-3 font-display text-xl font-medium text-white">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{description}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   )
@@ -137,7 +108,6 @@ function AboutPage() {
     <main>
       <AboutHero />
       <FounderSection />
-      <PrinciplesSection />
       <AuditCta />
     </main>
   )

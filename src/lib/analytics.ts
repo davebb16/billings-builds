@@ -51,6 +51,7 @@ export type CtaLocation =
   | 'footer'
   | 'contact_page'
   | 'contact_error'
+  | 'service_page'
 
 export function trackAuditClick(location: CtaLocation) {
   trackEvent('audit_cta_click', { location })

@@ -3,32 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Billings Builds | Websites, SEO &amp; Ads for Small Businesses</title>
-    <meta name="description" content="Hand-built websites, Google &amp; AI search optimization, and ads for small businesses. Get a free audit of what your online marketing is missing." />
-    <meta name="author" content="David Billings" />
-    <meta name="theme-color" content="#09090B" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Two theme colors (dark/light) live here because route head() dedupes tags by name -->
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090B" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EFEFF1" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Billings Builds" />
-    <meta property="og:image" content="https://billingsbuilds.com/share-favicon.png" />
-
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="canonical" href="https://billingsbuilds.com/" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Billings Builds" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Billings Builds | Websites, SEO &amp; Ads for Small Businesses" />
-    <meta property="og:description" content="Hand-built websites, Google &amp; AI search optimization, and ads for small businesses. Get a free audit of what your online marketing is missing." />
-    <meta property="og:url" content="https://billingsbuilds.com/" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Billings Builds | Websites, SEO &amp; Ads for Small Businesses" />
-    <meta name="twitter:description" content="Hand-built websites, Google &amp; AI search optimization, and ads for small businesses. Get a free audit of what your online marketing is missing." />
+    <!-- Title, description, canonical, Open Graph, and structured data come from each route's head()
+         and are baked into every page at build time by scripts/prerender.mjs -->
   </head>
   <body>
     <div id="root"></div>

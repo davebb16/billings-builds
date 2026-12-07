@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#bdbdbd"/>
+      <rect width="12" height="12" fill="#c6c6c6"/>
+      <rect x="12" y="12" width="12" height="12" fill="#c6c6c6"/>
+    </pattern>
+    <linearGradient id="banner" x1="0" x2="1">
+      <stop offset="0" stop-color="#000080"/>
+      <stop offset="1" stop-color="#1084d0"/>
+    </linearGradient>
+    <pattern id="stripes" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="20" height="40" fill="#111"/><rect x="20" width="20" height="40" fill="#ffd400"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#tile)"/>
+  <!-- page table -->
+  <rect x="210" y="20" width="1180" height="960" fill="#ffffff" stroke="#808080" stroke-width="6"/>
+  <!-- banner -->
+  <rect x="226" y="36" width="1148" height="150" fill="url(#banner)"/>
+  <text x="800" y="108" font-size="54" font-weight="bold" fill="#000" text-anchor="middle" font-family="Comic Sans MS, Chalkboard SE, cursive">Welcome to C and R Window Cleaning!!!</text>
+  <text x="797" y="105" font-size="54" font-weight="bold" fill="#ffff00" text-anchor="middle" font-family="Comic Sans MS, Chalkboard SE, cursive">Welcome to C and R Window Cleaning!!!</text>
+  <text x="800" y="156" font-size="24" font-style="italic" fill="#ffffff" text-anchor="middle" font-family="Times New Roman, Times, serif">~ Serving the Metro Area Since 1998 ~</text>
+  <!-- nav -->
+  <rect x="226" y="196" width="1148" height="58" fill="#e8e8e8"/>
+  <g>
+    <rect x="240" y="204" width="190" height="42" fill="#d4d0c8"/>
+    <path d="M240 246 L240 204 L430 204" stroke="#ffffff" stroke-width="3" fill="none"/>
+    <path d="M240 246 L430 246 L430 204" stroke="#404040" stroke-width="3" fill="none"/>
+    <text x="335.0" y="233.0" font-size="22" fill="#0000ee" text-decoration="underline" text-anchor="middle" font-family="Times New Roman, Times, serif">Home</text>
+  </g>
+  <g>
+    <rect x="442" y="204" width="190" height="42" fill="#d4d0c8"/>
+    <path d="M442 246 L442 204 L632 204" stroke="#ffffff" stroke-width="3" fill="none"/>
+    <path d="M442 246 L632 246 L632 204" stroke="#404040" stroke-width="3" fill="none"/>
+    <text x="537.0" y="233.0" font-size="22" fill="#0000ee" text-decoration="underline" text-anchor="middle" font-family="Times New Roman, Times, serif">About Us</text>
+  </g>
+  <g>
+    <rect x="644" y="204" width="190" height="42" fill="#d4d0c8"/>
+    <path d="M644 246 L644 204 L834 204" stroke="#ffffff" stroke-width="3" fill="none"/>
+    <path d="M644 246 L834 246 L834 204" stroke="#404040" stroke-width="3" fill="none"/>
+    <text x="739.0" y="233.0" font-size="22" fill="#0000ee" text-decoration="underline" text-anchor="middle" font-family="Times New Roman, Times, serif">Services</text>
+  </g>
+  <g>
+    <rect x="846" y="204" width="190" height="42" fill="#d4d0c8"/>
+    <path d="M846 246 L846 204 L1036 204" stroke="#ffffff" stroke-width="3" fill="none"/>
+    <path d="M846 246 L1036 246 L1036 204" stroke="#404040" stroke-width="3" fill="none"/>
+    <text x="941.0" y="233.0" font-size="22" fill="#0000ee" text-decoration="underline" text-anchor="middle" font-family="Times New Roman, Times, serif">Contact Us</text>
+  </g>
+  <g>
+    <rect x="1048" y="204" width="190" height="42" fill="#d4d0c8"/>
+    <path d="M1048 246 L1048 204 L1238 204" stroke="#ffffff" stroke-width="3" fill="none"/>
+    <path d="M1048 246 L1238 246 L1238 204" stroke="#404040" stroke-width="3" fill="none"/>
+    <text x="1143.0" y="233.0" font-size="22" fill="#0000ee" text-decoration="underline" text-anchor="middle" font-family="Times New Roman, Times, serif">Links</text>
+  </g>
+  <!-- sidebar -->
+  <rect x="226" y="268" width="300" height="640" fill="#ffffcc" stroke="#999" stroke-width="2"/>
+  <text x="246" y="312" font-size="28" font-weight="bold" fill="#990000" font-family="Times New Roman, Times, serif">Our Services:</text>
+  <text x="250" y="356" font-size="22" fill="#0000ee" text-decoration="underline" font-family="Times New Roman, Times, serif">• Window Washing</text>
+  <text x="250" y="392" font-size="22" fill="#0000ee" text-decoration="underline" font-family="Times New Roman, Times, serif">• Screen Cleaning</text>
+  <text x="250" y="428" font-size="22" fill="#0000ee" text-decoration="underline" font-family="Times New Roman, Times, serif">• Gutter Cleaning</text>
+  <text x="250" y="464" font-size="22" fill="#551a8b" text-decoration="underline" font-family="Times New Roman, Times, serif">• Coupons!!</text>
+  <text x="246" y="530" font-size="20" fill="#000" font-family="Times New Roman, Times, serif">You are visitor number:</text>
+  <rect x="250" y="544" width="232" height="50" fill="#000"/>
+  <text x="366" y="580" font-size="34" fill="#39ff14" text-anchor="middle" font-family="Courier New, monospace" letter-spacing="4">0045217</text>
+  <text x="246" y="660" font-size="18" fill="#444" font-family="Times New Roman, Times, serif">Best viewed in</text>
+  <text x="246" y="684" font-size="18" fill="#444" font-family="Times New Roman, Times, serif">Internet Explorer 6</text>
+  <text x="246" y="708" font-size="18" fill="#444" font-family="Times New Roman, Times, serif">at 800x600 resolution</text>
+  <text x="246" y="776" font-size="20" fill="#0000ee" text-decoration="underline" font-family="Times New Roman, Times, serif">Sign our Guestbook!</text>
+  <text x="246" y="812" font-size="20" fill="#0000ee" text-decoration="underline" font-family="Times New Roman, Times, serif">Email the Webmaster</text>
+  <!-- main -->
+  <text x="560" y="316" font-size="44" font-weight="bold" fill="#000080" font-family="Times New Roman, Times, serif">Welcome!</text>
+  <text x="560" y="362" font-size="23" fill="#000" font-family="Times New Roman, Times, serif">We are a family owned window cleaning company serving</text>
+  <text x="560" y="392" font-size="23" fill="#000" font-family="Times New Roman, Times, serif">the area since 1998. Please call us for all of your window</text>
+  <text x="560" y="422" font-size="23" fill="#000" font-family="Times New Roman, Times, serif">cleaning needs. Homes AND businesses!! No job too small!!</text>
+  <text x="560" y="466" font-size="23" fill="#0000ee" text-decoration="underline" font-family="Times New Roman, Times, serif">Click here</text>
+  <text x="664" y="466" font-size="23" fill="#000" font-family="Times New Roman, Times, serif">to learn more about our services.</text>
+  <!-- clip-art window -->
+  <rect x="590" y="505" width="230" height="215" fill="#8b5a2b" stroke="#4a2e12" stroke-width="5"/>
+  <rect x="608" y="523" width="90" height="85" fill="#8fd3ff"/>
+  <rect x="712" y="523" width="90" height="85" fill="#8fd3ff"/>
+  <rect x="608" y="618" width="90" height="85" fill="#8fd3ff"/>
+  <rect x="712" y="618" width="90" height="85" fill="#8fd3ff"/>
+  <path d="M622 560 L650 532 M630 575 L670 535 M726 655 L754 627 M734 670 L774 630" stroke="#ffffff" stroke-width="6"/>
+  <text x="705" y="752" font-size="18" font-style="italic" fill="#555" text-anchor="middle" font-family="Times New Roman, Times, serif">(sparkling clean!!)</text>
+  <!-- under construction -->
+  <rect x="880" y="520" width="440" height="190" fill="url(#stripes)" stroke="#000" stroke-width="4"/>
+  <rect x="908" y="560" width="384" height="110" fill="#ffd400" stroke="#000" stroke-width="3"/>
+  <text x="1100" y="604" font-size="34" font-weight="bold" fill="#000" text-anchor="middle" font-family="Verdana, Geneva, sans-serif">UNDER</text>
+  <text x="1100" y="648" font-size="34" font-weight="bold" fill="#000" text-anchor="middle" font-family="Verdana, Geneva, sans-serif">CONSTRUCTION</text>
+  <text x="560" y="812" font-size="26" font-weight="bold" fill="#ff0000" font-family="Comic Sans MS, Chalkboard SE, cursive">*** NEW!! Spring Cleaning Special ***</text>
+  <!-- tiny phone -->
+  <text x="560" y="870" font-size="17" fill="#333" font-family="Times New Roman, Times, serif">To schedule a cleaning please call (555) 555-0123 between 8am-5pm Mon-Fri.</text>
+  <!-- footer -->
+  <line x1="226" y1="922" x2="1374" y2="922" stroke="#999" stroke-width="2"/>
+  <text x="800" y="956" font-size="17" fill="#666" text-anchor="middle" font-family="Times New Roman, Times, serif">Copyright © 2009 C and R Window Cleaning. All Rights Reserved. | Site by Webmaster</text>
+</svg>

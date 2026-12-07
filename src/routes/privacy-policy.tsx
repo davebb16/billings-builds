@@ -105,7 +105,7 @@ function PrivacyPolicyPage() {
             <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-4">
               Privacy Policy
             </h1>
-            <p className="text-zinc-500 text-sm">Last updated December 6, 2026</p>
+            <p className="text-zinc-500 text-sm">Last updated December 7, 2026</p>
           </div>
 
           <div className="space-y-8">
@@ -136,13 +136,10 @@ function PrivacyPolicyPage() {
                 Privacy Notice will help you understand your privacy rights and choices. We are
                 responsible for making decisions about how your personal information is processed.
                 If you do not agree with our policies and practices, please do not use our Services.
-                If you still have any questions or concerns, please contact us at{' '}
-                <a
-                  href="mailto:dbillings100@gmail.com"
-                  className="text-red-400 hover:text-red-300 transition-colors"
-                >
-                  dbillings100@gmail.com
-                </a>
+                If you still have any questions or concerns, please contact us through{' '}
+                  <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
+                    our contact page
+                  </Link>
                 .
               </p>
             </div>
@@ -230,9 +227,28 @@ function PrivacyPolicyPage() {
                   <BulletItem>Names</BulletItem>
                   <BulletItem>Phone numbers</BulletItem>
                   <BulletItem>Email addresses</BulletItem>
-                  <BulletItem>Project type and general budget range (as selected in our contact form)</BulletItem>
-                  <BulletItem>Project description and any details you voluntarily include in your message</BulletItem>
+                  <BulletItem>
+                    Your business name and website address
+                  </BulletItem>
+                  <BulletItem>
+                    Information about your business that you choose to share in our questionnaires,
+                    such as your industry, service area, current marketing, budget ranges, and
+                    average job value
+                  </BulletItem>
+                  <BulletItem>Any other details you voluntarily include in your message</BulletItem>
                 </ul>
+                <p className="mt-3">
+                  <strong className="text-zinc-300">Two-step contact form.</strong> Our contact form
+                  has two parts. As soon as you submit the first part, we receive your name, business
+                  name, website, and phone number, even if you do not answer the follow-up
+                  questions. Your email address is collected in the second part. We use this only to follow up on your inquiry, which may include calling or texting you at the number you provide.
+                </p>
+                <p className="mt-3">
+                  <strong className="text-zinc-300">Text messages.</strong> If you give us your phone
+                  number, we may text you about your inquiry. Message and data rates may apply. You
+                  can opt out at any time by replying STOP. We do not sell or share your phone number
+                  with third parties for their marketing purposes.
+                </p>
                 <p className="mt-3">
                   <strong className="text-zinc-300">Sensitive Information.</strong> We do not
                   process sensitive information.
@@ -452,13 +468,10 @@ function PrivacyPolicyPage() {
                   personal information from users less than 18 years of
                   age has been collected, we will take reasonable measures to promptly delete such
                   data from our records. If you become aware of any data we may have collected from
-                  children under age 18, please contact us at{' '}
-                  <a
-                    href="mailto:dbillings100@gmail.com"
-                    className="text-red-400 hover:text-red-300 transition-colors"
-                  >
-                    dbillings100@gmail.com
-                  </a>
+                  children under age 18, please contact us through{' '}
+                  <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
+                    our contact page
+                  </Link>
                   .
                 </p>
               </Section>
@@ -488,13 +501,10 @@ function PrivacyPolicyPage() {
                   that occurred before your request.
                 </p>
                 <p className="mt-3">
-                  If you have questions or comments about your privacy rights, you may email us at{' '}
-                  <a
-                    href="mailto:dbillings100@gmail.com"
-                    className="text-red-400 hover:text-red-300 transition-colors"
-                  >
-                    dbillings100@gmail.com
-                  </a>
+                  If you have questions or comments about your privacy rights, you may contact us through{' '}
+                  <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
+                    our contact page
+                  </Link>
                   .
                 </p>
               </Section>
@@ -595,14 +605,7 @@ function PrivacyPolicyPage() {
 
                 <h3 className="text-zinc-200 font-semibold mt-8 mb-3">How to Exercise Your Rights</h3>
                 <p>
-                  To exercise these rights, you can contact us by emailing us at{' '}
-                  <a
-                    href="mailto:dbillings100@gmail.com"
-                    className="text-red-400 hover:text-red-300 transition-colors"
-                  >
-                    dbillings100@gmail.com
-                  </a>{' '}
-                  or by visiting{' '}
+                  To exercise these rights, you can contact us by visiting{' '}
                   <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
                     billingsbuilds.com/contact
                   </Link>
@@ -612,13 +615,10 @@ function PrivacyPolicyPage() {
                 <h3 className="text-zinc-200 font-semibold mt-8 mb-3">Appeals</h3>
                 <p>
                   Under certain US state data protection laws, if we decline to take action
-                  regarding your request, you may appeal our decision by emailing us at{' '}
-                  <a
-                    href="mailto:dbillings100@gmail.com"
-                    className="text-red-400 hover:text-red-300 transition-colors"
-                  >
-                    dbillings100@gmail.com
-                  </a>
+                  regarding your request, you may appeal our decision by contacting us through{' '}
+                  <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
+                    our contact page
+                  </Link>
                   . We will inform you in writing of any action taken or not taken in response to
                   the appeal, including a written explanation of the reasons for the decisions. If
                   your appeal is denied, you may submit a complaint to your state attorney general.
@@ -664,14 +664,11 @@ function PrivacyPolicyPage() {
               {/* 11 */}
               <Section id="contact" title="11. How Can You Contact Us About This Notice?">
                 <p>
-                  If you have questions or comments about this notice, you may email us at{' '}
-                  <a
-                    href="mailto:dbillings100@gmail.com"
-                    className="text-red-400 hover:text-red-300 transition-colors"
-                  >
-                    dbillings100@gmail.com
-                  </a>{' '}
-                  or contact us by post at:
+                  If you have questions or comments about this notice, you may contact us through{' '}
+                  <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
+                    our contact page
+                  </Link>{' '}
+                  or by post at:
                 </p>
                 <div className="mt-4 p-5 rounded-xl bg-white/4 border border-white/8 text-zinc-300">
                   <p className="font-medium text-white">Billings Builds LLC</p>
@@ -694,15 +691,7 @@ function PrivacyPolicyPage() {
                   circumstances by applicable law.
                 </p>
                 <p className="mt-3">
-                  To request to review, update, or delete your personal information, please email
-                  us at{' '}
-                  <a
-                    href="mailto:dbillings100@gmail.com"
-                    className="text-red-400 hover:text-red-300 transition-colors"
-                  >
-                    dbillings100@gmail.com
-                  </a>{' '}
-                  or visit our{' '}
+                  To request to review, update, or delete your personal information, please visit our{' '}
                   <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
                     contact page
                   </Link>

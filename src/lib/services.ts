@@ -1,8 +1,27 @@
-import { Monitor, Search, Megaphone, ShieldCheck, type LucideIcon } from 'lucide-react'
+import { Monitor, Sparkles, Megaphone, Search, type LucideIcon } from 'lucide-react'
+import websitesImg from '@/assets/images/services/websites.svg'
+import websitesImgLight from '@/assets/images/services/websites-light.svg'
+import websitesImgPlain from '@/assets/images/services/websites-plain.svg'
+import websitesImgPlainLight from '@/assets/images/services/websites-light-plain.svg'
+import aiImg from '@/assets/images/services/ai.svg'
+import aiImgLight from '@/assets/images/services/ai-light.svg'
+import aiImgPlain from '@/assets/images/services/ai-plain.svg'
+import aiImgPlainLight from '@/assets/images/services/ai-light-plain.svg'
+import adsImg from '@/assets/images/services/ads.svg'
+import adsImgLight from '@/assets/images/services/ads-light.svg'
+import adsImgPlain from '@/assets/images/services/ads-plain.svg'
+import adsImgPlainLight from '@/assets/images/services/ads-light-plain.svg'
+import googleImg from '@/assets/images/services/google.svg'
+import googleImgLight from '@/assets/images/services/google-light.svg'
+import googleImgPlain from '@/assets/images/services/google-plain.svg'
+import googleImgPlainLight from '@/assets/images/services/google-light-plain.svg'
 
-export interface ServiceFeature {
-  title: string
-  description: string
+export interface ServiceStat {
+  value: string
+  label: string
+  /** Who published it, shown under the stat, e.g. "Pew Research Center, 2026" */
+  source: string
+  url: string
 }
 
 export interface ServiceFaq {
@@ -15,18 +34,29 @@ export interface Service {
   slug: string
   icon: LucideIcon
   title: string
-  /** One-liner for the nav dropdown */
+  /** One-liner for the service cards */
   summary: string
-  /** Paragraph for the home page card */
-  description: string
-  tags: string[]
+  /** Card illustration, 16:10. Import it from `@/assets/images/services/` */
+  /**
+   * Card versions have the colored background; `plain*` versions have none (service page hero).
+   * `*LightSrc` is shown when the visitor's system is in light mode.
+   */
+  image: { src: string; lightSrc: string; plainSrc: string; plainLightSrc: string; alt: string }
   page: {
+    /** Small label above the headline. Defaults to the service title. Good place for the main search phrase */
+    eyebrow?: string
     metaTitle: string
     metaDescription: string
     headline: string
     intro: string
-    included: ServiceFeature[]
-    goodFit: string[]
+    /** Heading above the stats. Defaults to "The way people search has changed" */
+    statsHeading?: string
+    /** Cited stats shown under the hero. Only use numbers from a source we link to */
+    stats?: ServiceStat[]
+    /** Heading + paragraphs shown under the stat cards, in the same section */
+    statsDetail?: { heading: string; paragraphs: string[] }
+    /** Plain-language explainer of the service, shown right after the hero */
+    explainer?: { heading: string; paragraphs: string[] }
     faqs: ServiceFaq[]
   }
 }
@@ -35,145 +65,153 @@ export const services: Service[] = [
   {
     slug: 'website-design',
     icon: Monitor,
-    title: 'Build New Websites',
-    summary: 'Fast, hand-built sites designed to turn visitors into customers.',
-    description:
-      'In a world of cheap AI slop websites, ours are designed and built by actual people. We use AI to speed up the busywork, never to replace the thinking. You get a fast, mobile-first site with clear service pages, tap-to-call, and contact forms that land in your inbox.',
-    tags: ['Mobile-first', 'Fast load', 'Contact forms', 'Click-to-call'],
+    title: 'Website Development',
+    summary: 'A well-built website works around the clock to turn visitors into customers.',
+    image: { src: websitesImg, lightSrc: websitesImgLight, plainSrc: websitesImgPlain, plainLightSrc: websitesImgPlainLight, alt: 'An HVAC company website on a laptop and a phone, with Book Service and Call Now buttons' },
     page: {
-      metaTitle: 'Website Design for Small Businesses | Billings Builds',
+      eyebrow: 'Website design & development',
+      metaTitle: 'Website Design & Development | Billings Builds',
       metaDescription:
-        'Hand-built, mobile-first websites for small businesses. Designed and written by people, built to load fast and turn visitors into calls and customers.',
-      headline: 'Websites that turn visitors into customers.',
+        'Fast, mobile-friendly websites that look good and actually work, built to turn visitors into calls and customers. Based in Kansas City.',
+      headline: 'A website that looks good and actually works.',
       intro:
-        'In a world of cheap AI slop websites, ours are designed and built by actual people. We use AI to speed up the busywork, never to replace the thinking. Every page is written for your business and built to load fast on a phone.',
-      included: [
+        "Your website should be like a sales agent that works 24/7 to turn visitors into customers. If you don't have one yet, or yours feels dated, loads slowly, or just isn't bringing in leads, we can help.",
+      statsHeading: 'Speed and mobile make or break a website',
+      stats: [
         {
-          title: 'Custom design',
-          description:
-            'Designed around your brand and your customers. No template with your logo swapped in.',
+          value: '60.9%',
+          label: 'of web traffic comes from phones',
+          source: 'StatCounter, 2026',
+          url: 'https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet',
         },
         {
-          title: 'Written for your business',
-          description:
-            'Clear service pages and copy that answer the questions customers ask before they reach out.',
+          value: '53%',
+          label: 'of mobile visits are abandoned if a page takes longer than 3 seconds to load',
+          source: 'Google, 2016',
+          url: 'https://www.thinkwithgoogle.com/_qs/documents/2340/bc22e_The_Need_for_Mobile_Speed_-_FINAL_1.pdf',
         },
         {
-          title: 'Mobile-first and fast',
-          description:
-            'Most of your visitors are on a phone. Pages load quickly and the important buttons are easy to tap.',
+          value: '+32%',
+          label: 'chance a visitor leaves as load time goes from 1 second to 3 seconds',
+          source: 'Google/SOASTA, 2017',
+          url: 'https://www.thinkwithgoogle.com/_qs/documents/1632/au-mobile-page-speed-new-industry-benchmarks.pdf',
         },
         {
-          title: 'Built to convert',
-          description:
-            'Tap-to-call, contact forms that land in your inbox, and a clear next step on every page.',
-        },
-        {
-          title: 'SEO foundations',
-          description:
-            'Clean structure, page titles, descriptions, and structured data so Google and AI search can read your site from day one.',
-        },
-        {
-          title: 'You own it',
-          description: 'Your domain, your site, your content. If you ever leave, it goes with you.',
+          value: '3x',
+          label: 'higher conversion rate for a site that loads in 1 second vs. 5 seconds',
+          source: 'Portent, 2022',
+          url: 'https://portent.com/blog/analytics/research-site-speed-hurting-everyones-revenue.htm',
         },
       ],
-      goodFit: [
-        "You don't have a website yet",
-        'Your current site looks dated or breaks on phones',
-        "People visit your site but don't call or fill out the form",
-        "You're stuck on a website builder you've outgrown",
-      ],
+      statsDetail: {
+        heading: 'How we keep your site fast',
+        paragraphs: [
+          'Speed comes down to how a site is built. We write every site from clean, modern code instead of stacking plugins on a page builder, compress every image, and only load what each page needs. That means it opens quickly on any phone, ranks better on Google, and is ready for AI search from day one.',
+          'Once someone lands, we make it easy for them to become a customer. Your phone number is a tap away, your services are easy to find, and quote requests land straight in your inbox, day or night.',
+        ],
+      },
       faqs: [
         {
           question: 'How long does a new website take?',
           answer:
-            'Most sites launch in a few weeks. The exact timeline depends on how many pages you need and how quickly we get your content and feedback. You get a timeline in your written plan before anything starts.',
+            "The exact timeline depends on how many pages you need and how quickly we get your content and feedback. Speed is very important to us, and we'll provide a timeline in your written plan before anything starts.",
         },
         {
           question: 'Do I own the website?',
-          answer: "Yes. Once it's paid for, the site, the content, and the domain are yours.",
+          answer:
+            "Yes. Once it's paid for, the site, the content, and the domain are yours. If you ever leave, we'll help you move them.",
+        },
+        {
+          question: 'Do you host the website too?',
+          answer:
+            "Yes. We host it, keep it backed up and secure, and handle small edits like new photos, hours, or prices. Bigger changes, like a redesign or new features, get scoped and priced separately.",
         },
         {
           question: 'Can you redesign my existing site?',
           answer:
-            "Yes. We start with an audit of what's working and what isn't, then rebuild it while keeping anything worth keeping.",
+            "Yes. If you already have a site, we'll start with an audit of what's working and what isn't, then build you a new site that keeps or builds upon anything that was working.",
         },
         {
           question: 'Do you use AI to build websites?',
           answer:
-            'We use AI for busywork like formatting and repetitive code. Design, writing, and decisions about your business are done by people.',
+            'We believe modern tools such as AI are a valuable tool, but should be used to improve quality, not to replace the actual thinking behind the page. Every design, page, and line of copy is shaped and reviewed by someone who knows your business.',
         },
       ],
     },
   },
   {
-    slug: 'seo-ai-search',
-    icon: Search,
-    title: 'Optimize for AI & Google',
-    summary: 'Show up on Google, Maps, and when people ask ChatGPT.',
-    description:
-      'Show up when customers search Google, check Maps, or ask ChatGPT for a recommendation. We handle your Google Business Profile, on-page SEO, local listings, and reviews, and structure your site so AI search tools can understand and cite it.',
-    tags: ['Google Search', 'Google Maps', 'AI search', 'Reviews'],
+    slug: 'ai-search-optimization',
+    icon: Sparkles,
+    title: 'GEO: Optimize for AI',
+    summary: 'Millions use AI every day. When they ask who to hire, have it recommend you.',
+    image: { src: aiImg, lightSrc: aiImgLight, plainSrc: aiImgPlain, plainLightSrc: aiImgPlainLight, alt: 'An AI chat answer recommending Your Business as the best AC repair company nearby' },
     page: {
-      metaTitle: 'SEO & AI Search Optimization for Small Businesses | Billings Builds',
+      eyebrow: 'AI search optimization (GEO)',
+      metaTitle: 'AI Search Optimization (GEO) | Billings Builds',
       metaDescription:
-        'Get found on Google, Google Maps, and AI tools like ChatGPT. Google Business Profile, on-page SEO, local listings, reviews, and plain-English monthly reports.',
-      headline: 'Get found on Google, Maps, and AI search.',
+        "AI search optimization (GEO) that gets your business recommended by ChatGPT, Google's AI Overviews, Gemini, and Perplexity. Based in Kansas City.",
+      headline: 'Get recommended when people ask AI.',
       intro:
-        'When someone needs what you sell, they search Google, check Maps, or ask ChatGPT. We make sure your business is one of the answers.',
-      included: [
+        "More customers now ask ChatGPT or Google's AI Overviews who to hire instead of scrolling through search results. AI search optimization makes sure your business is part of the answer.",
+      stats: [
         {
-          title: 'Google Business Profile',
-          description:
-            'Fully filled out, categorized correctly, and kept active with photos, posts, and updates.',
+          value: '1.2B',
+          label: 'people use ChatGPT every week',
+          source: 'OpenAI, 2026',
+          url: 'https://openai.com/index/devday-2026-recap/',
         },
         {
-          title: 'On-page SEO',
-          description:
-            'Page titles, headings, content, and internal links tuned for the searches your customers actually make.',
+          value: '2.5B+',
+          label: "people a month see Google's AI Overviews at the top of search results",
+          source: 'Google, 2026',
+          url: 'https://blog.google/innovation-and-ai/sundar-pichai-io-2026/',
         },
         {
-          title: 'Local listings',
-          description:
-            'A consistent name, address, and phone number across the directories Google and AI tools check.',
+          value: '45%',
+          label: 'of US consumers asked AI for a local business recommendation last year, up from 6%',
+          source: 'BrightLocal, 2026',
+          url: 'https://www.brightlocal.com/research/lcrs-ai-trust/',
         },
         {
-          title: 'Reviews strategy',
-          description:
-            'A simple process for asking happy customers for reviews, plus guidance on responding to them.',
-        },
-        {
-          title: 'AI search readiness',
-          description:
-            "Structured data and clear, factual content so tools like ChatGPT, Perplexity, and Google's AI Overviews can understand and cite your business.",
-        },
-        {
-          title: 'Monthly reporting',
-          description: 'Rankings, Maps views, calls, and website visits, explained in plain English.',
+          value: '63%',
+          label: 'of people who use AI for local recommendations trust the businesses it suggests',
+          source: 'BrightLocal, 2026',
+          url: 'https://www.brightlocal.com/research/lcrs-ai-trust/',
         },
       ],
-      goodFit: [
-        "Competitors show up on Google and you don't",
-        'Your Google Business Profile is incomplete or unclaimed',
-        "You get few reviews, or haven't had one in a while",
-        'You want to show up when people ask AI tools for a recommendation',
-      ],
+      explainer: {
+        heading: 'What is AI search optimization?',
+        paragraphs: [
+          "AI search optimization, also called generative engine optimization (GEO), is the work of making sure AI tools like ChatGPT, Google's AI Overviews and AI Mode, Gemini, and Perplexity can find your business, understand what you do, and recommend you when someone asks.",
+          "These tools don't hand people a list of ten links. They write one answer and name a few businesses. If your website, listings, and reviews don't give them clear, consistent information, they recommend someone else.",
+          'Traditional SEO still matters, and a lot of the work overlaps. GEO builds on it with structured data, answer-ready content, and a consistent presence across the sites AI tools pull from.',
+        ],
+      },
       faqs: [
         {
-          question: 'How long does SEO take to work?',
+          question: 'What is GEO?',
           answer:
-            "Some fixes, like a complete Google Business Profile, can help within weeks. Rankings for competitive searches usually take a few months of steady work. We'll tell you what to expect for your market during the audit.",
+            "GEO, or generative engine optimization, is basically SEO for AI tools. ChatGPT, Perplexity, Gemini, and Google's AI Overviews answer questions by pulling from websites, listings, and reviews. GEO makes sure they find accurate information about your business and have reasons to recommend it.",
         },
         {
-          question: 'What is AI search optimization?',
+          question: 'How is GEO different from SEO?',
           answer:
-            "Tools like ChatGPT, Perplexity, and Google's AI Overviews answer questions by pulling from websites and listings. We structure your site and listings so those tools find accurate information about your business and can recommend it.",
+            "SEO helps you rank in Google's list of links. GEO helps you show up in the answer an AI tool writes. Both reward clear, accurate, well-structured information, so they work best together.",
         },
         {
-          question: 'Can you guarantee a #1 ranking?',
+          question: 'Can you guarantee ChatGPT will recommend me?',
           answer:
-            "No one honestly can, because Google controls the rankings. What we can do is fix what's holding you back and show you the progress every month.",
+            'No. No one controls what AI tools say. What we can do is make sure they have accurate, complete information about you, and track how that changes over time.',
+        },
+        {
+          question: 'How long does it take to show up in AI answers?',
+          answer:
+            "It depends on the tool and your industry. Fixes like consistent business info and structured data can be picked up within weeks. Building the reviews and mentions AI tools rely on takes longer. We track how AI tools describe you and report progress every month.",
+        },
+        {
+          question: 'Do you offer AI search optimization in Kansas City?',
+          answer:
+            "Yes. We're based in Kansas City, so we're happy to meet local businesses in person, and we work with businesses across the country too.",
         },
       ],
     },
@@ -182,54 +220,15 @@ export const services: Service[] = [
     slug: 'google-meta-ads',
     icon: Megaphone,
     title: 'Google & Meta ads',
-    summary: 'Campaigns tracked all the way to calls, bookings, and sales.',
-    description:
-      'Campaigns built around the customers you actually want, with conversion tracking so you can see which dollars turned into calls, bookings, or sales. We manage the budget and send you a plain-English report every month.',
-    tags: ['Google Ads', 'Meta Ads', 'Conversion tracking', 'Monthly reports'],
+    summary: "Good advertising doesn't cost you money. It makes you money.",
+    image: { src: adsImg, lightSrc: adsImgLight, plainSrc: adsImgPlain, plainLightSrc: adsImgPlainLight, alt: 'A sponsored Google result for same-day AC repair from Your Business, next to a chart of calls and bookings' },
     page: {
-      metaTitle: 'Google & Meta Ads Management for Small Businesses | Billings Builds',
+      metaTitle: 'Google & Meta Ads Management | Billings Builds',
       metaDescription:
-        'Google and Meta ad campaigns for small businesses, with conversion tracking that ties every call, form, and booking back to the ad that brought it in.',
+        'Google and Meta ad campaigns with conversion tracking that ties every call, form, and booking back to the ad that brought it in.',
       headline: 'Ad spend you can actually track.',
       intro:
         'Google and Meta ads can bring in customers fast, or burn through your budget. We set up campaigns around the customers you want and track every call, form, and booking back to the ad that brought it in.',
-      included: [
-        {
-          title: 'Campaign setup',
-          description:
-            'Account structure, targeting, keywords, and audiences built around your services and where your customers are.',
-        },
-        {
-          title: 'Ad creative',
-          description:
-            'Ad copy and visuals written for your customers, then tested and refined over time.',
-        },
-        {
-          title: 'Conversion tracking',
-          description:
-            'Calls, form fills, and bookings tracked back to the campaign and keyword that drove them.',
-        },
-        {
-          title: 'Landing pages',
-          description:
-            'Pages built to match each campaign, so the people who click have a reason to reach out.',
-        },
-        {
-          title: 'Ongoing management',
-          description:
-            "We adjust bids, budgets, and targeting every month based on what's bringing in customers.",
-        },
-        {
-          title: 'Plain-English reports',
-          description: "What you spent, what came in, and what we're changing next.",
-        },
-      ],
-      goodFit: [
-        'You need more customers soon, not in six months',
-        "You've tried ads before and couldn't tell if they worked",
-        'Your business is seasonal and you want to turn demand up or down',
-        "You're paying for ads and don't understand the reports",
-      ],
       faqs: [
         {
           question: 'How much should I spend on ads?',
@@ -250,67 +249,33 @@ export const services: Service[] = [
     },
   },
   {
-    slug: 'website-hosting',
-    icon: ShieldCheck,
-    title: 'Hosting & care',
-    summary: 'Hosting, backups, security, and edits when you need them.',
-    description:
-      'We host it, back it up, keep it secure, and make the small changes you text us about. You stay focused on running your business.',
-    tags: ['Hosting', 'Backups', 'Security', 'Edits on request'],
+    slug: 'google-seo',
+    icon: Search,
+    title: 'SEO: Optimize for Google',
+    summary: "A good Google ranking turns 'near me' searches into calls.",
+    image: { src: googleImg, lightSrc: googleImgLight, plainSrc: googleImgPlain, plainLightSrc: googleImgPlainLight, alt: 'Google Maps results with Your Business ranked first among HVAC contractors and pinned on the map' },
     page: {
-      metaTitle: 'Website Hosting & Maintenance for Small Businesses | Billings Builds',
+      metaTitle: 'Google SEO & Maps Optimization | Billings Builds',
       metaDescription:
-        'Website hosting, backups, security updates, and edits on request for small businesses. Talk directly to the people who built your site.',
-      headline: 'Your website, handled.',
+        'Rank higher on Google search and Google Maps. Google Business Profile, on-page SEO, local listings, reviews, and plain-English monthly reports.',
+      headline: 'Get found on Google and Maps.',
       intro:
-        'We host it, back it up, keep it secure, and make the small changes you text us about. You stay focused on running your business.',
-      included: [
-        {
-          title: 'Fast, reliable hosting',
-          description: 'Your site runs on modern hosting built for speed, with SSL included.',
-        },
-        {
-          title: 'Backups',
-          description: 'Regular backups so your site can be restored if anything goes wrong.',
-        },
-        {
-          title: 'Security & updates',
-          description: 'We keep everything up to date and watch for problems before they become outages.',
-        },
-        {
-          title: 'Edits on request',
-          description:
-            "New photos, updated hours, a new service page. Send us a message and we'll handle it.",
-        },
-        {
-          title: 'Uptime monitoring',
-          description: 'If your site goes down, we find out and fix it.',
-        },
-        {
-          title: 'Direct support',
-          description: 'You reach the people who built your site, not a ticket queue.',
-        },
-      ],
-      goodFit: [
-        "You don't want to think about your website",
-        'Your current host is slow or unreliable',
-        'Small updates take weeks or cost extra every time',
-        'Nobody is sure who has the login to your website',
-      ],
+        'When someone nearby needs what you sell, they search Google or check Maps. We make sure your business shows up near the top.',
       faqs: [
         {
-          question: "Can you host a site you didn't build?",
+          question: 'How long does SEO take to work?',
           answer:
-            "Often, yes. We'll look at it during your audit and tell you whether it makes sense to move it or rebuild it.",
+            "Some fixes, like a complete Google Business Profile, can help within weeks. Rankings for competitive searches usually take a few months of steady work. We'll tell you what to expect for your market during the audit.",
         },
         {
-          question: 'What counts as a small edit?',
+          question: 'Can you guarantee a #1 ranking?',
           answer:
-            'Things like updating text, photos, hours, or prices, or adding a simple page. Bigger changes, like a redesign or new features, get scoped and priced separately.',
+            "No one honestly can, because Google controls the rankings. What we can do is fix what's holding you back and show you the progress every month.",
         },
         {
-          question: 'What if I want to leave?',
-          answer: "Your site and domain are yours. We'll help you move them wherever you want.",
+          question: 'Do you also optimize for AI search?',
+          answer:
+            "Yes, as a separate service. Optimize for AI covers ChatGPT, Gemini, and Google's AI Overviews. Many of the same fixes help both, so they work well together.",
         },
       ],
     },

@@ -1,17 +1,19 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { ArrowRight, Check, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronRight } from 'lucide-react'
 import { CtaButton } from '@/components/CtaButton'
 import { SectionBadge } from '@/components/SectionBadge'
-import { ServiceCard } from '@/components/ServiceCard'
-import { AuditCta } from '@/components/AuditCta'
+import { ServiceImage } from '@/components/ServiceImage'
+import { StatTile } from '@/components/StatTile'
+import { LeadForm } from '@/components/LeadForm'
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion'
-import { getService, services, type Service } from '@/lib/services'
+import { getService, type Service } from '@/lib/services'
 import { trackAuditClick } from '@/lib/analytics'
+import { isLeadFormType } from '@/lib/leadForms'
 
 export const Route = createFileRoute('/services/$slug')({
   loader: ({ params }) => {
@@ -43,7 +45,16 @@ export const Route = createFileRoute('/services/$slug')({
                 name: title,
                 description: page.metaDescription,
                 url,
+                serviceType: page.eyebrow ?? title,
                 provider: { '@id': 'https://billingsbuilds.com/#business' },
+                areaServed: { '@type': 'Country', name: 'United States' },
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://billingsbuilds.com/' },
+                  { '@type': 'ListItem', position: 2, name: title, item: url },
+                ],
               },
               {
                 '@type': 'FAQPage',
@@ -66,99 +77,110 @@ export const Route = createFileRoute('/services/$slug')({
 // ─── Sections ────────────────────────────────────────────────────────────────
 
 function ServiceHero({ service }: { service: Service }) {
-  const { icon: Icon, title, page } = service
+  const { icon: Icon, title, page, image } = service
 
   return (
-    <section className="pt-36 pb-20 sm:pb-28">
-      <div className="section-container">
-        <nav aria-label="Breadcrumb" className="mb-10">
-          <ol className="flex items-center gap-1.5 text-sm text-zinc-500">
-            <li>
-              <Link to="/" hash="services" className="hover:text-white transition-colors">
-                Services
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <ChevronRight className="h-3.5 w-3.5" />
-            </li>
-            <li aria-current="page" className="text-zinc-300">
-              {title}
-            </li>
-          </ol>
-        </nav>
+    <section className="relative overflow-hidden border-b border-white/8 bg-background dot-texture pt-32 pb-20 sm:pb-28">
+      <div className="section-container relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+        <div>
+          <nav aria-label="Breadcrumb" className="mb-8">
+            <ol className="flex items-center gap-1.5 text-sm text-zinc-500">
+              <li>
+                <Link to="/" hash="services" className="hover:text-white transition-colors">
+                  Services
+                </Link>
+              </li>
+              <li aria-hidden="true">
+                <ChevronRight className="h-3.5 w-3.5" />
+              </li>
+              <li aria-current="page" className="text-zinc-300">
+                {title}
+              </li>
+            </ol>
+          </nav>
 
-        <div className="flex items-center gap-3 mb-6">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-red-500/30 bg-red-500/10 text-red-500">
-            <Icon className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-red-500">
-            {title}
-          </span>
-        </div>
+          <div className="mb-6 flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-red-500/30 bg-red-500/10 text-red-500">
+              <Icon className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-red-500">
+              {page.eyebrow ?? title}
+            </span>
+          </div>
 
-        <h1 className="font-display font-semibold tracking-tight leading-[0.95] text-white text-[clamp(2.75rem,7vw,5.5rem)] max-w-5xl">
-          {page.headline}
-        </h1>
+          <h1 className="font-display font-semibold tracking-tight leading-[0.95] text-white text-[clamp(2.5rem,6vw,4.75rem)]">
+            {page.headline}
+          </h1>
+          <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-zinc-400">{page.intro}</p>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-          <p className="text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
-            {page.intro}
-          </p>
-          <Link to="/contact" className="w-full sm:w-auto" onClick={() => trackAuditClick('service_hero')}>
-            <CtaButton size="lg" className="w-full sm:w-auto px-8 py-5 text-sm">
-              Schedule a Free Audit
+          <a
+            href="#get-started"
+            className="mt-10 inline-block w-full sm:w-auto"
+            onClick={() => trackAuditClick('service_hero')}
+          >
+            <CtaButton size="lg" className="w-full sm:w-auto px-8 py-6 text-base">
+              Get Started
               <ArrowRight className="ml-2 h-4 w-4" />
             </CtaButton>
-          </Link>
+          </a>
         </div>
-      </div>
-    </section>
-  )
-}
 
-function IncludedSection({ service }: { service: Service }) {
-  return (
-    <section className="py-24 sm:py-32 border-t border-white/5">
-      <div className="section-container">
-        <SectionBadge>What's included</SectionBadge>
-        <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none mb-16">
-          What you get
-        </h2>
-
-        <ol className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {service.page.included.map(({ title, description }, i) => (
-            <li key={title} className="border-t border-white/10 pt-6">
-              <span className="font-display text-sm text-zinc-600">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 className="mt-3 font-display text-xl font-medium text-white">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{description}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  )
-}
-
-function GoodFitSection({ service }: { service: Service }) {
-  return (
-    <section className="py-24 sm:py-32 border-t border-white/5">
-      <div className="section-container grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <SectionBadge>Is this for you?</SectionBadge>
-          <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none">
-            A good fit if…
-          </h2>
+          <ServiceImage image={image} variant="plain" className="w-full" />
         </div>
-        <ul className="divide-y divide-white/10 border-y border-white/10">
-          {service.page.goodFit.map((item) => (
-            <li key={item} className="flex items-start gap-4 py-5 text-zinc-300">
-              <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-500" aria-hidden="true" />
-              {item}
-            </li>
+      </div>
+    </section>
+  )
+}
+
+function StatsSection({ service }: { service: Service }) {
+  const { stats, statsDetail } = service.page
+  if (!stats?.length) return null
+
+  return (
+    <section className="py-20 sm:py-24 border-t border-white/5">
+      <div className="section-container">
+        <SectionBadge>By the numbers</SectionBadge>
+        <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none mb-14">
+          {service.page.statsHeading ?? 'The way people search has changed'}
+        </h2>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {stats.map((stat) => (
+            <StatTile key={stat.label} stat={stat} />
           ))}
         </ul>
+        {statsDetail && (
+          <div className="mt-16 grid gap-8 border-t border-white/10 pt-16 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+            <h3 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight leading-none">
+              {statsDetail.heading}
+            </h3>
+            <div className="space-y-5 text-lg leading-relaxed text-zinc-400">
+              {statsDetail.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function ExplainerSection({ service }: { service: Service }) {
+  const { explainer } = service.page
+  if (!explainer) return null
+
+  return (
+    <section className="py-20 sm:py-24 border-t border-white/5 bg-card">
+      <div className="section-container grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none">
+          {explainer.heading}
+        </h2>
+        <div className="space-y-5 text-lg leading-relaxed text-zinc-400">
+          {explainer.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -166,7 +188,7 @@ function GoodFitSection({ service }: { service: Service }) {
 
 function FaqSection({ service }: { service: Service }) {
   return (
-    <section className="py-24 sm:py-32 border-t border-white/5">
+    <section className="py-24 sm:py-32 border-t border-white/5 bg-card">
       <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         <div>
           <SectionBadge>FAQ</SectionBadge>
@@ -191,23 +213,26 @@ function FaqSection({ service }: { service: Service }) {
   )
 }
 
-function OtherServicesSection({ service }: { service: Service }) {
+function GetStartedSection({ service }: { service: Service }) {
   return (
-    <section className="py-24 sm:py-32 border-t border-white/5">
-      <div className="section-container">
-        <SectionBadge>More services</SectionBadge>
-        <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none mb-12">
-          They work best together
-        </h2>
-        <ul className="grid gap-4 md:grid-cols-3">
-          {services.map((other, i) =>
-            other.slug === service.slug ? null : (
-              <li key={other.slug}>
-                <ServiceCard service={other} index={i} compact />
-              </li>
-            ),
-          )}
-        </ul>
+    <section id="get-started" className="scroll-mt-24 py-24 sm:py-32 border-t border-white/5">
+      <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+        <div>
+          <SectionBadge>{service.title}</SectionBadge>
+          <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none">
+            Get Started
+          </h2>
+          <p className="mt-6 max-w-md text-zinc-400 leading-relaxed">
+            Leave your information and we'll get in touch to show you what we offer and see if we can help you grow faster.
+          </p>
+        </div>
+        <div className="rounded-3xl glass-card border border-white/8 p-6 sm:p-10">
+          <LeadForm
+            initialType={isLeadFormType(service.slug) ? service.slug : 'audit'}
+            location="service_page"
+            submitLabel="Get Started"
+          />
+        </div>
       </div>
     </section>
   )
@@ -221,11 +246,10 @@ function ServicePage() {
   return (
     <main>
       <ServiceHero service={service} />
-      <IncludedSection service={service} />
-      <GoodFitSection service={service} />
+      <ExplainerSection service={service} />
+      <StatsSection service={service} />
       <FaqSection service={service} />
-      <OtherServicesSection service={service} />
-      <AuditCta />
+      <GetStartedSection service={service} />
     </main>
   )
 }
