@@ -193,13 +193,31 @@ function FaqSection({ service }: { service: Service }) {
           </a>
         </div>
         <Accordion type="single" collapsible className="border-t border-white/10">
-          {service.page.faqs.map(({ question, answer, link }) => (
+          {service.page.faqs.map(({ question, answer, link, sources }) => (
             <AccordionItem key={question} value={question} className="border-white/10">
               <AccordionTrigger className="py-6 font-display text-lg font-medium text-white hover:no-underline hover:text-red-500 cursor-pointer">
                 {question}
               </AccordionTrigger>
               <AccordionContent className="pb-6 text-base leading-relaxed text-zinc-400">
                 {answer}
+                {sources && (
+                  <span className="mt-3 block text-xs text-zinc-500">
+                    Sources:{' '}
+                    {sources.map(({ label, url }, i) => (
+                      <span key={url}>
+                        {i > 0 && ', '}
+                        <a
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline-offset-4 hover:text-white hover:underline"
+                        >
+                          {label}
+                        </a>
+                      </span>
+                    ))}
+                  </span>
+                )}
                 {link && (
                   <Link
                     to="/services/$slug"

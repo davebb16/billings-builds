@@ -29,6 +29,8 @@ export interface ServiceFaq {
   answer: string
   /** Optional link to another service page, shown after the answer */
   link?: { label: string; slug: string }
+  /** Sources for any claims in the answer, shown as small links under it */
+  sources?: { label: string; url: string }[]
 }
 
 export interface Service {
@@ -106,8 +108,8 @@ export const services: Service[] = [
       statsDetail: {
         heading: 'How we keep your site fast',
         paragraphs: [
-          'Speed comes down to how a site is built. We write every site from clean, modern code instead of stacking plugins on a page builder, compress every image, and only load what each page needs. That means it opens quickly on any phone, ranks better on Google, and is ready for AI search from day one.',
-          'Once someone lands, we make it easy for them to become a customer. Your phone number is a tap away, your services are easy to find, and quote requests land straight in your inbox, day or night.',
+          'Speed comes down to how a site is built. We write every site from the ground up instead of stacking plugins on a clunky page builder. We compress every image and only load what each page needs, so it opens fast on phones and is optimized to show up on Google and AI search from day one.',
+          'Once someone visits your page, the real magic begins. A custom funnel designed specifically for your business helps turn those visitors into customers. After launch, we can track how things are working in real time, so we can continuously improve.',
         ],
       },
       faqs: [
@@ -115,6 +117,15 @@ export const services: Service[] = [
           question: 'How long does a new website take?',
           answer:
             "The exact timeline depends on how many pages you need and how quickly we get your content and feedback. Speed is very important to us, and we'll provide a timeline in your written plan before anything starts.",
+        },
+        {
+          question: 'Do you use WordPress, Wix, or another page builder?',
+          answer:
+            "No. We build every site from scratch with React, the same library Netflix and Airbnb use for their websites, along with TypeScript, Tailwind CSS, and Vercel's global hosting network. The web moves fast, so we keep testing what's new and adopt anything that makes sites faster or easier to find.",
+          sources: [
+            { label: 'Netflix Tech Blog', url: 'https://netflixtechblog.com/modernizing-the-web-playback-ui-1ad2f184a5a0' },
+            { label: 'Airbnb Tech Blog', url: 'https://medium.com/airbnb-engineering/moving-airbnb-search-to-react-b85b815e166c' },
+          ],
         },
         {
           question: 'Do I own the website?',
@@ -134,7 +145,7 @@ export const services: Service[] = [
         {
           question: 'Do you use AI to build websites?',
           answer:
-            'We believe modern tools such as AI are a valuable tool, but should be used to improve quality, not to replace the actual thinking behind the page. Every design, page, and line of copy is shaped and reviewed by someone who knows your business.',
+            'Yes. When used correctly, AI allows better sites to be made faster. Quality is one of our top priorities, and we believe AI should be used to deliver a better result to you, not to replace the actual thinking behind the page. Every design, page, and line of copy is shaped and reviewed by someone who knows your business.',
         },
       ],
     },
