@@ -11,8 +11,11 @@ import kcSkyline from '@/assets/images/kc-skyline.webp'
 import kcSkylineSmall from '@/assets/images/kc-skyline-960.webp'
 
 const TITLE = 'Billings Builds | Websites, SEO, GEO, & Ads'
+// Shown when the link is shared (iMessage, social). iMessage trims "Billings Builds |" off TITLE,
+// and the preview image already shows the logo, so the shared title uses the hero headline instead
+const SHARE_TITLE = "What's your online marketing missing?"
 const DESCRIPTION =
-  'Hand-built websites, Google & AI search optimization, and ads that bring in customers. Get a free audit of what your online marketing is missing.'
+  'Kansas City-based agency that builds modern websites, gets you found on Google & AI search, and runs your ads. Get a free marketing audit today.'
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -20,11 +23,11 @@ export const Route = createFileRoute('/')({
       { title: TITLE },
       { name: 'description', content: DESCRIPTION },
       { property: 'og:type', content: 'website' },
-      { property: 'og:title', content: TITLE },
+      { property: 'og:title', content: SHARE_TITLE },
       { property: 'og:description', content: DESCRIPTION },
       { property: 'og:url', content: 'https://billingsbuilds.com/' },
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: TITLE },
+      { name: 'twitter:title', content: SHARE_TITLE },
       { name: 'twitter:description', content: DESCRIPTION },
     ],
     links: [{ rel: 'canonical', href: 'https://billingsbuilds.com/' }],
