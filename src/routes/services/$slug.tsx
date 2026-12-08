@@ -179,7 +179,7 @@ function FaqSection({ service }: { service: Service }) {
           </h2>
           <p className="mt-6 max-w-sm text-lg leading-relaxed text-zinc-400">
           Answers to the our most frequent questions. Have 
-  another question? Let us know below and talk it 
+  another question? Send it below and talk it 
   over with an expert.
           </p>
           {/* Scrolls to this page's Get Started form */}
