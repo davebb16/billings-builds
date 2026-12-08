@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { ArrowRight, ChevronRight } from 'lucide-react'
+import { ArrowDown, ArrowRight, ChevronRight } from 'lucide-react'
 import { CtaButton } from '@/components/CtaButton'
 import { SectionBadge } from '@/components/SectionBadge'
 import { ServiceImage } from '@/components/ServiceImage'
@@ -173,8 +173,22 @@ function FaqSection({ service }: { service: Service }) {
         <div>
           <SectionBadge>FAQ</SectionBadge>
           <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none">
-            Questions
+            Common Questions
           </h2>
+          <p className="mt-6 max-w-sm text-lg leading-relaxed text-zinc-400">
+          Answers to the our most frequent questions. Have 
+  another question? Let us know below and talk it 
+  over with an expert.
+          </p>
+          {/* Scrolls to this page's Get Started form */}
+          <a
+            href="#get-started"
+            onClick={() => trackAuditClick('service_page')}
+            className="group mt-6 inline-flex items-center font-medium text-red-500 hover:text-red-400"
+          >
+            Ask us a question
+            <ArrowDown className="ml-1 h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+          </a>
         </div>
         <Accordion type="single" collapsible className="border-t border-white/10">
           {service.page.faqs.map(({ question, answer, link }) => (

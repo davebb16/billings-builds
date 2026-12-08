@@ -19,7 +19,7 @@ const jsonLd = {
       logo: 'https://billingsbuilds.com/web-app-manifest-512x512.png',
       image: 'https://billingsbuilds.com/share-favicon.png',
       description:
-        'Hand-built websites, Google and AI search optimization, digital advertising, and website hosting.',
+        'Modern websites, Google and AI search optimization, digital advertising, and website hosting.',
       founder: {
         '@type': 'Person',
         name: 'David Billings',
