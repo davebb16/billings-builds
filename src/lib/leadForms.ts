@@ -40,7 +40,7 @@ export type LeadQuestion = TextQuestion | ChoiceQuestion
 
 export interface LeadFormDefinition {
   type: LeadFormType
-  /** Shown in the contact page picker and in the lead email */
+  /** Shown in the lead email */
   label: string
   /** Heading above the first question. Later questions can start their own section */
   heading: string
@@ -260,15 +260,6 @@ export const leadForms: Record<LeadFormType, LeadFormDefinition> = {
     ],
   },
 }
-
-/** Order of the options in the contact page picker */
-export const leadFormOrder: LeadFormType[] = [
-  'audit',
-  'website-design',
-  'ai-search-optimization',
-  'google-meta-ads',
-  'google-seo',
-]
 
 export function isLeadFormType(value: unknown): value is LeadFormType {
   return typeof value === 'string' && value in leadForms

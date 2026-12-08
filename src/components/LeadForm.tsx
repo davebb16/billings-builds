@@ -24,7 +24,6 @@ import { trackEvent } from '@/lib/analytics'
 import { sendEmail } from '@/lib/email'
 import { getVisitorInfo, saveVisitorInfo } from '@/lib/visitorInfo'
 import {
-  leadFormOrder,
   leadForms,
   type LeadFormDefinition,
   type LeadFormType,
@@ -146,10 +145,8 @@ function previewStep2(): 1 | 2 {
 }
 
 interface LeadFormProps {
-  /** Which questionnaire step 2 starts on */
+  /** Which questionnaire step 2 shows */
   initialType: LeadFormType
-  /** Let the visitor switch questionnaires in step 2 (contact page) */
-  showTypePicker?: boolean
   /** Where the form lives, for analytics */
   location: 'contact_page' | 'service_page'
   /** Submit button text */
@@ -160,12 +157,11 @@ interface LeadFormProps {
 
 export function LeadForm({
   initialType,
-  showTypePicker = false,
   location,
   submitLabel = 'Get My Free Audit',
 }: LeadFormProps) {
   const [step, setStep] = useState<1 | 2>(previewStep2)
-  const [type, setType] = useState<LeadFormType>(initialType)
+  const type = initialType
   const [finished, setFinished] = useState<'answered' | 'skipped' | null>(null)
   const definition = leadForms[type]
 
@@ -383,32 +379,7 @@ export function LeadForm({
               </p>
             </div>
 
-          {showTypePicker && (
-            <div className="space-y-2">
-              <p id="lead-type-label" className={labelClass}>
-                What do you need help with?
-              </p>
-              <ToggleGroup
-                type="single"
-                value={type}
-                onValueChange={(value) => {
-                  if (value) setType(value as LeadFormType)
-                }}
-                aria-labelledby="lead-type-label"
-                className="flex-wrap justify-start gap-2"
-              >
-                {leadFormOrder.map((option) => (
-                  <ToggleGroupItem key={option} value={option} className={chipClass}>
-                    {leadForms[option].label}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-            </div>
-          )}
-
-          {/* Remount per questionnaire so each starts with a clean form and schema */}
           <AnswersStep
-            key={type}
             definition={definition}
             isPending={details.isPending}
             isError={details.isError}

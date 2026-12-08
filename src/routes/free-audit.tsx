@@ -63,7 +63,7 @@ function FreeAuditPage() {
           </div>
 
           <div className="rounded-3xl glass-card border border-white/8 p-6 sm:p-10">
-            <LeadForm initialType={service ?? 'audit'} showTypePicker location="contact_page" />
+            <LeadForm initialType={service ?? 'audit'} location="contact_page" />
           </div>
         </div>
       </div>
