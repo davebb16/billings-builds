@@ -47,7 +47,7 @@ function FreeAuditPage() {
   const { service } = Route.useSearch()
 
   return (
-    <main className="min-h-screen pt-32 pb-24">
+    <main className="min-h-screen pt-32 sm:pb-24">
       <div className="section-container">
         <div className="mx-auto max-w-2xl">
           <div className="mb-12 text-center">
@@ -62,7 +62,8 @@ function FreeAuditPage() {
             
           </div>
 
-          <div className="rounded-3xl glass-card border border-white/8 p-6 sm:p-10">
+          {/* Full-bleed band on phones, rounded card from sm up */}
+          <div className="-mx-4 rounded-none border-x-0 sm:mx-0 sm:border-x glass-card border-white/8 p-6 sm:rounded-3xl sm:p-10">
             <LeadForm initialType={service ?? 'audit'} location="contact_page" />
           </div>
         </div>

@@ -6,12 +6,13 @@ import { trackAuditClick } from '@/lib/analytics'
 /** Closing "free audit" call-to-action card used at the bottom of most pages */
 export function AuditCta() {
   return (
-    <section className="py-24 sm:py-32 border-t border-white/5">
+    <section className="sm:border-t sm:border-white/5 sm:py-32">
       <div className="section-container">
-        <div className="relative rounded-3xl overflow-hidden px-6 py-16 sm:p-20 text-center bg-card border border-border">
+        {/* Phones: a full-bleed band (no side or vertical padding, square corners). sm and up: a rounded card */}
+        <div className="relative -mx-4 overflow-hidden rounded-none border-y border-border bg-card px-6 py-16 text-center sm:mx-0 sm:rounded-3xl sm:border sm:p-20">
           <div className="relative z-10">
             
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white  mb-5 max-w-2xl mx-auto">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-5 max-w-2xl mx-auto">
               Are you ready to scale your business?
             </h2>
             <p className="text-zinc-400 text-base mb-10 max-w-xl mx-auto leading-relaxed">

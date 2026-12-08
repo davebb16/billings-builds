@@ -41,21 +41,22 @@ export const Route = createFileRoute('/')({
 
 function HeroSection() {
   return (
-    <section className="theme-dark relative min-h-svh flex flex-col justify-center overflow-hidden bg-background text-foreground">
+    <section className="theme-dark relative flex flex-col justify-center overflow-hidden bg-background text-foreground sm:min-h-svh">
+      {/* Full screen from sm up. On phones it sizes to its content, so the services start peeking in below */}
       <SpaceBackground />
 
-      <div className="section-container relative z-10 w-full pt-36 pb-16 sm:pb-24 flex flex-col items-center text-center">
+      <div className="section-container relative z-10 w-full pt-36 pb-16 sm:pb-24 flex flex-col items-start text-left sm:items-center sm:text-center">
 
-        <h1 className="font-display font-semibold tracking-tight leading-[0.92] text-white text-[clamp(3rem,10vw,5.5rem)] max-w-6xl mx-auto">
+        <h1 className="font-display font-semibold tracking-tight leading-[0.92] text-white text-[clamp(2.25rem,9vw,5.5rem)] max-w-6xl sm:mx-auto">
           What's your online
           <br />
           marketing <span className="text-red-500">missing</span>?
         </h1>
 
-        <div className="mt-10 sm:mt-12 flex flex-col items-center gap-10">
-          <p className="text-base sm:text-lg text-zinc-400 max-w-3xl mx-auto leading-relaxed">
+        <div className="mt-8 sm:mt-12 flex flex-col items-start gap-10 sm:items-center">
+          <p className="text-base sm:text-lg text-zinc-400 max-w-3xl sm:mx-auto leading-relaxed">
           Maybe it's your Google ranking, how you show up in AI search, your
-  website, or your ads. <br/> We'll find what's costing you customers,
+  website, or your ads. <br className="hidden sm:block" /> We'll find what's costing you customers,
   then help you fix it.
           </p>
 
@@ -75,7 +76,7 @@ What's Holding Me Back?               <ArrowRight className="ml-2 h-4 w-4" />
       <a
         href="#services"
         aria-label="Scroll to services"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-zinc-600 hover:text-zinc-400 transition-colors cursor-pointer z-10"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-1.5 text-zinc-600 hover:text-zinc-400 transition-colors cursor-pointer z-10"
       >
         <span className="text-xs tracking-widest uppercase">Scroll</span>
         <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
@@ -86,7 +87,7 @@ What's Holding Me Back?               <ArrowRight className="ml-2 h-4 w-4" />
 
 function ServicesSection() {
   return (
-    <section id="services" className="py-24 sm:py-32 border-t border-white/5 scroll-mt-20">
+    <section id="services" className="pt-16 pb-24 sm:py-32 border-t border-white/5 scroll-mt-20">
       <div className="section-container">
         <div className="mb-16 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>

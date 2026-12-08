@@ -46,7 +46,7 @@ const details = [
 
 function ContactPage() {
   return (
-    <main className="min-h-screen pt-32 pb-24">
+    <main className="min-h-screen pt-32 sm:pb-24">
       <div className="section-container">
         <div className="mx-auto mb-14 max-w-2xl text-center">
           <SectionBadge>Contact</SectionBadge>
@@ -58,11 +58,11 @@ function ContactPage() {
           </p>
         </div>
 
-        <div className="mx-auto flex max-w-3xl flex-col gap-6">
+        <div className="mx-auto flex max-w-3xl flex-col sm:gap-6">
           <Link
             to="/free-audit"
             onClick={() => trackAuditClick('contact_page')}
-            className="group flex flex-col items-center gap-3 rounded-2xl border border-red-500/25 bg-red-500/[0.06] p-5 text-center transition-colors hover:border-red-500/50 hover:bg-red-500/10 sm:flex-row sm:justify-between sm:text-left"
+            className="group -mx-4 flex flex-col items-center gap-3 rounded-none border-x-0 sm:mx-0 sm:rounded-2xl sm:border-x border border-red-500/25 bg-red-500/[0.06] p-5 text-center transition-colors hover:border-red-500/50 hover:bg-red-500/10 sm:flex-row sm:justify-between sm:text-left"
           >
             <div>
               <p className="font-display text-lg font-medium text-white">Want a free marketing audit?</p>
@@ -76,14 +76,15 @@ function ContactPage() {
             </span>
           </Link>
 
-          <div className="rounded-3xl glass-card border border-white/8 p-6 sm:p-10">
+          {/* Cards are full-bleed bands on phones, rounded cards from sm up */}
+          <div className="-mx-4 rounded-none border-x-0 sm:mx-0 sm:border-x glass-card border-white/8 p-6 sm:rounded-3xl sm:p-10">
             <h2 className="font-display text-2xl font-semibold text-white mb-6">Send us a message</h2>
             <ContactForm />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="-mx-4 grid sm:mx-0 sm:grid-cols-2 sm:gap-4">
             {details.map(({ icon: Icon, label, value, href, event }) => (
-              <div key={label} className="flex flex-col items-center gap-3 rounded-2xl glass-card p-5 text-center">
+              <div key={label} className="flex flex-col items-center gap-3 rounded-none border-x-0 glass-card p-5 text-center sm:rounded-2xl sm:border-x">
                 <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5">
                   <Icon className="h-5 w-5 text-zinc-500" aria-hidden="true" />
                 </span>

@@ -80,54 +80,56 @@ function ServiceHero({ service }: { service: Service }) {
   const { icon: Icon, title, page, image } = service
 
   return (
-    <section className="relative overflow-hidden border-b border-white/8 bg-background dot-texture pt-32 pb-20 sm:pb-28">
-      <div className="section-container relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-        <div>
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex items-center gap-1.5 text-sm text-zinc-500">
-              <li>
-                <Link to="/" hash="services" className="hover:text-white transition-colors">
-                  Services
-                </Link>
-              </li>
-              <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5" />
-              </li>
-              <li aria-current="page" className="text-zinc-300">
-                {title}
-              </li>
-            </ol>
-          </nav>
+    <section className="relative overflow-hidden border-b border-white/8 bg-background dot-texture pt-28 pb-16 sm:pt-32 sm:pb-28">
+      {/* Phones: red label, headline + intro, a smaller graphic, then the button (no breadcrumb; Google
+          still gets it from the JSON-LD). lg: everything on the left, graphic on the right */}
+      <div className="section-container relative grid gap-6 sm:gap-8 lg:grid-cols-[1.05fr_1fr] lg:content-center lg:gap-x-16 lg:gap-y-0">
+        <nav aria-label="Breadcrumb" className="hidden sm:block lg:col-start-1 lg:row-start-1 lg:mb-8 lg:self-end">
+          <ol className="flex items-center gap-1.5 text-sm text-zinc-500">
+            <li>
+              <Link to="/" hash="services" className="hover:text-white transition-colors">
+                Services
+              </Link>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="h-3.5 w-3.5" />
+            </li>
+            <li aria-current="page" className="text-zinc-300">
+              {title}
+            </li>
+          </ol>
+        </nav>
 
-          <div className="mb-6 flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-red-500/30 bg-red-500/10 text-red-500">
-              <Icon className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-red-500">
-              {page.eyebrow ?? title}
-            </span>
-          </div>
+        <div className="flex items-center gap-2.5 sm:gap-3 lg:col-start-1 lg:row-start-2 lg:mb-6">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-red-500/30 bg-red-500/10 text-red-500 sm:h-8 sm:w-8 sm:rounded-lg">
+            <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+          </span>
+          <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.15em] text-red-500 sm:text-xs sm:tracking-[0.2em]">
+            {page.eyebrow ?? title}
+          </span>
+        </div>
 
-          <h1 className="font-display font-semibold tracking-tight leading-[0.95] text-white text-[clamp(2.5rem,6vw,4.75rem)]">
+        <div className="lg:col-start-1 lg:row-start-3">
+          <h1 className="font-display font-semibold tracking-tight leading-[0.95] text-white text-[clamp(2rem,6vw,4.75rem)]">
             {page.headline}
           </h1>
-          <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-zinc-400">{page.intro}</p>
-
-          <a
-            href="#get-started"
-            className="mt-10 inline-block w-full sm:w-auto"
-            onClick={() => trackAuditClick('service_hero')}
-          >
-            <CtaButton size="lg" className="w-full sm:w-auto px-8 py-6 text-base">
-              Get Started
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </CtaButton>
-          </a>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-400 sm:mt-6 sm:text-lg">{page.intro}</p>
         </div>
 
-        <div>
+        <div className="mx-auto w-11/12 sm:w-full lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:self-center">
           <ServiceImage image={image} variant="plain" priority className="w-full" />
         </div>
+
+        <a
+          href="#get-started"
+          className="inline-block w-full sm:w-auto sm:justify-self-start lg:col-start-1 lg:row-start-4 lg:mt-10 lg:self-start"
+          onClick={() => trackAuditClick('service_hero')}
+        >
+          <CtaButton size="lg" className="w-full sm:w-auto px-8 py-6 text-base">
+            Get Started
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </CtaButton>
+        </a>
       </div>
     </section>
   )
@@ -219,7 +221,7 @@ function FaqSection({ service }: { service: Service }) {
 
 function GetStartedSection({ service }: { service: Service }) {
   return (
-    <section id="get-started" className="scroll-mt-24 py-24 sm:py-32 border-t border-white/5">
+    <section id="get-started" className="scroll-mt-24 pt-24 sm:py-32 border-t border-white/5">
       <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <div>
           <SectionBadge>{service.title}</SectionBadge>
@@ -230,7 +232,8 @@ function GetStartedSection({ service }: { service: Service }) {
             Leave your information and we'll get in touch to show you what we offer and see if we can help you grow faster.
           </p>
         </div>
-        <div className="rounded-3xl glass-card border border-white/8 p-6 sm:p-10">
+        {/* Full-bleed band on phones (no side padding, square corners), rounded card from sm up */}
+        <div className="-mx-4 rounded-none border-x-0 sm:mx-0 sm:border-x glass-card border-white/8 p-6 sm:rounded-3xl sm:p-10">
           <LeadForm
             initialType={isLeadFormType(service.slug) ? service.slug : 'audit'}
             location="service_page"

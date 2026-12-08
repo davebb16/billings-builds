@@ -160,7 +160,7 @@ export function Navbar() {
 
         {/* Mobile menu */}
         {isOpen && (
-          <div className="md:hidden mt-3 pt-3 border-t border-white/8 flex flex-col gap-1">
+          <div className="md:hidden mt-3 pt-3 pb-2 border-t border-white/8 flex flex-col gap-1">
             <Link
               to="/"
               onClick={() => setIsOpen(false)}
