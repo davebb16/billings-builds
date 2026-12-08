@@ -69,7 +69,7 @@ function CountUp({ value, start }: { value: string; start: boolean }) {
 
   // No animation possible: just show the value
   if (!parsed || !isBrowser || prefersReducedMotion()) return <>{value}</>
-  // Waiting to scroll into view: start from zero (screen readers get the real value via aria-label)
+  // Waiting to scroll into view: start from zero (screen readers get the real value from the sr-only text)
   if (!start) {
     return (
       <>
@@ -97,10 +97,9 @@ export function StatTile({ stat }: { stat: ServiceStat }) {
   return (
     <li ref={ref} className="relative flex flex-col overflow-hidden rounded-2xl glass-card p-6">
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-red-500" />
-      <span
-        className="font-display text-5xl font-semibold tracking-tight tabular-nums text-white"
-        aria-label={value}
-      >
+      <span className="font-display text-5xl font-semibold tracking-tight tabular-nums text-white">
+        {/* Screen readers get the real number, not the count-up */}
+        <span className="sr-only">{value}</span>
         <span aria-hidden="true">
           <CountUp value={value} start={inView} />
         </span>

@@ -6,6 +6,8 @@ interface ServiceImageProps {
   width?: number
   height?: number
   loading?: 'lazy' | 'eager'
+  /** Above-the-fold image (the service page hero): fetch it before other images */
+  priority?: boolean
   /** `card`: with the colored background (home page cards). `plain`: no background (service page hero) */
   variant?: 'card' | 'plain'
 }
@@ -17,6 +19,7 @@ export function ServiceImage({
   width = 800,
   height = 500,
   loading,
+  priority = false,
   variant = 'card',
 }: ServiceImageProps) {
   const plain = variant === 'plain'
@@ -29,6 +32,7 @@ export function ServiceImage({
         width={width}
         height={height}
         loading={loading}
+        fetchPriority={priority ? 'high' : undefined}
         className={className}
       />
     </picture>

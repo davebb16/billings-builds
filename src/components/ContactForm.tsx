@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -18,6 +19,7 @@ import { cn } from '@/lib/utils'
 import { trackEvent } from '@/lib/analytics'
 import { sendEmail } from '@/lib/email'
 import { CONTACT_EMAIL } from '@/lib/contactInfo'
+import { getVisitorInfo, saveVisitorInfo } from '@/lib/visitorInfo'
 
 const fieldClass =
   'bg-white/5 border-white/10 text-white placeholder:text-zinc-600 focus:border-red-500/50 focus:ring-red-500/20 transition-colors'
@@ -56,9 +58,25 @@ export function ContactForm() {
     defaultValues: { firstName: '', lastName: '', email: '', phone: '', message: '' },
   })
 
+  // Fill in anything they already gave us on another form (saved in their browser only). Done after
+  // the first render so it matches the prerendered HTML
+  useEffect(() => {
+    const saved = getVisitorInfo()
+    form.reset({
+      firstName: saved.firstName ?? '',
+      lastName: saved.lastName ?? '',
+      email: saved.email ?? '',
+      phone: saved.phone ?? '',
+      message: '',
+    })
+  }, [form])
+
   const mutation = useMutation({
     mutationFn: send,
-    onSuccess: () => trackEvent('contact_message', { location: 'contact_page' }),
+    onSuccess: (_data, { firstName, lastName, email, phone }) => {
+      saveVisitorInfo({ firstName, lastName, email, phone })
+      trackEvent('contact_message', { location: 'contact_page' })
+    },
   })
 
   if (mutation.isSuccess) {
@@ -199,17 +217,17 @@ export function ContactForm() {
           type="submit"
           size="lg"
           disabled={mutation.isPending}
-          className="w-full text-base py-6 hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full text-sm py-5 hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {mutation.isPending ? (
             <>
-              <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               Sending…
             </>
           ) : (
             <>
               Send Message
-              <ArrowRight className="ml-2 h-5 w-5" />
+              <ArrowRight className="ml-2 h-4 w-4" />
             </>
           )}
         </CtaButton>

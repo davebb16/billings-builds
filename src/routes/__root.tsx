@@ -1,4 +1,4 @@
-import { createRootRouteWithContext, HeadContent, Outlet } from '@tanstack/react-router'
+import { createRootRouteWithContext, Outlet } from '@tanstack/react-router'
 import type { QueryClient } from '@tanstack/react-query'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
@@ -17,7 +17,7 @@ const jsonLd = {
       url: 'https://billingsbuilds.com',
       telephone: '+1-816-301-2774',
       logo: 'https://billingsbuilds.com/web-app-manifest-512x512.png',
-      image: 'https://billingsbuilds.com/og-image.png',
+      image: 'https://billingsbuilds.com/share-favicon.png',
       description:
         'Hand-built websites, Google and AI search optimization, digital advertising, and website hosting.',
       founder: {
@@ -64,18 +64,18 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { name: 'author', content: 'David Billings' },
       { property: 'og:site_name', content: 'Billings Builds' },
       { property: 'og:locale', content: 'en_US' },
-      { property: 'og:image', content: 'https://billingsbuilds.com/og-image.png' },
+      // Link preview image (iMessage, Facebook, LinkedIn, X)
+      { property: 'og:image', content: 'https://billingsbuilds.com/share-favicon.png' },
       { property: 'og:image:width', content: '1200' },
-      { property: 'og:image:height', content: '630' },
-      { property: 'og:image:alt', content: 'Billings Builds: websites, SEO, GEO, and ads' },
-      { name: 'twitter:image', content: 'https://billingsbuilds.com/og-image.png' },
+      { property: 'og:image:height', content: '626' },
+      { property: 'og:image:alt', content: 'Billings Builds logo' },
+      { name: 'twitter:image', content: 'https://billingsbuilds.com/share-favicon.png' },
       { 'script:ld+json': jsonLd },
     ],
   }),
+  // <HeadContent /> is rendered separately: main.tsx in the browser, entry-server.tsx when prerendering
   component: () => (
     <div className="grain grid-texture min-h-screen bg-background text-foreground">
-      {/* Prerendering renders the head separately (entry-server.tsx) */}
-      {!import.meta.env.SSR && <HeadContent />}
       <Navbar />
       <Outlet />
       <Footer />

@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
-import { useMemo, useState } from 'react'
-import { useForm, type Resolver } from 'react-hook-form'
+import { Fragment, useEffect, useMemo, useState } from 'react'
+import { useForm, useWatch, type Resolver } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useMutation } from '@tanstack/react-query'
@@ -10,6 +10,7 @@ import { CtaButton } from '@/components/CtaButton'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
   Form,
   FormControl,
@@ -21,6 +22,7 @@ import {
 import { cn } from '@/lib/utils'
 import { trackEvent } from '@/lib/analytics'
 import { sendEmail } from '@/lib/email'
+import { getVisitorInfo, saveVisitorInfo } from '@/lib/visitorInfo'
 import {
   leadFormOrder,
   leadForms,
@@ -50,27 +52,36 @@ type ContactValues = z.infer<typeof contactSchema>
 // ─── Step 2: questionnaire ───────────────────────────────────────────────────
 type AnswerValues = Record<string, string | string[]>
 
+/** Follow-up questions (`showIf`) only appear, and only count, once their trigger answer is picked */
+function isShown(q: LeadQuestion, answers: AnswerValues) {
+  return !q.showIf || answers[q.showIf.id] === q.showIf.equals
+}
+
 function buildAnswersSchema(questions: LeadQuestion[]) {
-  const shape: Record<string, z.ZodType> = {
-    email: z.string().trim().email('Please enter a valid email address'),
-    notes: z.string(),
-  }
+  const shape: Record<string, z.ZodType> = { notes: z.string() }
   for (const q of questions) {
+    // Follow-ups are checked below, since they're only required when shown
+    const required = q.required && !q.showIf
     if (q.kind === 'multi') {
-      shape[q.id] = q.required
-        ? z.array(z.string()).min(1, 'Pick at least one')
-        : z.array(z.string())
+      shape[q.id] = required ? z.array(z.string()).min(1, 'Pick at least one') : z.array(z.string())
     } else if (q.kind === 'choice') {
-      shape[q.id] = q.required ? z.string().min(1, 'Pick one') : z.string()
+      shape[q.id] = required ? z.string().min(1, 'Pick one') : z.string()
     } else {
-      shape[q.id] = q.required ? z.string().trim().min(1, 'Please fill this in') : z.string()
+      shape[q.id] = required ? z.string().trim().min(1, 'Please fill this in') : z.string()
     }
   }
-  return z.object(shape)
+  return z.object(shape).superRefine((answers, ctx) => {
+    for (const q of questions) {
+      if (!q.showIf || !q.required || !isShown(q, answers as AnswerValues)) continue
+      const value = answers[q.id]
+      const empty = Array.isArray(value) ? value.length === 0 : !String(value ?? '').trim()
+      if (empty) ctx.addIssue({ code: 'custom', path: [q.id], message: 'Please fill this in' })
+    }
+  })
 }
 
 function emptyAnswers(questions: LeadQuestion[]): AnswerValues {
-  const values: AnswerValues = { email: '', notes: '' }
+  const values: AnswerValues = { notes: '' }
   for (const q of questions) values[q.id] = q.kind === 'multi' ? [] : ''
   return values
 }
@@ -79,7 +90,7 @@ function emptyAnswers(questions: LeadQuestion[]): AnswerValues {
 type LeadStatus = 'New lead' | 'Lead details'
 
 function formatAnswers(form: LeadFormDefinition, answers: AnswerValues) {
-  const blocks = form.questions.map((q) => {
+  const blocks = form.questions.filter((q) => isShown(q, answers)).map((q) => {
     const value = answers[q.id]
     const text = Array.isArray(value) ? value.join(', ') : value
     return `${q.label}\n${text || '(skipped)'}`
@@ -128,6 +139,12 @@ async function sendLead(
 
 // ─── Components ──────────────────────────────────────────────────────────────
 
+/** Dev only: add `?preview=step2` to any page with this form to open it on the questions */
+function previewStep2(): 1 | 2 {
+  if (!import.meta.env.DEV || typeof window === 'undefined') return 1
+  return new URLSearchParams(window.location.search).get('preview') === 'step2' ? 2 : 1
+}
+
 interface LeadFormProps {
   /** Which questionnaire step 2 starts on */
   initialType: LeadFormType
@@ -147,7 +164,7 @@ export function LeadForm({
   location,
   submitLabel = 'Get My Free Audit',
 }: LeadFormProps) {
-  const [step, setStep] = useState<1 | 2>(1)
+  const [step, setStep] = useState<1 | 2>(previewStep2)
   const [type, setType] = useState<LeadFormType>(initialType)
   const [finished, setFinished] = useState<'answered' | 'skipped' | null>(null)
   const definition = leadForms[type]
@@ -157,10 +174,29 @@ export function LeadForm({
     defaultValues: { firstName: '', lastName: '', businessName: '', website: '', phone: '' },
   })
 
+  // Fill in anything they already gave us on another form (saved in their browser only). Done after
+  // the first render so it matches the prerendered HTML
+  useEffect(() => {
+    const saved = getVisitorInfo()
+    contactForm.reset({
+      firstName: saved.firstName ?? '',
+      lastName: saved.lastName ?? '',
+      businessName: saved.businessName ?? '',
+      website: saved.website ?? '',
+      phone: saved.phone ?? '',
+    })
+  }, [contactForm])
+
+  // Email from an earlier form (the contact form asks for it), included in the lead emails
+  const knownEmail = () => getVisitorInfo().email ?? ''
+
   // Step 1 email: the lead itself (name, business, website, phone)
   const lead = useMutation({
-    mutationFn: (contact: ContactValues) => sendLead('New lead', leadForms[type], contact),
-    onSuccess: () => {
+    mutationFn: (contact: ContactValues) =>
+      // Include their email if they gave it to us on an earlier form
+      sendLead('New lead', leadForms[type], contact, { email: knownEmail() }),
+    onSuccess: (_data, contact) => {
+      saveVisitorInfo(contact)
       // Key event in GA4: we have someone to call. Never send personal details to GA.
       trackEvent('generate_lead', { service: leadForms[type].label, location })
     },
@@ -169,7 +205,7 @@ export function LeadForm({
   // Step 2 email: their answers
   const details = useMutation({
     mutationFn: (answers: AnswerValues) =>
-      sendLead('Lead details', definition, contactForm.getValues(), answers),
+      sendLead('Lead details', definition, contactForm.getValues(), { ...answers, email: knownEmail() }),
     onSuccess: (_data, answers) => {
       setFinished('answered')
       // If the step 1 email failed, this is the first time we actually captured the lead
@@ -192,8 +228,8 @@ export function LeadForm({
         <h3 className="font-display text-2xl font-semibold text-white mb-3">You're all set</h3>
         <p className="text-zinc-400 max-w-sm leading-relaxed">
           {finished === 'answered'
-            ? `Thanks, ${contactForm.getValues('firstName')}. We'll review your answers and get back to you within 24 hours.`
-            : `Thanks, ${contactForm.getValues('firstName')}. We'll be in touch within 24 hours.`}
+            ? `Thanks, ${contactForm.getValues('firstName')}. We'll review your answers and get back to you soon.`
+            : `Thanks, ${contactForm.getValues('firstName')}. We'll be in touch soon.`}
         </p>
       </div>
     )
@@ -285,7 +321,7 @@ export function LeadForm({
                   <FormItem>
                     <FormLabel className={labelClass}>
                       {type === 'website-design' ? 'Current website' : 'Website'}
-                      <span className="ml-1 font-normal text-zinc-600">(optional)</span>
+                      <span className="ml-1 font-normal text-zinc-600">(if applicable)</span>
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -309,17 +345,17 @@ export function LeadForm({
               type="submit"
               size="lg"
               disabled={lead.isPending}
-              className="w-full text-base py-6 hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full text-sm py-5 hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {lead.isPending ? (
                 <>
-                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   Sending…
                 </>
               ) : (
                 <>
                   {submitLabel}
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  <ArrowRight className="ml-2 h-4 w-4" />
                 </>
               )}
             </CtaButton>
@@ -341,7 +377,7 @@ export function LeadForm({
                 Thank you for your submission!
               </h3>
               <p className="mt-2 text-zinc-400 leading-relaxed">
-                We'll be in touch within 24 hours. Want to give us a head start? Answer a few
+                We'll be in touch soon. Please answer a few
                 quick questions so we can prepare for{' '}
                 {location === 'contact_page' ? 'your audit' : 'our first call'}.
               </p>
@@ -435,101 +471,104 @@ function AnswersStep({
     resolver: zodResolver(schema) as Resolver<AnswerValues>,
     defaultValues: emptyAnswers(definition.questions),
   })
+  // Live answers, so follow-up questions appear as soon as their trigger is picked
+  const answers = useWatch({ control: form.control }) as AnswerValues
 
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6" noValidate>
         <h3 className="font-display text-xl font-medium text-white">{definition.heading}</h3>
 
-        <FormField
-          control={form.control}
-          name="email"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className={labelClass}>
-                Email <RequiredMark />
-              </FormLabel>
-              <FormControl>
-                <Input
-                  type="email"
-                  autoComplete="email"
-                  placeholder="you@yourbusiness.com"
-                  className={fieldClass}
-                  {...field}
-                  value={typeof field.value === 'string' ? field.value : ''}
-                />
-              </FormControl>
-              <FormMessage className="text-red-400 text-xs" />
-            </FormItem>
-          )}
-        />
-
-        {definition.questions.map((q) => (
-          <FormField
-            key={q.id}
-            control={form.control}
-            name={q.id}
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className={labelClass}>
-                  {q.label}
-                  {q.required ? (
-                    <> <RequiredMark /></>
-                  ) : (
-                    <span className="ml-1 font-normal text-zinc-600">(optional)</span>
-                  )}
-                </FormLabel>
-                <FormControl>
-                  {q.kind === 'choice' ? (
-                    <ToggleGroup
-                      type="single"
-                      value={typeof field.value === 'string' ? field.value : ''}
-                      onValueChange={field.onChange}
-                      aria-label={q.label}
-                      className="flex-wrap justify-start gap-2"
-                    >
-                      {q.options.map((option) => (
-                        <ToggleGroupItem key={option} value={option} className={chipClass}>
-                          {option}
-                        </ToggleGroupItem>
-                      ))}
-                    </ToggleGroup>
-                  ) : q.kind === 'multi' ? (
-                    <ToggleGroup
-                      type="multiple"
-                      value={Array.isArray(field.value) ? field.value : []}
-                      onValueChange={field.onChange}
-                      aria-label={q.label}
-                      className="flex-wrap justify-start gap-2"
-                    >
-                      {q.options.map((option) => (
-                        <ToggleGroupItem key={option} value={option} className={chipClass}>
-                          {option}
-                        </ToggleGroupItem>
-                      ))}
-                    </ToggleGroup>
-                  ) : q.kind === 'textarea' ? (
-                    <Textarea
-                      rows={3}
-                      placeholder={q.placeholder}
-                      className={cn(fieldClass, 'resize-none')}
-                      {...field}
-                      value={typeof field.value === 'string' ? field.value : ''}
-                    />
-                  ) : (
-                    <Input
-                      placeholder={'placeholder' in q ? q.placeholder : undefined}
-                      className={fieldClass}
-                      {...field}
-                      value={typeof field.value === 'string' ? field.value : ''}
-                    />
-                  )}
-                </FormControl>
-                <FormMessage className="text-red-400 text-xs" />
-              </FormItem>
-            )}
-          />
-        ))}
+        {/* Two columns on larger screens: `half` questions share a row, everything else spans both */}
+        <div className="grid items-end gap-6 sm:grid-cols-2">
+          {definition.questions.filter((q) => isShown(q, answers)).map((q) => (
+            <Fragment key={q.id}>
+              {q.section && (
+                <h3 className="border-t border-white/10 pt-6 font-display text-xl font-medium text-white sm:col-span-2">
+                  {q.section}
+                </h3>
+              )}
+              <FormField
+                control={form.control}
+                name={q.id}
+                render={({ field }) => (
+                  <FormItem className={cn(!q.half && 'sm:col-span-2')}>
+                    <FormLabel className={labelClass}>
+                      {q.label}
+                      {q.required ? (
+                        <> <RequiredMark /></>
+                      ) : (
+                        <span className="ml-1 font-normal text-zinc-600">(optional)</span>
+                      )}
+                    </FormLabel>
+                    {/* Pick one: dropdown. Pick any number: chips */}
+                    {q.kind === 'choice' ? (
+                      <Select
+                        value={typeof field.value === 'string' ? field.value : ''}
+                        onValueChange={field.onChange}
+                      >
+                        <FormControl>
+                          <SelectTrigger
+                            onBlur={field.onBlur}
+                            className={cn(fieldClass, 'h-10 cursor-pointer data-[placeholder]:text-zinc-600')}
+                          >
+                            <SelectValue placeholder="Choose one" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent className="border-white/10 bg-card text-white">
+                          {q.options.map((option) => (
+                            <SelectItem
+                              key={option}
+                              value={option}
+                              className="cursor-pointer focus:bg-white/5 focus:text-white"
+                            >
+                              {option}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    ) : (
+                      <FormControl>
+                        {q.kind === 'multi' ? (
+                          <ToggleGroup
+                            type="multiple"
+                            value={Array.isArray(field.value) ? field.value : []}
+                            onValueChange={field.onChange}
+                            aria-label={q.label}
+                            className="flex-wrap justify-start gap-2"
+                          >
+                            {q.options.map((option) => (
+                              <ToggleGroupItem key={option} value={option} className={chipClass}>
+                                {option}
+                              </ToggleGroupItem>
+                            ))}
+                          </ToggleGroup>
+                        ) : q.kind === 'textarea' ? (
+                          <Textarea
+                            rows={3}
+                            placeholder={q.placeholder}
+                            className={cn(fieldClass, 'resize-none')}
+                            {...field}
+                            value={typeof field.value === 'string' ? field.value : ''}
+                          />
+                        ) : (
+                          <Input
+                            placeholder={'placeholder' in q ? q.placeholder : undefined}
+                          inputMode={'inputMode' in q ? q.inputMode : undefined}
+                            className={fieldClass}
+                            {...field}
+                            value={typeof field.value === 'string' ? field.value : ''}
+                          />
+                        )}
+                      </FormControl>
+                    )}
+                    <FormMessage className="text-red-400 text-xs" />
+                  </FormItem>
+                )}
+              />
+            </Fragment>
+          ))}
+        </div>
 
         <FormField
           control={form.control}
@@ -566,7 +605,7 @@ function AnswersStep({
               variant="ghost"
               size="lg"
               onClick={onSkip}
-              className="text-zinc-400 hover:bg-white/5 hover:text-white cursor-pointer py-6"
+              className="text-zinc-400 hover:bg-white/5 hover:text-white cursor-pointer py-5"
             >
               Skip for now
             </Button>
@@ -575,17 +614,17 @@ function AnswersStep({
             type="submit"
             size="lg"
             disabled={isPending}
-            className="flex-1 text-base py-6 hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex-1 text-sm py-5 hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isPending ? (
               <>
-                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 Sending…
               </>
             ) : (
               <>
                 Send
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <ArrowRight className="ml-2 h-4 w-4" />
               </>
             )}
           </CtaButton>

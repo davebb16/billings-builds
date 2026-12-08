@@ -3,10 +3,11 @@ import { SectionBadge } from '@/components/SectionBadge'
 import { AuditCta } from '@/components/AuditCta'
 import founderPhoto from '@/assets/images/founder.webp'
 import kcSkyline from '@/assets/images/kc-skyline.webp'
+import kcSkylineSmall from '@/assets/images/kc-skyline-960.webp'
 
 const TITLE = 'About Us | Billings Builds'
 const DESCRIPTION =
-  "Based in the Kansas City area, Billings Builds isn't another bloated agency. Work with the founder on every deal, giving you access to someone who personally cares about your results as much as you do."
+  "Billings Builds is a Kansas City marketing agency where you work directly with the founder on every project, someone who cares about your results like you do."
 
 export const Route = createFileRoute('/about')({
   head: () => ({
@@ -51,7 +52,13 @@ function AboutHero() {
       <div className="relative order-first h-80 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_82%,0_100%)] sm:h-[26rem] lg:absolute lg:inset-y-0 lg:right-0 lg:order-none lg:h-auto lg:w-[40%] lg:[clip-path:polygon(32%_0,100%_0,100%_100%,0_100%)]">
         <img
           src={kcSkyline}
+          // Phones get the 960px version (the photo is shown at about 40% width on desktop)
+          srcSet={`${kcSkylineSmall} 960w, ${kcSkyline} 1920w`}
+          sizes="(min-width: 1024px) 40vw, 100vw"
           alt="Union Station and the downtown Kansas City skyline from Liberty Memorial"
+          width={1920}
+          height={1080}
+          fetchPriority="high"
           className="h-full w-full scale-[1.4] object-cover object-[center_40%] origin-[50%_38%] lg:translate-x-[10%]"
         />
         <span aria-hidden="true" className="photo-shade pointer-events-none absolute inset-0" />
@@ -75,7 +82,7 @@ function FounderSection() {
           />
           <figcaption className="mt-4">
             <span className="block font-display text-lg font-medium text-white">David Billings</span>
-            <span className="block text-sm text-zinc-500">Founder</span>
+            <span className="block text-sm text-zinc-400">Founder</span>
           </figcaption>
         </figure>
 

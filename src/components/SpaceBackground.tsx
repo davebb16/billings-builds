@@ -20,7 +20,9 @@ interface ShootingStarData {
   maxLife: number
 }
 
-const STAR_COUNT = 280
+// Desktop gets the full 280; smaller screens get fewer (same density, less work per frame)
+const MAX_STARS = 280
+const PIXELS_PER_STAR = 4500
 
 export function SpaceBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -38,6 +40,8 @@ export function SpaceBackground() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     let raf = 0
+    let running = false
+    let onScreen = true
     let w = 0
     let h = 0
     let stars: StarData[] = []
@@ -50,7 +54,8 @@ export function SpaceBackground() {
     // ── init ──────────────────────────────────────────────────────────────────
 
     function initStars() {
-      stars = Array.from({ length: STAR_COUNT }, () => ({
+      const count = Math.min(MAX_STARS, Math.round((w * h) / PIXELS_PER_STAR))
+      stars = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
         z: Math.random(),
@@ -77,8 +82,23 @@ export function SpaceBackground() {
       })
     }
 
+    // The nebula never changes, so it's drawn once per resize onto its own canvas and copied each frame
+    const nebula = document.createElement('canvas')
+    // One soft white glow, scaled and faded per star (creating a gradient per star per frame is slow)
+    const glowSprite = document.createElement('canvas')
+    glowSprite.width = glowSprite.height = 64
+    const gctx = glowSprite.getContext('2d')
+    if (gctx) {
+      const g = gctx.createRadialGradient(32, 32, 0, 32, 32, 32)
+      g.addColorStop(0, 'rgba(255, 235, 235, 1)')
+      g.addColorStop(1, 'rgba(255, 235, 235, 0)')
+      gctx.fillStyle = g
+      gctx.fillRect(0, 0, 64, 64)
+    }
+
     function resize() {
-      const dpr = window.devicePixelRatio || 1
+      // Above 2x the extra pixels aren't visible on a soft background, just slower
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
       w = el.offsetWidth
       h = el.offsetHeight
       el.width = w * dpr
@@ -89,11 +109,19 @@ export function SpaceBackground() {
       target.x = w / 2
       target.y = h / 2
       initStars()
+
+      nebula.width = el.width
+      nebula.height = el.height
+      const nctx = nebula.getContext('2d')
+      if (nctx) {
+        nctx.scale(dpr, dpr)
+        drawNebula(nctx)
+      }
     }
 
     // ── draw helpers ──────────────────────────────────────────────────────────
 
-    function drawNebula() {
+    function drawNebula(cx: CanvasRenderingContext2D) {
       // red — top-left
       const g1 = cx.createRadialGradient(w * 0.15, h * 0.22, 0, w * 0.15, h * 0.22, w * 0.52)
       g1.addColorStop(0,   'rgba(220, 38, 38, 0.09)')
@@ -145,13 +173,10 @@ export function SpaceBackground() {
         const sy = ((s.y + my * s.z * PARALLAX) % h + h) % h
 
         if (s.size > 1.1) {
-          const glow = cx.createRadialGradient(sx, sy, 0, sx, sy, s.size * 4)
-          glow.addColorStop(0, `rgba(255, 235, 235, ${opacity * 0.28})`)
-          glow.addColorStop(1, 'rgba(0,0,0,0)')
-          cx.fillStyle = glow
-          cx.beginPath()
-          cx.arc(sx, sy, s.size * 4, 0, Math.PI * 2)
-          cx.fill()
+          const r = s.size * 4
+          cx.globalAlpha = opacity * 0.28
+          cx.drawImage(glowSprite, sx - r, sy - r, r * 2, r * 2)
+          cx.globalAlpha = 1
         }
 
         cx.fillStyle = `rgba(255, 248, 248, ${opacity})`
@@ -211,11 +236,19 @@ export function SpaceBackground() {
       }
 
       cx.clearRect(0, 0, w, h)
-      drawNebula()
+      cx.drawImage(nebula, 0, 0, w, h)
       drawStars(t)
       if (!reduced) drawShooters(timestamp)
 
       raf = requestAnimationFrame(loop)
+    }
+
+    // Only animate while the hero is on screen and the tab is visible
+    function updateRunning() {
+      const shouldRun = onScreen && !document.hidden
+      if (shouldRun && !running) raf = requestAnimationFrame(loop)
+      if (!shouldRun && running) cancelAnimationFrame(raf)
+      running = shouldRun
     }
 
     // ── events ────────────────────────────────────────────────────────────────
@@ -227,12 +260,14 @@ export function SpaceBackground() {
     }
 
     function onVisibility() {
-      if (document.hidden) {
-        cancelAnimationFrame(raf)
-      } else {
-        raf = requestAnimationFrame(loop)
-      }
+      updateRunning()
     }
+
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      updateRunning()
+    })
+    io.observe(el)
 
     const ro = new ResizeObserver(resize)
     ro.observe(el)
@@ -240,11 +275,12 @@ export function SpaceBackground() {
 
     window.addEventListener('mousemove', onMouseMove, { passive: true })
     document.addEventListener('visibilitychange', onVisibility)
-    raf = requestAnimationFrame(loop)
+    updateRunning()
 
     return () => {
       cancelAnimationFrame(raf)
       ro.disconnect()
+      io.disconnect()
       window.removeEventListener('mousemove', onMouseMove)
       document.removeEventListener('visibilitychange', onVisibility)
     }
@@ -253,8 +289,7 @@ export function SpaceBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 w-full h-full"
-      style={{ display: 'block' }}
+      className="absolute inset-0 block h-full w-full"
       aria-hidden="true"
     />
   )

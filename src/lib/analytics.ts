@@ -1,8 +1,10 @@
 // Google Analytics 4. The Measurement ID is public (it ships in the page source anyway).
 const GA_MEASUREMENT_ID = 'G-LQ201750BM'
 
-// Only the production build reports, so local dev and previews don't pollute the data.
-const enabled = import.meta.env.PROD
+// Only the live site reports, so local dev, local production builds, and Vercel preview deploys
+// don't pollute the data.
+const enabled =
+  import.meta.env.PROD && typeof window !== 'undefined' && window.location.hostname === 'billingsbuilds.com'
 
 type GtagParams = Record<string, string | number | boolean | undefined>
 

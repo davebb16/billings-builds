@@ -8,6 +8,7 @@ import { services } from '@/lib/services'
 import { ServiceCard } from '@/components/ServiceCard'
 import { trackAuditClick } from '@/lib/analytics'
 import kcSkyline from '@/assets/images/kc-skyline.webp'
+import kcSkylineSmall from '@/assets/images/kc-skyline-960.webp'
 
 const TITLE = 'Billings Builds | Websites, SEO, GEO, & Ads'
 const DESCRIPTION =
@@ -111,7 +112,7 @@ function WhySection() {
     <section className="py-24 sm:py-32 border-t border-white/5 bg-card">
       <div className="section-container grid items-center gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <div>
-          <SectionBadge className="text-zinc-500">Why Billings Builds</SectionBadge>
+          <SectionBadge className="text-zinc-400">Why Billings Builds</SectionBadge>
           <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-[1.05] max-w-2xl">
             KC-based agency that prioritizes <span className="text-red-500">quality and speed</span>.
           </h2>
@@ -128,7 +129,11 @@ function WhySection() {
             {/* Zoomed toward the skyline and Union Station, trimming the lawn */}
             <img
               src={kcSkyline}
+              srcSet={`${kcSkylineSmall} 960w, ${kcSkyline} 1920w`}
+              sizes="(min-width: 1024px) 50vw, 100vw"
               alt="Union Station and the downtown Kansas City skyline from Liberty Memorial"
+              width={1920}
+              height={1080}
               loading="lazy"
               className="h-full w-full scale-[1.45] object-cover origin-[50%_42%]"
             />

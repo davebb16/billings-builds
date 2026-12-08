@@ -126,7 +126,7 @@ function ServiceHero({ service }: { service: Service }) {
         </div>
 
         <div>
-          <ServiceImage image={image} variant="plain" className="w-full" />
+          <ServiceImage image={image} variant="plain" priority className="w-full" />
         </div>
       </div>
     </section>
@@ -166,26 +166,6 @@ function StatsSection({ service }: { service: Service }) {
   )
 }
 
-function ExplainerSection({ service }: { service: Service }) {
-  const { explainer } = service.page
-  if (!explainer) return null
-
-  return (
-    <section className="py-20 sm:py-24 border-t border-white/5 bg-card">
-      <div className="section-container grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-        <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none">
-          {explainer.heading}
-        </h2>
-        <div className="space-y-5 text-lg leading-relaxed text-zinc-400">
-          {explainer.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function FaqSection({ service }: { service: Service }) {
   return (
     <section className="py-24 sm:py-32 border-t border-white/5 bg-card">
@@ -197,13 +177,23 @@ function FaqSection({ service }: { service: Service }) {
           </h2>
         </div>
         <Accordion type="single" collapsible className="border-t border-white/10">
-          {service.page.faqs.map(({ question, answer }) => (
+          {service.page.faqs.map(({ question, answer, link }) => (
             <AccordionItem key={question} value={question} className="border-white/10">
               <AccordionTrigger className="py-6 font-display text-lg font-medium text-white hover:no-underline hover:text-red-500 cursor-pointer">
                 {question}
               </AccordionTrigger>
               <AccordionContent className="pb-6 text-base leading-relaxed text-zinc-400">
                 {answer}
+                {link && (
+                  <Link
+                    to="/services/$slug"
+                    params={{ slug: link.slug }}
+                    className="group mt-3 flex w-fit items-center font-medium text-red-500 hover:text-red-400"
+                  >
+                    {link.label}
+                    <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                )}
               </AccordionContent>
             </AccordionItem>
           ))}
@@ -246,7 +236,6 @@ function ServicePage() {
   return (
     <main>
       <ServiceHero service={service} />
-      <ExplainerSection service={service} />
       <StatsSection service={service} />
       <FaqSection service={service} />
       <GetStartedSection service={service} />

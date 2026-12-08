@@ -287,6 +287,13 @@ function PrivacyPolicyPage() {
                   the service and budget range you selected. We do not send your name, email
                   address, phone number, or message to Google Analytics.
                 </p>
+                <p className="mt-3">
+                  To save you from typing the same details twice, our forms remember the name,
+                  email address, phone number, business name, and website you enter, using your
+                  browser's local storage. This stays on your device and is only sent to us when
+                  you submit a form. You can remove it at any time by clearing this site's data in
+                  your browser.
+                </p>
               </Section>
 
               <Divider />

@@ -27,6 +27,8 @@ export interface ServiceStat {
 export interface ServiceFaq {
   question: string
   answer: string
+  /** Optional link to another service page, shown after the answer */
+  link?: { label: string; slug: string }
 }
 
 export interface Service {
@@ -55,8 +57,6 @@ export interface Service {
     stats?: ServiceStat[]
     /** Heading + paragraphs shown under the stat cards, in the same section */
     statsDetail?: { heading: string; paragraphs: string[] }
-    /** Plain-language explainer of the service, shown right after the hero */
-    explainer?: { heading: string; paragraphs: string[] }
     faqs: ServiceFaq[]
   }
 }
@@ -179,7 +179,7 @@ export const services: Service[] = [
           url: 'https://www.brightlocal.com/research/lcrs-ai-trust/',
         },
       ],
-      explainer: {
+      statsDetail: {
         heading: 'What is AI search optimization?',
         paragraphs: [
           "AI search optimization, also called generative engine optimization (GEO), is the work of making sure AI tools like ChatGPT, Google's AI Overviews and AI Mode, Gemini, and Perplexity can find your business, understand what you do, and recommend you when someone asks.",
@@ -189,14 +189,10 @@ export const services: Service[] = [
       },
       faqs: [
         {
-          question: 'What is GEO?',
-          answer:
-            "GEO, or generative engine optimization, is basically SEO for AI tools. ChatGPT, Perplexity, Gemini, and Google's AI Overviews answer questions by pulling from websites, listings, and reviews. GEO makes sure they find accurate information about your business and have reasons to recommend it.",
-        },
-        {
           question: 'How is GEO different from SEO?',
           answer:
-            "SEO helps you rank in Google's list of links. GEO helps you show up in the answer an AI tool writes. Both reward clear, accurate, well-structured information, so they work best together.",
+            "SEO helps you rank in Google's list of links and on Maps. GEO helps you show up in the answer an AI tool writes. Both reward clear, accurate, well-structured information, so our GEO package includes the Google SEO work too. One package covers both.",
+          link: { label: 'See what Google SEO includes', slug: 'google-seo' },
         },
         {
           question: 'Can you guarantee ChatGPT will recommend me?',
@@ -223,12 +219,47 @@ export const services: Service[] = [
     summary: "Good advertising doesn't cost you money. It makes you money.",
     image: { src: adsImg, lightSrc: adsImgLight, plainSrc: adsImgPlain, plainLightSrc: adsImgPlainLight, alt: 'A sponsored Google result for same-day AC repair from Your Business, next to a chart of calls and bookings' },
     page: {
+      eyebrow: 'Google Ads & Meta ads management',
       metaTitle: 'Google & Meta Ads Management | Billings Builds',
       metaDescription:
-        'Google and Meta ad campaigns with conversion tracking that ties every call, form, and booking back to the ad that brought it in.',
-      headline: 'Ad spend you can actually track.',
+        'Google and Meta ad campaigns built to bring in profitable customers, with smart targeting and constant testing. Based in Kansas City.',
+      headline: "Good ads don't cost. They pay.",
       intro:
-        'Google and Meta ads can bring in customers fast, or burn through your budget. We set up campaigns around the customers you want and track every call, form, and booking back to the ad that brought it in.',
+        "Right now, people near you are searching for exactly what you do, and the first thing they see is an ad. If it isn't yours, it's a competitor's. Ads put you at the top of Google and in front of the right people on Facebook and Instagram, starting the day they go live.",
+      statsHeading: 'Why well-managed ads are worth it',
+      stats: [
+        {
+          value: '$2',
+          label: 'in profit for every $1 businesses spend on Google Ads, on average, by Google’s estimate',
+          source: 'Google Economic Impact',
+          url: 'https://economicimpact.google/methodology',
+        },
+        {
+          value: '3.64B',
+          label: 'people use Facebook, Instagram, WhatsApp, or Messenger every day',
+          source: 'Meta, 2026',
+          url: 'https://www.prnewswire.com/news-releases/meta-reports-third-quarter-2026-results-302915964.html',
+        },
+        {
+          value: '8.05%',
+          label: 'of clicks on home service ads on Google turn into a lead',
+          source: 'WordStream, 2026',
+          url: 'https://www.wordstream.com/blog/2026-google-ads-benchmarks',
+        },
+        {
+          value: '$90.92',
+          label: 'average cost per lead for home service businesses on Google Ads',
+          source: 'WordStream, 2026',
+          url: 'https://www.wordstream.com/blog/2026-google-ads-benchmarks',
+        },
+      ],
+      statsDetail: {
+        heading: 'How we make ads pay for themselves',
+        paragraphs: [
+          'Good ads come from testing, not guessing. We start with what’s most likely to make you money, then try different searches, audiences, offers, and ads to find what actually brings in customers in the areas you serve.',
+          'As results come in, we cut what isn’t working and put more budget behind what is. The longer we run your ads, the better they get, and you’ll always know what you spent and what it brought back.',
+        ],
+      },
       faqs: [
         {
           question: 'How much should I spend on ads?',
@@ -238,12 +269,12 @@ export const services: Service[] = [
         {
           question: 'Should I use Google or Meta?',
           answer:
-            "Google reaches people who are already searching for what you sell. Meta (Facebook and Instagram) reaches people before they search, based on who they are and where they live. Many businesses use both, and we'll recommend a mix based on your audit.",
+            "Google reaches people who are already searching for what you sell. Meta (Facebook and Instagram) reaches people before they search, based on who they are and where they live. Many businesses use both, and we'll recommend a specific plan for your business, based on your goals.",
         },
         {
           question: 'Do I need a new website to run ads?',
           answer:
-            "Not always. If your current site turns clicks into calls, we'll use it. If not, we'll build focused landing pages for your campaigns.",
+            "Not always. If your current site turns clicks into calls, we'll use it. If not, we'll want to build optimized landing pages for your campaigns, so you're not pouring ad money into a leaky bucket.",
         },
       ],
     },
@@ -275,7 +306,8 @@ export const services: Service[] = [
         {
           question: 'Do you also optimize for AI search?',
           answer:
-            "Yes, as a separate service. Optimize for AI covers ChatGPT, Gemini, and Google's AI Overviews. Many of the same fixes help both, so they work well together.",
+            "Yes. Our GEO package bundles both: everything on this page for Google, plus getting you recommended by ChatGPT, Gemini, and Google's AI Overviews. Many of the same fixes help both, so it's the easiest way to show up everywhere people search.",
+          link: { label: 'See the GEO package', slug: 'ai-search-optimization' },
         },
       ],
     },

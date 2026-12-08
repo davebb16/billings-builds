@@ -1,5 +1,6 @@
-// Step 2 questionnaires for the lead form. Every form already asks for name, business name,
-// website, and phone (step 1) and email (top of step 2), so don't ask for those again here.
+// Step 2 questionnaires for the lead form. Step 1 already asks for name, business name, website,
+// and phone, so don't ask for those again here, or for anything step 1 already answers (like
+// whether they have a site). Don't ask for email either.
 // Keep each set short: 3–5 mostly multiple-choice questions to qualify the lead, not a full brief.
 
 export type LeadFormType =
@@ -14,11 +15,19 @@ interface BaseQuestion {
   id: string
   label: string
   required?: boolean
+  /** Half width on larger screens, so two short questions can share a row */
+  half?: boolean
+  /** Starts a new section with this heading, above this question */
+  section?: string
+  /** Only show (and require) this question when another question has this answer */
+  showIf?: { id: string; equals: string }
 }
 
 export interface TextQuestion extends BaseQuestion {
   kind: 'text' | 'textarea'
   placeholder?: string
+  /** Mobile keyboard hint, e.g. 'numeric' for numbers */
+  inputMode?: 'numeric' | 'text'
 }
 
 export interface ChoiceQuestion extends BaseQuestion {
@@ -33,6 +42,7 @@ export interface LeadFormDefinition {
   type: LeadFormType
   /** Shown in the contact page picker and in the lead email */
   label: string
+  /** Heading above the first question. Later questions can start their own section */
   heading: string
   questions: LeadQuestion[]
 }
@@ -50,6 +60,32 @@ const serviceArea: TextQuestion = {
   kind: 'text',
   label: 'Where do you serve?',
   placeholder: 'City, region, or radius',
+}
+
+// Shared by the website, GEO, and ads forms. Half width, so they sit side by side
+const monthlyRevenue: ChoiceQuestion = {
+  id: 'monthlyRevenue',
+  kind: 'choice',
+  label: 'Monthly revenue',
+  required: true,
+  half: true,
+  options: [
+    'Under $25,000',
+    '$25,000–$100,000',
+    '$100,000–$250,000',
+    '$250,000–$1M',
+    '$1M+',
+    'Prefer not to say',
+  ],
+}
+
+const customerValue: ChoiceQuestion = {
+  id: 'customerValue',
+  kind: 'choice',
+  label: 'Average customer value',
+  required: true,
+  half: true,
+  options: ['Under $500', '$500–$2,500', '$2,500–$10,000', '$10,000+', 'Not sure'],
 }
 
 export const leadForms: Record<LeadFormType, LeadFormDefinition> = {
@@ -81,20 +117,16 @@ export const leadForms: Record<LeadFormType, LeadFormDefinition> = {
   'website-design': {
     type: 'website-design',
     label: 'Website',
-    heading: 'Tell us about your website',
+    heading: 'What you’re looking for',
+    // Whether they have a site already comes from step 1's "Current website" field
     questions: [
-      {
-        id: 'currentSite',
-        kind: 'choice',
-        label: 'Do you have a website now?',
-        required: true,
-        options: ['Yes, and it needs work', 'Yes, but we want a new one', 'No, starting fresh'],
-      },
       {
         id: 'mustHaves',
         kind: 'multi',
         label: 'Any must-haves?',
         options: [
+          'Landing page',
+          'Contact form',
           'Online booking',
           'Financing info',
           'Service-area pages',
@@ -104,29 +136,31 @@ export const leadForms: Record<LeadFormType, LeadFormDefinition> = {
         ],
       },
       {
-        id: 'timeline',
+        id: 'rush',
         kind: 'choice',
-        label: 'When do you want it live?',
+        label: 'Are you in a rush to get it live?',
         required: true,
-        options: ['As soon as possible', 'In 1–3 months', 'Just exploring'],
+        options: ['Yes', 'No'],
       },
       {
-        id: 'budget',
-        kind: 'choice',
-        label: 'Budget',
+        id: 'rushDays',
+        kind: 'text',
+        label: 'How many business days do you need it in?',
+        placeholder: 'e.g. 10',
+        inputMode: 'numeric',
         required: true,
-        options: ['Under $5,000', '$5,000–$10,000', '$10,000–$25,000', '$25,000+', 'Not sure yet'],
+        showIf: { id: 'rush', equals: 'Yes' },
       },
+      { ...monthlyRevenue, section: 'Tell us about your business' },
+      customerValue,
     ],
   },
 
   'ai-search-optimization': {
     type: 'ai-search-optimization',
     label: 'GEO: Optimize for AI',
-    heading: 'Tell us how AI sees you',
+    heading: 'Current AI results',
     questions: [
-      industry,
-      serviceArea,
       {
         id: 'checkedAi',
         kind: 'choice',
@@ -145,6 +179,10 @@ export const leadForms: Record<LeadFormType, LeadFormDefinition> = {
         label: 'Who are your top competitors?',
         placeholder: 'Names or websites',
       },
+      { ...industry, half: true, section: 'Tell us about your business' },
+      { ...serviceArea, half: true },
+      monthlyRevenue,
+      customerValue,
     ],
   },
 
@@ -174,19 +212,16 @@ export const leadForms: Record<LeadFormType, LeadFormDefinition> = {
         options: ['Under $1,000', '$1,000–$3,000', '$3,000–$10,000', '$10,000+', 'Not sure yet'],
       },
       {
-        id: 'jobValue',
-        kind: 'choice',
-        label: 'Average job value',
-        required: true,
-        options: ['Under $500', '$500–$2,500', '$2,500–$10,000', '$10,000+'],
-      },
-      {
         id: 'capacity',
         kind: 'choice',
         label: 'Can you handle more calls right now?',
         required: true,
         options: ['Yes, we have room', 'Depends on the season', 'We’re booked, but want to grow'],
       },
+      { ...industry, half: true, section: 'Tell us about your business' },
+      { ...serviceArea, half: true },
+      monthlyRevenue,
+      customerValue,
     ],
   },
 

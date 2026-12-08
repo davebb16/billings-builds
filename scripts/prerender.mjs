@@ -68,7 +68,7 @@ Founded in 2026 by David Billings, who works directly on every project. Every en
 ## Services
 
 ${services
-  .map((service) => `- [${service.title}](${SITE}/services/${service.slug}): ${service.summary}`)
+  .map((service) => `- [${service.title}](${SITE}/services/${service.slug}): ${service.page.metaDescription}`)
   .join('\n')}
 
 ## Company
