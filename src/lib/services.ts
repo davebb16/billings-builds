@@ -182,7 +182,7 @@ export const services: Service[] = [
       statsDetail: {
         heading: 'What is generative search optimization (GEO)?',
         paragraphs: [
-          "Generative engine optimization (GEO), is the work of making sure AI tools like ChatGPT, Google's AI Overviews and AI Mode, Gemini, and Perplexity can find your business, understand what you do, and recommend you when someone asks.",
+          "Generative engine optimization (GEO), is the work of making sure AI tools like ChatGPT, Google's AI Overviews and AI Mode, Gemini, Grok, Perplexity and other models can find your business, understand what you do, and recommend you when someone asks.",
           "These tools don't hand people a list of ten links. They write one answer and name a few businesses. If your website, listings, and reviews don't give them clear, consistent information, they recommend someone else.",
           'Traditional SEO still matters, and a lot of the work overlaps. GEO builds on it with structured data, answer-ready content, and a consistent presence across the sites AI tools pull from.',
         ],
