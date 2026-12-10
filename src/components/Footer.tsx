@@ -19,12 +19,12 @@ function brandIcon(icon: SimpleIcon) {
   }
 }
 
-// TODO: add the real Instagram, X, and TikTok profile URLs, then remove `hidden: true`
+// TODO: add the real X profile URL, then remove `hidden: true`
 const socialLinks = [
-  { icon: brandIcon(siInstagram), href: 'https://www.instagram.com/', label: 'Instagram', hidden: true },
+  { icon: brandIcon(siInstagram), href: 'https://www.instagram.com/billingsbuilds/', label: 'Instagram', hidden: false },
   { icon: brandIcon(siFacebook), href: 'https://www.facebook.com/profile.php?id=61597009964278', label: 'Facebook', hidden: false },
   { icon: brandIcon(siX), href: 'https://x.com/', label: 'X', hidden: true },
-  { icon: brandIcon(siTiktok), href: 'https://www.tiktok.com/', label: 'TikTok', hidden: true },
+  { icon: brandIcon(siTiktok), href: 'https://www.tiktok.com/@billings.builds7', label: 'TikTok', hidden: false },
   { icon: LinkedinIcon, href: 'https://www.linkedin.com/company/billings-builds/', label: 'LinkedIn', hidden: false },
 ]
 
