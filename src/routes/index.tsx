@@ -15,7 +15,7 @@ const TITLE = 'Billings Builds | Websites, SEO, GEO, & Ads'
 // and the preview image already shows the logo, so the shared title uses the hero headline instead
 const SHARE_TITLE = "What's your online marketing missing?"
 const DESCRIPTION =
-  'Kansas City-based agency that builds modern websites, gets you found on Google & AI search, and runs your ads. Get a free marketing audit today.'
+  'Kansas City-based agency that helps your customers find you online. You handle fulfillment. We fill your pipeline. Get your free marketing audit today.'
 
 export const Route = createFileRoute('/')({
   head: () => ({

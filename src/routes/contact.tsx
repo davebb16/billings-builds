@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from '@/lib/contactI
 
 const TITLE = 'Contact | Billings Builds'
 const DESCRIPTION =
-  'Get in touch with Billings Builds. Email, call, or send us a message and we’ll get back to you soon.'
+  'Get in touch with Billings Builds. Email, call, or send us a message and we’ll get back to you.'
 
 export const Route = createFileRoute('/contact')({
   head: () => ({
