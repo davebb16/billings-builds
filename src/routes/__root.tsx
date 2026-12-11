@@ -39,6 +39,8 @@ const jsonLd = {
       sameAs: [
         'https://www.linkedin.com/company/billings-builds/',
         'https://www.facebook.com/profile.php?id=61597009964278',
+        'https://www.instagram.com/billingsbuilds/',
+        'https://www.tiktok.com/@billings.builds7',
       ],
       areaServed: [
         { '@type': 'Country', name: 'United States' },
@@ -50,8 +52,10 @@ const jsonLd = {
     {
       '@type': 'WebSite',
       '@id': 'https://billingsbuilds.com/#website',
-      url: 'https://billingsbuilds.com',
+      // Google uses this for the site name above search results. url must match the home page canonical
+      url: 'https://billingsbuilds.com/',
       name: 'Billings Builds',
+      alternateName: ['Billings Builds LLC', 'BillingsBuilds'],
       description: 'Websites, SEO, GEO & ads',
       publisher: { '@id': 'https://billingsbuilds.com/#business' },
     },

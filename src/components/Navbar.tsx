@@ -12,7 +12,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu'
-import bbLogo from '@/assets/images/bb-logo.png'
+import bbLogo from '@/assets/images/bb-logo.webp'
 import { trackAuditClick } from '@/lib/analytics'
 
 const navLinkClass =

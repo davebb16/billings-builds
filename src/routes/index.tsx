@@ -8,7 +8,9 @@ import { services } from '@/lib/services'
 import { ServiceCard } from '@/components/ServiceCard'
 import { trackAuditClick } from '@/lib/analytics'
 import kcSkyline from '@/assets/images/kc-skyline.webp'
-import kcSkylineSmall from '@/assets/images/kc-skyline-960.webp'
+import kcSkyline720 from '@/assets/images/kc-skyline-720.webp'
+import kcSkyline960 from '@/assets/images/kc-skyline-960.webp'
+import kcSkyline1440 from '@/assets/images/kc-skyline-1440.webp'
 
 const TITLE = 'Billings Builds | Websites, SEO, GEO, & Ads'
 // Shown when the link is shared (iMessage, social). iMessage trims "Billings Builds |" off TITLE,
@@ -100,9 +102,9 @@ function ServicesSection() {
         </div>
 
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((service) => (
+          {services.map((service, index) => (
             <li key={service.slug}>
-              <ServiceCard service={service} />
+              <ServiceCard service={service} priority={index === 0} />
             </li>
           ))}
         </ul>
@@ -133,8 +135,8 @@ function WhySection() {
             {/* Zoomed toward the skyline and Union Station, trimming the lawn */}
             <img
               src={kcSkyline}
-              srcSet={`${kcSkylineSmall} 960w, ${kcSkyline} 1920w`}
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              srcSet={`${kcSkyline720} 720w, ${kcSkyline960} 960w, ${kcSkyline1440} 1440w, ${kcSkyline} 1920w`}
+              sizes="(min-width: 1024px) 50vw, min(100vw, 24rem)"
               alt="Union Station and the downtown Kansas City skyline from Liberty Memorial"
               width={1920}
               height={1080}

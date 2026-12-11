@@ -1,9 +1,9 @@
 @config "../tailwind.config.ts";
 
-/* Wordmark only. Subset to Latin, so it's ~24 KB instead of ~115 KB per weight */
+/* Wordmark only. Subset to the letters in "Billings Builds" (~2 KB); re-subset Conneqt-Regular.woff2 if the wordmark text changes */
 @font-face {
   font-family: 'Conneqt';
-  src: url('@/assets/fonts/Conneqt-Regular.woff2') format('woff2');
+  src: url('@/assets/fonts/Conneqt-Wordmark.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }

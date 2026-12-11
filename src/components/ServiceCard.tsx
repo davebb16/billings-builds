@@ -7,9 +7,11 @@ import { ServiceImage } from '@/components/ServiceImage'
 interface ServiceCardProps {
   service: Service
   className?: string
+  /** Load the image right away at high priority (the first card is above the fold on phones) */
+  priority?: boolean
 }
 
-export function ServiceCard({ service, className }: ServiceCardProps) {
+export function ServiceCard({ service, className, priority = false }: ServiceCardProps) {
   const { slug, title, summary, image } = service
 
   return (
@@ -23,7 +25,7 @@ export function ServiceCard({ service, className }: ServiceCardProps) {
       )}
     >
       <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-zinc-900">
-        <ServiceImage image={image} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
+        <ServiceImage image={image} loading={priority ? undefined : 'lazy'} priority={priority} className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
       </div>
 
       <div className="flex flex-1 flex-col p-5">

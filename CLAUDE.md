@@ -22,7 +22,8 @@ You are working in the **Billings Builds** site — a React + Vite + TypeScript 
 - **Fonts** (self-hosted in `/src/assets/fonts/`, Fontshare free license):
   - Display: Clash Display (`font-display`), applied to `h1`–`h3` by default
   - Body: General Sans (`font-sans`, the body default)
-  - Wordmark: Conneqt (Navbar logo only), a Latin-subset WOFF2 of the regular weight
+  - Wordmark: Conneqt (Navbar logo only). `Conneqt-Wordmark.woff2` (~2 KB, small enough that Vite inlines it in the CSS) holds only the letters in "Billings Builds"; if the wordmark text changes, re-subset `Conneqt-Regular.woff2` (Latin) with `pyftsubset --text=...`
+  - Navbar logo: `bb-logo.webp` (96×96, ~2 KB, inlined by Vite). `bb-logo.png` is the 1000px source; don't import it directly
 - Routing: TanStack Router (file-based in `/src/routes/`)
   - Pages/layouts in `/src/routes/`
   - Use `<Link />` for internal routes, `<a href>` for external URLs
