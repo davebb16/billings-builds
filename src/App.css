@@ -270,3 +270,61 @@
     border: 1px solid var(--glass-border);
   }
 }
+
+/* Blog post body (HTML made from Markdown at build time) */
+@layer components {
+  .prose-post {
+    @apply text-lg leading-relaxed text-zinc-300;
+  }
+  .prose-post > * + * {
+    @apply mt-6;
+  }
+  .prose-post h2 {
+    @apply mt-14 font-display text-3xl font-semibold tracking-tight text-white;
+  }
+  .prose-post h3 {
+    @apply mt-10 font-display text-2xl font-semibold tracking-tight text-white;
+  }
+  .prose-post a {
+    @apply font-medium text-red-500 underline underline-offset-4 hover:text-red-400;
+  }
+  .prose-post strong {
+    @apply font-semibold text-white;
+  }
+  .prose-post ul,
+  .prose-post ol {
+    @apply space-y-2 pl-6;
+  }
+  .prose-post ul {
+    @apply list-disc marker:text-red-500;
+  }
+  .prose-post ol {
+    @apply list-decimal marker:text-zinc-500;
+  }
+  .prose-post blockquote {
+    @apply border-l-2 border-red-500 pl-6 text-zinc-400 italic;
+  }
+  .prose-post code {
+    @apply rounded bg-white/5 px-1.5 py-0.5 text-base;
+  }
+  .prose-post img {
+    @apply rounded-2xl border border-white/10;
+  }
+}
+
+/* ── Scroll reveal ───────────────────────────────────────────────────────────
+   Content blocks in page sections after the hero fade up as they scroll into view
+   (src/lib/reveal.ts adds `reveal-ready`, `data-reveal`, and `data-revealed`). Screen only, and
+   off for reduced motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal]:not([data-reveal-done]) {
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-ready [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}

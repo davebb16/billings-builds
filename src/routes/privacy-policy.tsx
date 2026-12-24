@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
+import { CONTACT_EMAIL } from '@/lib/contactInfo'
 
 export const Route = createFileRoute('/privacy-policy')({
   head: () => ({
@@ -105,7 +106,7 @@ function PrivacyPolicyPage() {
             <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-4">
               Privacy Policy
             </h1>
-            <p className="text-zinc-500 text-sm">Last updated December 7, 2026</p>
+            <p className="text-zinc-500 text-sm">Last updated December 23, 2026</p>
           </div>
 
           <div className="space-y-8">
@@ -136,10 +137,10 @@ function PrivacyPolicyPage() {
                 Privacy Notice will help you understand your privacy rights and choices. We are
                 responsible for making decisions about how your personal information is processed.
                 If you do not agree with our policies and practices, please do not use our Services.
-                If you still have any questions or concerns, please contact us through{' '}
-                  <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
-                    our contact page
-                  </Link>
+                If you still have any questions or concerns, please contact us at{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-red-400 hover:text-red-300 transition-colors">
+                    {CONTACT_EMAIL}
+                  </a>
                 .
               </p>
             </div>
@@ -228,20 +229,20 @@ function PrivacyPolicyPage() {
                   <BulletItem>Phone numbers</BulletItem>
                   <BulletItem>Email addresses</BulletItem>
                   <BulletItem>
-                    Your business name and website address
+                    Your business name, type of business, and website address
                   </BulletItem>
                   <BulletItem>
-                    Information about your business that you choose to share in our questionnaires,
-                    such as your industry, service area, current marketing, budget ranges, and
-                    average job value
+                    Details about your project that you choose to share in our form, such as the
+                    services you need, your budget range, and your timeline
                   </BulletItem>
                   <BulletItem>Any other details you voluntarily include in your message</BulletItem>
                 </ul>
                 <p className="mt-3">
-                  <strong className="text-zinc-300">Two-step contact form.</strong> Our contact form
-                  has two parts. As soon as you submit the first part, we receive your name, business
-                  name, website, and phone number, even if you do not answer the follow-up
-                  questions. Your email address is collected in the second part. We use this only to follow up on your inquiry, which may include calling or texting you at the number you provide.
+                  <strong className="text-zinc-300">Project inquiry form.</strong> When you submit
+                  our Start a Project form, we receive your name, business name, email address, phone
+                  number, website, and the project details you choose to share. We use this only to
+                  follow up on your inquiry, which may include calling or texting you at the number
+                  you provide.
                 </p>
                 <p className="mt-3">
                   <strong className="text-zinc-300">Text messages.</strong> If you give us your phone
@@ -284,7 +285,7 @@ function PrivacyPolicyPage() {
                 </ul>
                 <p className="mt-3">
                   When you submit our contact form, we record that a submission happened along with
-                  the service and budget range you selected. We do not send your name, email
+                  the type of business and budget range you selected. We do not send your name, email
                   address, phone number, or message to Google Analytics.
                 </p>
                 <p className="mt-3">
@@ -369,6 +370,22 @@ function PrivacyPolicyPage() {
                     </a>
                     . We do not authorize EmailJS to use your data for any purpose other than
                     delivering your message to us.
+                  </BulletItem>
+                  <BulletItem>
+                    <strong className="text-zinc-300">Service Providers — Google Calendar.</strong>{' '}
+                    If you book a call with us, you do it on a Google Calendar booking page. Google
+                    LLC collects the details you enter there (such as your name, email address, and
+                    answers to our booking questions) and sends them to us so we can hold the call.
+                    Google's{' '}
+                    <a
+                      href="https://policies.google.com/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-red-400 hover:text-red-300 transition-colors"
+                    >
+                      Privacy Policy
+                    </a>{' '}
+                    applies to information you enter on that page.
                   </BulletItem>
                   <BulletItem>
                     <strong className="text-zinc-300">Service Providers — Google Analytics.</strong>{' '}
@@ -475,10 +492,10 @@ function PrivacyPolicyPage() {
                   personal information from users less than 18 years of
                   age has been collected, we will take reasonable measures to promptly delete such
                   data from our records. If you become aware of any data we may have collected from
-                  children under age 18, please contact us through{' '}
-                  <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
-                    our contact page
-                  </Link>
+                  children under age 18, please contact us at{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-red-400 hover:text-red-300 transition-colors">
+                    {CONTACT_EMAIL}
+                  </a>
                   .
                 </p>
               </Section>
@@ -508,10 +525,10 @@ function PrivacyPolicyPage() {
                   that occurred before your request.
                 </p>
                 <p className="mt-3">
-                  If you have questions or comments about your privacy rights, you may contact us through{' '}
-                  <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
-                    our contact page
-                  </Link>
+                  If you have questions or comments about your privacy rights, you may contact us at{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-red-400 hover:text-red-300 transition-colors">
+                    {CONTACT_EMAIL}
+                  </a>
                   .
                 </p>
               </Section>
@@ -612,20 +629,20 @@ function PrivacyPolicyPage() {
 
                 <h3 className="text-zinc-200 font-semibold mt-8 mb-3">How to Exercise Your Rights</h3>
                 <p>
-                  To exercise these rights, you can contact us by visiting{' '}
-                  <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
-                    billingsbuilds.com/contact
-                  </Link>
+                  To exercise these rights, you can contact us by emailing{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-red-400 hover:text-red-300 transition-colors">
+                    {CONTACT_EMAIL}
+                  </a>
                   .
                 </p>
 
                 <h3 className="text-zinc-200 font-semibold mt-8 mb-3">Appeals</h3>
                 <p>
                   Under certain US state data protection laws, if we decline to take action
-                  regarding your request, you may appeal our decision by contacting us through{' '}
-                  <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
-                    our contact page
-                  </Link>
+                  regarding your request, you may appeal our decision by contacting us at{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-red-400 hover:text-red-300 transition-colors">
+                    {CONTACT_EMAIL}
+                  </a>
                   . We will inform you in writing of any action taken or not taken in response to
                   the appeal, including a written explanation of the reasons for the decisions. If
                   your appeal is denied, you may submit a complaint to your state attorney general.
@@ -671,10 +688,10 @@ function PrivacyPolicyPage() {
               {/* 11 */}
               <Section id="contact" title="11. How Can You Contact Us About This Notice?">
                 <p>
-                  If you have questions or comments about this notice, you may contact us through{' '}
-                  <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
-                    our contact page
-                  </Link>{' '}
+                  If you have questions or comments about this notice, you may contact us at{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-red-400 hover:text-red-300 transition-colors">
+                    {CONTACT_EMAIL}
+                  </a>{' '}
                   or by post at:
                 </p>
                 <div className="mt-4 p-5 rounded-xl bg-white/4 border border-white/8 text-zinc-300">
@@ -698,10 +715,10 @@ function PrivacyPolicyPage() {
                   circumstances by applicable law.
                 </p>
                 <p className="mt-3">
-                  To request to review, update, or delete your personal information, please visit our{' '}
-                  <Link to="/contact" className="text-red-400 hover:text-red-300 transition-colors">
-                    contact page
-                  </Link>
+                  To request to review, update, or delete your personal information, please email us at{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-red-400 hover:text-red-300 transition-colors">
+                    {CONTACT_EMAIL}
+                  </a>
                   .
                 </p>
               </Section>

@@ -2,6 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/services/website-design", "destination": "/website-design", "permanent": true },
+    { "source": "/services/google-meta-ads", "destination": "/ads", "permanent": true },
+    { "source": "/services/google-seo", "destination": "/seo-ai-search", "permanent": true },
+    { "source": "/services/ai-search-optimization", "destination": "/seo-ai-search", "permanent": true },
+    { "source": "/free-audit", "destination": "/start", "permanent": true },
+    { "source": "/contact", "destination": "/start", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

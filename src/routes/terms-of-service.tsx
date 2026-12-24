@@ -326,7 +326,7 @@ function TermsOfServicePage() {
               </div>
               <p className="mt-6 text-zinc-600 text-xs">
                 Have a project in mind?{' '}
-                <Link to="/contact" className="text-red-400/70 hover:text-red-300 transition-colors">
+                <Link to="/start" className="text-red-400/70 hover:text-red-300 transition-colors">
                   Let's talk →
                 </Link>
               </p>

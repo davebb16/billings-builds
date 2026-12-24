@@ -2,27 +2,29 @@
 // recrawl them right away instead of waiting. Google doesn't use IndexNow.
 //
 // Run it after a deploy is live on billingsbuilds.com (the key file must be reachable first):
-//   npm run indexnow                          → every page in public/sitemap.xml
-//   npm run indexnow -- /about /services/google-seo   → only these pages
+//   npm run indexnow                          → every page in the live sitemap.xml
+//   npm run indexnow -- /about /website-design   → only these pages
 //
 // Only submit pages that actually changed; resubmitting unchanged pages over and over can get
 // the site's submissions ignored. The key is the public/<key>.txt file (it isn't a secret).
-import { readFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 
 const KEY = 'c6c30f514bc5b13539734ac7ac488910'
 const HOST = 'billingsbuilds.com'
 const SITE = `https://${HOST}`
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 
 let urls
 if (args.length > 0) {
   urls = args.map((path) => new URL(path, SITE).href)
 } else {
-  const sitemap = await readFile(join(root, 'public', 'sitemap.xml'), 'utf8')
+  // The sitemap is generated at build time (scripts/prerender.mjs), so read the deployed one
+  const sitemapResponse = await fetch(`${SITE}/sitemap.xml`)
+  if (!sitemapResponse.ok) {
+    console.error(`IndexNow: couldn't load ${SITE}/sitemap.xml (status ${sitemapResponse.status})`)
+    process.exit(1)
+  }
+  const sitemap = await sitemapResponse.text()
   urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, loc]) => loc)
 }
 

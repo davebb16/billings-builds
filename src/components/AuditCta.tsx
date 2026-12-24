@@ -1,9 +1,9 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 import { CtaButton } from '@/components/CtaButton'
-import { trackAuditClick } from '@/lib/analytics'
+import { trackStartClick } from '@/lib/analytics'
 
-/** Closing "free audit" call-to-action card used at the bottom of most pages */
+/** Closing call-to-action card on the About page (its original design). Links to /start, which replaced /free-audit */
 export function AuditCta() {
   return (
     <section className="sm:border-t sm:border-white/5 sm:py-32">
@@ -20,12 +20,12 @@ export function AuditCta() {
               back to you with a custom plan to grow your business. 
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
-              <Link to="/free-audit" className="w-full sm:w-auto" onClick={() => trackAuditClick('audit_cta')}>
-                <CtaButton size="lg" className="w-full sm:w-auto px-10 py-5 text-sm">
+              <CtaButton asChild size="lg" className="w-full sm:w-auto px-10 py-5 text-sm">
+                <Link to="/start" onClick={() => trackStartClick('audit_cta')}>
                   I'm Ready
                   <ArrowRight className="ml-2 h-4 w-4" />
-                </CtaButton>
-              </Link>
+                </Link>
+              </CtaButton>
             </div>
           </div>
         </div>

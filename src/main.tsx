@@ -5,6 +5,7 @@ import { QueryClientProvider } from '@tanstack/react-query'
 
 import { createAppRouter } from './router'
 import { initAnalytics } from '@/lib/analytics'
+import { initReveal } from '@/lib/reveal'
 import './App.css'
 
 const { router, queryClient } = createAppRouter()
@@ -59,4 +60,5 @@ router.load().then(() => {
     createRoot(container).render(app)
   }
   renderHead()
+  initReveal()
 })

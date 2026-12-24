@@ -41,22 +41,38 @@ export function trackEvent(name: string, params?: GtagParams) {
   window.gtag?.('event', name, params)
 }
 
-/** Where on the site a CTA lives, so reports show which buttons drive audit requests */
+/** Where on the site a button or link lives, so reports show which ones bring in inquiries */
 export type CtaLocation =
   | 'nav'
   | 'nav_mobile'
   | 'nav_services_menu'
+  | 'mobile_bar'
   | 'hero'
+  | 'promo_banner'
   | 'service_hero'
+  | 'start_cta'
   | 'audit_cta'
-  | 'not_found'
+  | 'faq'
+  | 'blog_post'
   | 'footer'
-  | 'contact_page'
-  | 'contact_error'
-  | 'service_page'
+  | 'not_found'
+  | 'start_page'
+  | 'start_form_success'
+  | 'start_form_error'
 
-export function trackAuditClick(location: CtaLocation) {
-  trackEvent('audit_cta_click', { location })
+/** A "Start a Project" button or link */
+export function trackStartClick(location: CtaLocation) {
+  trackEvent('start_project_click', { location })
+}
+
+/** A tap on the phone number */
+export function trackCallClick(location: CtaLocation) {
+  trackEvent('call_click', { location })
+}
+
+/** A "Book a call" link to the Google Calendar booking page */
+export function trackBookClick(location: CtaLocation) {
+  trackEvent('book_call_click', { location })
 }
 
 export function trackEmailClick(location: CtaLocation) {

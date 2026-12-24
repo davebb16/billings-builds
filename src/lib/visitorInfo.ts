@@ -3,8 +3,7 @@
 // nothing here is sent anywhere until they submit a form. Mentioned in the privacy policy, Section 1.
 
 export interface VisitorInfo {
-  firstName?: string
-  lastName?: string
+  name?: string
   email?: string
   phone?: string
   businessName?: string
@@ -17,7 +16,11 @@ export function getVisitorInfo(): VisitorInfo {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     const parsed: unknown = raw ? JSON.parse(raw) : {}
-    return parsed && typeof parsed === 'object' ? (parsed as VisitorInfo) : {}
+    if (!parsed || typeof parsed !== 'object') return {}
+    // Older versions of the forms saved first and last name separately
+    const { firstName, lastName, ...info } = parsed as VisitorInfo & { firstName?: string; lastName?: string }
+    const name = info.name || [firstName, lastName].filter(Boolean).join(' ')
+    return name ? { ...info, name } : info
   } catch {
     // Prerendering (no window), private browsing, or storage blocked: just don't prefill
     return {}
