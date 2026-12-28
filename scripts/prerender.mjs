@@ -4,7 +4,8 @@
 // 404.html for anything else.
 //
 // A new page must be added to `pages` below, or it won't be prerendered and will 404 when loaded
-// directly. Published blog posts are added automatically.
+// directly. The service pages come from `services` (/services/<slug>). The blog and /faq are off
+// for now.
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -14,22 +15,18 @@ const dist = join(root, 'dist')
 const ssrDir = join(root, 'dist-ssr')
 const SITE = 'https://billingsbuilds.com'
 
-const { render, services, posts } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href)
+const { render, services } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href)
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 
 // Pages in the sitemap. Change `lastmod` when a page's content changes (Google uses it to decide
 // what to recrawl; it ignores changefreq and priority)
 const pages = [
-  { path: '/', lastmod: '2026-12-21' },
-  { path: '/website-design', lastmod: '2026-12-21' },
-  { path: '/ads', lastmod: '2026-12-21' },
-  { path: '/seo-ai-search', lastmod: '2026-12-21' },
+  { path: '/', lastmod: '2026-12-28' },
+  ...services.map((service) => ({ path: `/services/${service.slug}`, lastmod: '2026-12-28' })),
   { path: '/about', lastmod: '2026-12-21' },
-  { path: '/services', lastmod: '2026-12-23' },
-  { path: '/faq', lastmod: '2026-12-21' },
-  { path: '/blog', lastmod: posts[0]?.updated ?? posts[0]?.date ?? '2026-12-21' },
-  { path: '/start', lastmod: '2026-12-21' },
-  ...posts.map((post) => ({ path: `/blog/${post.slug}`, lastmod: post.updated ?? post.date })),
+  { path: '/start', lastmod: '2026-12-28' },
+  { path: '/contact', lastmod: '2026-12-28' },
+  { path: '/free-audit', lastmod: '2026-12-28' },
 ]
 // Prerendered but left out of the sitemap
 const unlistedPaths = ['/privacy-policy', '/terms-of-service']
@@ -94,14 +91,13 @@ Founded in 2026 by David Billings, who works directly on every project and meets
 
 ## Services
 
-${services.map((service) => `- [${service.name}](${SITE}${service.path}): ${service.page.metaDescription}`).join('\n')}
+${services.map((service) => `- [${service.title}](${SITE}/services/${service.slug}): ${service.page.metaDescription}`).join('\n')}
 
 ## Company
 
 - [About](${SITE}/about): Who we are and how we work
-- [FAQ](${SITE}/faq): Common questions and starting prices
-- [Start a project](${SITE}/start): Project inquiry form
-${posts.length ? `\n## Blog\n\n${posts.map((post) => `- [${post.title}](${SITE}/blog/${post.slug}): ${post.description}`).join('\n')}\n` : ''}`
+- [Book a call](${SITE}/start): Book a call or send project details
+`
 await writeFile(join(dist, 'llms.txt'), llms)
 console.log('wrote llms.txt')
 

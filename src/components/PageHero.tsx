@@ -15,7 +15,7 @@ interface PageHeroProps {
 /** Plain page header (FAQ, blog, start): dot texture on an opaque background, left-aligned */
 export function PageHero({ eyebrow, title, intro, children, aside, className }: PageHeroProps) {
   return (
-    <section className={cn('relative border-b border-white/8 bg-background pt-32 pb-16 sm:pt-40 sm:pb-20', className)}>
+    <section className={cn('relative border-b border-white/8 bg-background pt-[calc(8rem+var(--promo-h))] pb-16 sm:pt-[calc(10rem+var(--promo-h))] sm:pb-20', className)}>
       <div aria-hidden="true" className="dot-texture absolute inset-0" />
       <div
         className={cn(

@@ -1,18 +1,17 @@
-// Every FAQ on the site. /faq shows them all (with FAQPage schema); each service page shows its
-// own group and links to /faq.
-import type { ServiceId, ServicePath } from '@/lib/services'
+// FAQ answers. Only `homeFaqs` (bottom of this file) is shown right now, on the homepage; the /faq
+// page is off until we bring it back, and the groups are kept for it.
 
 export interface Faq {
   question: string
   answer: string
   /** Optional link shown after the answer */
-  link?: { label: string; to: ServicePath | '/start' }
+  link?: { label: string; to: '/start' }
   /** Sources for any claims in the answer, shown as small links under it */
   sources?: { label: string; url: string }[]
 }
 
 export interface FaqGroup {
-  id: 'general' | ServiceId
+  id: 'general' | 'websites' | 'ads' | 'search'
   heading: string
   faqs: Faq[]
 }
@@ -107,7 +106,6 @@ export const faqGroups: FaqGroup[] = [
         question: 'Do I need a new website to run ads?',
         answer:
           'Not always. If your site already turns clicks into calls, we’ll use it. If not, we’ll build landing pages for your ads so you’re not paying for clicks that go nowhere.',
-        link: { label: 'See website design', to: '/website-design' },
       },
     ],
   },
@@ -149,9 +147,35 @@ export function getFaqGroup(id: FaqGroup['id']): FaqGroup {
 export const investment = {
   intro: 'Every project gets a written quote before any work starts. These are starting points.',
   items: [
-    { name: 'New website', price: 'From $1,500', note: 'Most land closer to $4,000. Depends on the number of pages and features.' },
+    { name: 'New website', price: 'From $1,500', note: 'Most sites run $1,500–$3,000, with larger sites $6,000+. Depends on the number of pages and features.' },
     { name: 'Hosting & care', price: '[PRICE] / month', note: 'Hosting, backups, security, and small edits.' },
     { name: 'Google & Meta ads', price: 'From [PRICE] / month', note: 'Management fee. Your ad spend is separate and paid to Google or Meta.' },
     { name: 'SEO & AI search', price: 'From [PRICE] / month', note: 'Google Business Profile, local SEO, listings, and AI search.' },
   ],
 }
+
+const allFaqs = faqGroups.flatMap((group) => group.faqs)
+const find = (question: string) => {
+  const faq = allFaqs.find((f) => f.question === question)
+  if (!faq) throw new Error(`homeFaqs: no FAQ "${question}"`)
+  return faq
+}
+
+/**
+ * The four homepage FAQs: what people want to know before booking a call. Two come from the groups
+ * above; the cost and next-steps answers are homepage-only drafts (from the /start page) for David to edit.
+ */
+export const homeFaqs: Faq[] = [
+  find('How long does a new website take?'),
+  find('What kinds of businesses do you work with?'),
+  {
+    question: 'How much does a website cost?',
+    answer:
+      'Most sites run $1,500–$3,000, with larger sites costing $6,000+. Every site is custom, and planning is included. We’ll give you a price once we know what you need.',
+  },
+  {
+    question: 'What happens after I book a call?',
+    answer:
+      'You’ll meet with our founder. He’ll go over your needs, explain what we do, and see if we’re a good fit. If we move forward, 50% is due up front and we get to work on planning, design, copy, and development. You pay the remaining 50% once you’re fully satisfied with the final product.',
+  },
+]

@@ -5,12 +5,14 @@ export const CONTACT_PHONE_HREF = 'tel:+18163012774'
 
 // Google Business Profile reviews link (Google Business Profile > "Ask for reviews" or the
 // "Reviews" link on Google Maps). The homepage rating only links once this is a real URL.
-export const GOOGLE_REVIEWS_URL = '[GOOGLE REVIEWS URL]'
+export const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps/place/Billings+Builds/@39.0757385,-94.920887,106928m/data=!3m1!1e3!4m8!3m7!1s0x243e8b5ac92c58f1:0xbee0179a826ed331!8m2!3d39.0762045!4d-94.5905635!9m1!1b1!16s%2Fg%2F11_221k93_'
 
 // BBB business profile (bbb.org/us/.../profile/...). The footer badge only links once this is a real URL.
 export const BBB_PROFILE_URL = '[BBB PROFILE URL]'
 
-// Google Calendar appointment schedule booking page (Calendar > Create > Appointment schedule >
-// Open booking page, copy the link). "Book a call" links only show once this is a real URL.
-export const BOOKING_URL =
-  'https://calendar.google.com/appointments/schedules/AcZssZ15jKS7suUhjXC-jQk-Zb2FrQ9lLpFKvrv33xiUrF-COdArOOi270-3Uzb-VRYcu4x4in3A5ec1'
+// Cal.com booking page (synced with the Google Workspace calendar: it checks it for conflicts and adds
+// bookings to it). Step 2 of the /start form embeds it; "Book a call" links only show once this is a real URL.
+export const BOOKING_URL = 'https://cal.com/david-b-571spl/website-consultation'
+
+/** The part of BOOKING_URL after cal.com/, which the Cal.com embed takes */
+export const CAL_LINK = BOOKING_URL.replace('https://cal.com/', '')

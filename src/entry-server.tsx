@@ -7,7 +7,6 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { createAppRouter } from './router'
 
 export { services } from '@/lib/services'
-export { posts } from '@/lib/blog'
 
 export async function render(url: string) {
   const { router, queryClient } = createAppRouter(createMemoryHistory({ initialEntries: [url] }))

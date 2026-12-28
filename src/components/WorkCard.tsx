@@ -8,13 +8,15 @@ interface WorkCardProps {
   project: WorkProject
   /** The first project: spans the full width on large screens */
   large?: boolean
+  /** Show the name/type caption under the screenshot (off when the section already names the project) */
+  caption?: boolean
 }
 
 /**
  * One featured project: big screenshot, name, type, and a link to the live site once it has one.
  * A large card for a project with a `before` screenshot shows the reveal card (old site with a Fix this site button that transforms it into the new one) instead
  */
-export function WorkCard({ project, large = false }: WorkCardProps) {
+export function WorkCard({ project, large = false, caption = true }: WorkCardProps) {
   const { url, image, before, concept } = project
   const live = isLiveUrl(url)
   const compare = large && image && before
@@ -23,7 +25,7 @@ export function WorkCard({ project, large = false }: WorkCardProps) {
     return (
       <article>
         <RevealCompare before={before} after={image} width={before.width} height={before.height} />
-        <Caption project={project} large live={live} />
+        {caption && <Caption project={project} large live={live} />}
       </article>
     )
   }
@@ -57,7 +59,7 @@ export function WorkCard({ project, large = false }: WorkCardProps) {
         )}
       </div>
 
-      <Caption project={project} large={large} live={live} />
+      {caption && <Caption project={project} large={large} live={live} />}
     </article>
   )
 }

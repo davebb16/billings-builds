@@ -1,6 +1,6 @@
 import { useLocation } from '@tanstack/react-router'
 
-/** Paths where the phone bar (Call / Start a Project) is hidden: the form is already the main thing */
+/** Paths where the phone bar (Call / Book a Call) is hidden: the form is already the main thing */
 const HIDDEN_ON = ['/start']
 
 /** Whether MobileActionBar shows on this page. The footer uses it to leave room for the bar */

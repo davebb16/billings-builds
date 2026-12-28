@@ -36,7 +36,7 @@ function AboutHero() {
     <section className="relative flex flex-col overflow-hidden border-b border-white/5 bg-background lg:block lg:min-h-[78svh]">
       <div aria-hidden="true" className="dot-texture absolute inset-0" />
 
-      <div className="section-container relative pt-10 pb-14 lg:flex lg:min-h-[78svh] lg:items-center lg:pt-36 lg:pb-24">
+      <div className="section-container relative pt-10 pb-14 lg:flex lg:min-h-[78svh] lg:items-center lg:pt-[calc(9rem+var(--promo-h))] lg:pb-24">
         <div className="lg:max-w-[62%]">
           <SectionBadge>About Us</SectionBadge>
           <h1 className="font-display font-semibold tracking-tight leading-[0.95] text-white text-[clamp(2.5rem,6vw,5rem)]">

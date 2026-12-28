@@ -17,7 +17,7 @@ export const Route = createFileRoute('/terms-of-service')({
 
 function TermsOfServicePage() {
   return (
-    <main className="min-h-screen pt-28 pb-24">
+    <main className="min-h-screen pt-[calc(7rem+var(--promo-h))] pb-24">
       <div className="section-container">
         <div className="max-w-3xl mx-auto">
           <div className="mb-10">

@@ -9,24 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WebsiteDesignRouteImport } from './routes/website-design'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
 import { Route as StartRouteImport } from './routes/start'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as SeoAiSearchRouteImport } from './routes/seo-ai-search'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
-import { Route as FaqRouteImport } from './routes/faq'
-import { Route as AdsRouteImport } from './routes/ads'
+import { Route as FreeAuditRouteImport } from './routes/free-audit'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as BlogIndexRouteImport } from './routes/blog/index'
-import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as ServicesSlugRouteImport } from './routes/services/$slug'
 
-const WebsiteDesignRoute = WebsiteDesignRouteImport.update({
-  id: '/website-design',
-  path: '/website-design',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
   id: '/terms-of-service',
   path: '/terms-of-service',
@@ -37,29 +28,19 @@ const StartRoute = StartRouteImport.update({
   path: '/start',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SeoAiSearchRoute = SeoAiSearchRouteImport.update({
-  id: '/seo-ai-search',
-  path: '/seo-ai-search',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
+const FreeAuditRoute = FreeAuditRouteImport.update({
+  id: '/free-audit',
+  path: '/free-audit',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdsRoute = AdsRouteImport.update({
-  id: '/ads',
-  path: '/ads',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -72,129 +53,89 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogIndexRoute = BlogIndexRouteImport.update({
-  id: '/blog/',
-  path: '/blog/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/blog/$slug',
-  path: '/blog/$slug',
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/ads': typeof AdsRoute
-  '/faq': typeof FaqRoute
+  '/contact': typeof ContactRoute
+  '/free-audit': typeof FreeAuditRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/seo-ai-search': typeof SeoAiSearchRoute
-  '/services': typeof ServicesRoute
   '/start': typeof StartRoute
   '/terms-of-service': typeof TermsOfServiceRoute
-  '/website-design': typeof WebsiteDesignRoute
-  '/blog/$slug': typeof BlogSlugRoute
-  '/blog/': typeof BlogIndexRoute
+  '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/ads': typeof AdsRoute
-  '/faq': typeof FaqRoute
+  '/contact': typeof ContactRoute
+  '/free-audit': typeof FreeAuditRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/seo-ai-search': typeof SeoAiSearchRoute
-  '/services': typeof ServicesRoute
   '/start': typeof StartRoute
   '/terms-of-service': typeof TermsOfServiceRoute
-  '/website-design': typeof WebsiteDesignRoute
-  '/blog/$slug': typeof BlogSlugRoute
-  '/blog': typeof BlogIndexRoute
+  '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/ads': typeof AdsRoute
-  '/faq': typeof FaqRoute
+  '/contact': typeof ContactRoute
+  '/free-audit': typeof FreeAuditRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/seo-ai-search': typeof SeoAiSearchRoute
-  '/services': typeof ServicesRoute
   '/start': typeof StartRoute
   '/terms-of-service': typeof TermsOfServiceRoute
-  '/website-design': typeof WebsiteDesignRoute
-  '/blog/$slug': typeof BlogSlugRoute
-  '/blog/': typeof BlogIndexRoute
+  '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
-    | '/ads'
-    | '/faq'
+    | '/contact'
+    | '/free-audit'
     | '/privacy-policy'
-    | '/seo-ai-search'
-    | '/services'
     | '/start'
     | '/terms-of-service'
-    | '/website-design'
-    | '/blog/$slug'
-    | '/blog/'
+    | '/services/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
-    | '/ads'
-    | '/faq'
+    | '/contact'
+    | '/free-audit'
     | '/privacy-policy'
-    | '/seo-ai-search'
-    | '/services'
     | '/start'
     | '/terms-of-service'
-    | '/website-design'
-    | '/blog/$slug'
-    | '/blog'
+    | '/services/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
-    | '/ads'
-    | '/faq'
+    | '/contact'
+    | '/free-audit'
     | '/privacy-policy'
-    | '/seo-ai-search'
-    | '/services'
     | '/start'
     | '/terms-of-service'
-    | '/website-design'
-    | '/blog/$slug'
-    | '/blog/'
+    | '/services/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AdsRoute: typeof AdsRoute
-  FaqRoute: typeof FaqRoute
+  ContactRoute: typeof ContactRoute
+  FreeAuditRoute: typeof FreeAuditRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
-  SeoAiSearchRoute: typeof SeoAiSearchRoute
-  ServicesRoute: typeof ServicesRoute
   StartRoute: typeof StartRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
-  WebsiteDesignRoute: typeof WebsiteDesignRoute
-  BlogSlugRoute: typeof BlogSlugRoute
-  BlogIndexRoute: typeof BlogIndexRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/website-design': {
-      id: '/website-design'
-      path: '/website-design'
-      fullPath: '/website-design'
-      preLoaderRoute: typeof WebsiteDesignRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/terms-of-service': {
       id: '/terms-of-service'
       path: '/terms-of-service'
@@ -209,20 +150,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StartRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seo-ai-search': {
-      id: '/seo-ai-search'
-      path: '/seo-ai-search'
-      fullPath: '/seo-ai-search'
-      preLoaderRoute: typeof SeoAiSearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/privacy-policy': {
       id: '/privacy-policy'
       path: '/privacy-policy'
@@ -230,18 +157,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
+    '/free-audit': {
+      id: '/free-audit'
+      path: '/free-audit'
+      fullPath: '/free-audit'
+      preLoaderRoute: typeof FreeAuditRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ads': {
-      id: '/ads'
-      path: '/ads'
-      fullPath: '/ads'
-      preLoaderRoute: typeof AdsRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -258,18 +185,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/': {
-      id: '/blog/'
-      path: '/blog'
-      fullPath: '/blog/'
-      preLoaderRoute: typeof BlogIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/$slug': {
-      id: '/blog/$slug'
-      path: '/blog/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -278,16 +198,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AdsRoute: AdsRoute,
-  FaqRoute: FaqRoute,
+  ContactRoute: ContactRoute,
+  FreeAuditRoute: FreeAuditRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
-  SeoAiSearchRoute: SeoAiSearchRoute,
-  ServicesRoute: ServicesRoute,
   StartRoute: StartRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,
-  WebsiteDesignRoute: WebsiteDesignRoute,
-  BlogSlugRoute: BlogSlugRoute,
-  BlogIndexRoute: BlogIndexRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

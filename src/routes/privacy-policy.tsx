@@ -97,7 +97,7 @@ const DATA_CATEGORIES = [
 
 function PrivacyPolicyPage() {
   return (
-    <main className="min-h-screen pt-28 pb-24">
+    <main className="min-h-screen pt-[calc(7rem+var(--promo-h))] pb-24">
       <div className="section-container">
         <div className="max-w-3xl mx-auto">
           {/* Header */}
@@ -106,7 +106,7 @@ function PrivacyPolicyPage() {
             <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-4">
               Privacy Policy
             </h1>
-            <p className="text-zinc-500 text-sm">Last updated December 23, 2026</p>
+            <p className="text-zinc-500 text-sm">Last updated December 28, 2026</p>
           </div>
 
           <div className="space-y-8">
@@ -239,7 +239,7 @@ function PrivacyPolicyPage() {
                 </ul>
                 <p className="mt-3">
                   <strong className="text-zinc-300">Project inquiry form.</strong> When you submit
-                  our Start a Project form, we receive your name, business name, email address, phone
+                  our project inquiry form, we receive your name, business name, email address, phone
                   number, website, and the project details you choose to share. We use this only to
                   follow up on your inquiry, which may include calling or texting you at the number
                   you provide.
@@ -372,11 +372,21 @@ function PrivacyPolicyPage() {
                     delivering your message to us.
                   </BulletItem>
                   <BulletItem>
-                    <strong className="text-zinc-300">Service Providers — Google Calendar.</strong>{' '}
-                    If you book a call with us, you do it on a Google Calendar booking page. Google
-                    LLC collects the details you enter there (such as your name, email address, and
-                    answers to our booking questions) and sends them to us so we can hold the call.
-                    Google's{' '}
+                    <strong className="text-zinc-300">Service Providers — Cal.com and Google Calendar.</strong>{' '}
+                    If you book a call with us, you do it in a booking calendar provided by Cal.com,
+                    Inc. Cal.com collects the details you enter there (such as your name, email
+                    address, and answers to our booking questions) and sends them to us. The booking
+                    is then added to our Google Calendar, provided by Google LLC, so we can hold the
+                    call. Cal.com's{' '}
+                    <a
+                      href="https://cal.com/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-red-400 hover:text-red-300 transition-colors"
+                    >
+                      Privacy Policy
+                    </a>{' '}
+                    and Google's{' '}
                     <a
                       href="https://policies.google.com/privacy"
                       target="_blank"
@@ -385,7 +395,7 @@ function PrivacyPolicyPage() {
                     >
                       Privacy Policy
                     </a>{' '}
-                    applies to information you enter on that page.
+                    apply to that information.
                   </BulletItem>
                   <BulletItem>
                     <strong className="text-zinc-300">Service Providers — Google Analytics.</strong>{' '}

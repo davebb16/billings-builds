@@ -50,8 +50,12 @@ export type CtaLocation =
   | 'hero'
   | 'promo_banner'
   | 'service_hero'
+  | 'service_page'
+  | 'lead_form'
+  | 'contact_page'
   | 'start_cta'
   | 'audit_cta'
+  | 'case_study'
   | 'faq'
   | 'blog_post'
   | 'footer'
@@ -60,7 +64,12 @@ export type CtaLocation =
   | 'start_form_success'
   | 'start_form_error'
 
-/** A "Start a Project" button or link */
+/** A button on a service page that scrolls to its audit form */
+export function trackAuditClick(location: CtaLocation) {
+  trackEvent('audit_cta_click', { location })
+}
+
+/** A "Book a Call" button or link to /start (also the offer bar's "Claim it") */
 export function trackStartClick(location: CtaLocation) {
   trackEvent('start_project_click', { location })
 }

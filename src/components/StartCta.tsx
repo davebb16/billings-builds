@@ -1,10 +1,9 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, CalendarDays, Phone } from 'lucide-react'
+import { ArrowRight, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { CtaButton } from '@/components/CtaButton'
-import { BOOKING_URL, CONTACT_PHONE, CONTACT_PHONE_HREF } from '@/lib/contactInfo'
-import { trackBookClick, trackCallClick, trackStartClick } from '@/lib/analytics'
-import { isLiveUrl } from '@/lib/utils'
+import { CONTACT_PHONE, CONTACT_PHONE_HREF } from '@/lib/contactInfo'
+import { trackCallClick, trackStartClick } from '@/lib/analytics'
 
 /** Closing call to action at the bottom of most pages */
 export function StartCta() {
@@ -20,12 +19,12 @@ export function StartCta() {
             </h2>
             <div>
               <p className="mb-8 text-base leading-relaxed text-zinc-400 sm:text-lg">
-                Tell us about your business and what you need. We'll get back to you within 24 hours.
+                Book a call with our founder. We'll talk through your business and what a premium website could do for it.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <CtaButton asChild size="lg" className="w-full px-8 py-5 text-sm sm:w-auto">
                   <Link to="/start" onClick={() => trackStartClick('start_cta')}>
-                    Start a Project
+                    Book a Call
                     <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                   </Link>
                 </CtaButton>
@@ -41,19 +40,6 @@ export function StartCta() {
                   </a>
                 </Button>
               </div>
-              {isLiveUrl(BOOKING_URL) && (
-                <a
-                  href={BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackBookClick('start_cta')}
-                  className="mt-5 inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
-                >
-                  <CalendarDays className="h-4 w-4 text-red-500" aria-hidden="true" />
-                  Or book a call on our calendar
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              )}
             </div>
           </div>
         </div>

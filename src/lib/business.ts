@@ -37,7 +37,7 @@ export const businessJsonLd = {
     name: 'Services',
     itemListElement: services.map((service) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: service.name, url: `${SITE_URL}${service.path}` },
+      itemOffered: { '@type': 'Service', name: service.title, url: `${SITE_URL}/services/${service.slug}` },
     })),
   },
   sameAs: [

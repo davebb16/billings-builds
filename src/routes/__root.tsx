@@ -3,7 +3,6 @@ import type { QueryClient } from '@tanstack/react-query'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { MobileActionBar } from '@/components/MobileActionBar'
-import { PromoBar } from '@/components/PromoBar'
 import { SITE_URL } from '@/lib/site'
 
 interface RouterContext {
@@ -42,7 +41,6 @@ export const Route = createRootRouteWithContext<RouterContext>()({
   // <HeadContent /> is rendered separately: main.tsx in the browser, entry-server.tsx when prerendering
   component: () => (
     <div className="grain grid-texture min-h-screen bg-background text-foreground">
-      <PromoBar />
       <Navbar />
       <Outlet />
       <Footer />

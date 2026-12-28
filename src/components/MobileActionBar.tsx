@@ -6,7 +6,7 @@ import { trackCallClick, trackStartClick } from '@/lib/analytics'
 import { useMobileActionBarVisible } from '@/hooks/useMobileActionBarVisible'
 
 
-/** Phones and small tablets: a bar pinned to the bottom with Call and Start a Project */
+/** Phones and small tablets: a bar pinned to the bottom with Call and Book a Call (to /start) */
 export function MobileActionBar() {
   const visible = useMobileActionBarVisible()
   if (!visible) return null
@@ -27,7 +27,7 @@ export function MobileActionBar() {
         </a>
         <CtaButton asChild className="h-11 text-sm hover:translate-y-0">
           <Link to="/start" onClick={() => trackStartClick('mobile_bar')}>
-            Start a Project
+            Book a Call
             <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
           </Link>
         </CtaButton>

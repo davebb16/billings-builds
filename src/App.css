@@ -187,6 +187,33 @@
   --color-red-400: oklch(70.4% 0.191 22.216);
 }
 
+/* ─── Offer bar (PromoBar) ───────────────────────────────────────────────────
+   The bar sits under the nav, inside the fixed header. --promo-h is the room it takes (its height
+   plus the 0.5rem gap above it): 0 with no bar, two lines on phones, one from md up. Page heroes
+   add it to their top padding (pt-[calc(8rem+var(--promo-h))] etc.). vite.config.ts adds a <head> script that sets
+   data-promo-dismissed / data-promo-expired on <html> before paint; either one hides the bar,
+   and expired also hides the offer note on /start (.promo-note). */
+:root {
+  --promo-h: 0px;
+}
+:root:has(.promo-bar) {
+  --promo-h: 4rem;
+}
+@media (width >= 48rem) {
+  :root:has(.promo-bar) {
+    --promo-h: 3.25rem;
+  }
+}
+:root[data-promo-dismissed],
+:root[data-promo-expired] {
+  --promo-h: 0px;
+}
+:root[data-promo-dismissed] .promo-bar,
+:root[data-promo-expired] .promo-bar,
+:root[data-promo-expired] .promo-note {
+  display: none;
+}
+
 @layer base {
   @keyframes float-slow {
     0%, 100% { transform: translateY(0px); }
@@ -196,6 +223,11 @@
     0%, 100% { transform: translateY(0px); }
     35% { transform: translateY(-10px); }
     70% { transform: translateY(6px); }
+  }
+  /* A band of light crossing the before/after slider's "After" tag each time the new site is revealed */
+  @keyframes tag-shimmer {
+    from { translate: -100% 0; }
+    to { translate: 350% 0; }
   }
 
   * {

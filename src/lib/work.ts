@@ -22,13 +22,27 @@ export interface WorkProject {
   before?: { src: string; srcSet: string; alt: string; width: number; height: number }
   /** A design made to show what we'd do, not a paying client's live site */
   concept?: boolean
+  /** Short case study for the homepage: what they needed, what we built, how it went */
+  /**
+   * Case study on the homepage: the story (one short paragraph), a caption for the before/after, and
+   * what changed on the first screen a visitor sees (shown as a Before / After table)
+   */
+  story?: {
+    /** The story, one string per paragraph */
+    intro: string[]
+    caption: string
+    /** Before/after table rows: what was wrong, and what we did about it */
+    fixes: { label: string; before: string; after: string }[]
+    /** The client's Google review, word for word (paragraphs as separate strings) */
+    review?: { author: string; business: string; rating: number; paragraphs: string[] }
+  }
 }
 
 export const work: WorkProject[] = [
   {
     name: 'Dallah Coffee Co.',
     type: 'Coffee cart catering, Kansas City',
-    url: '[DALLAH URL]',
+    url: 'https://www.dallahcoffeeco.com',
     image: {
       src: dallahAfter1600,
       srcSet: `${dallahAfter800} 800w, ${dallahAfter1600} 1600w`,
@@ -40,6 +54,45 @@ export const work: WorkProject[] = [
       alt: 'Dallah Coffee Co. old homepage: a serif "Your Event Deserves Something Special" headline and paragraphs on a beige photo of an espresso setup',
       width: 1600,
       height: 1040,
+    },
+    // Drafts for David to edit. The table rows describe the two screenshots
+    story: {
+      intro: [
+        'Dallah Coffee Co. is a family-owned mobile coffee catering business based out of Kansas City. After they requested a new site, we audited their original Squarespace site, and found clear issues with accessibility, SEO, performance, and conversion. We designed, built, and launched their fully custom site in under a week.'
+      ],
+      caption: 'Before: screenshot taken after Ahmad reahed out. After: the live site at dallahcoffeeco.com, December 2026.',
+      // Word for word from Ahmad's review on our Google Business Profile
+      review: {
+        author: 'Ahmad',
+        business: 'Dallah Coffee Co.',
+        rating: 5,
+        paragraphs: [
+          'I had an amazing experience working with David at Billing Builds on our Dallah Coffee Co. website. His professionalism, attention to detail, creativity, and quick turnaround truly exceeded my expectations. He took the time to understand our vision and brought it to life beautifully. The entire process was smooth, and the quality of his work speaks for itself.',
+          "If you're looking for someone who genuinely cares about your business and delivers exceptional results, I highly recommend Billing Builds. Thank you, David, for your incredible work!",
+        ],
+      },
+      fixes: [
+        {
+          label: 'Load Speed',
+          before: '5.6s. This hurt SEO and frustrated visitors',
+          after: '0.9s. Load time improved by over 80%',
+        },
+        {
+          label: 'Accessibility',
+          before: 'Poor. Similar text and background colors made things difficult to read',
+          after: 'Excellent. The text meets accessibility standards, helping both users and Google rankings',
+        },
+        {
+          label: 'Call-to-Action',
+          before: 'The button was low contrast and hard to find',
+          after: 'One clear, high-contrast call-to-action button',
+        },
+        {
+          label: 'Keyword Strategy',
+          before: 'None. The site was rarely shown in Google search',
+          after: 'Custom keyword strategy for this niche, with the site optimized to target those keywords',
+        },
+      ],
     },
   },
   {
