@@ -5,7 +5,7 @@ import founderPhoto from '@/assets/images/founder.webp'
 import kcSkyline from '@/assets/images/kc-skyline.webp'
 import kcSkylineSmall from '@/assets/images/kc-skyline-960.webp'
 
-const TITLE = 'About Us | Billings Builds'
+const TITLE = 'About Us | Billings Builds, Kansas City Web Design'
 const DESCRIPTION =
   "Based in the Kansas City area, Billings Builds isn't just another bloated agency. Work with the founder on every deal, giving you access to someone who personally cares about your results as much as you do."
 
@@ -39,7 +39,7 @@ function AboutHero() {
       <div className="section-container relative pt-10 pb-14 lg:flex lg:min-h-[78svh] lg:items-center lg:pt-[calc(9rem+var(--promo-h))] lg:pb-24">
         <div className="lg:max-w-[62%]">
           <SectionBadge>About Us</SectionBadge>
-          <h1 className="font-display font-semibold tracking-tight leading-[0.95] text-white text-[clamp(2.5rem,6vw,5rem)]">
+          <h1 className="max-sm:leading-[1.12] font-display font-semibold tracking-tight leading-[0.95] text-white text-[clamp(2.125rem,6vw,5rem)]">
             Work directly with <span className="block text-red-500">the founder.</span>
           </h1>
           <p className="mt-8 text-base sm:text-lg text-zinc-400 leading-relaxed lg:max-w-[84%]">
@@ -88,7 +88,7 @@ function FounderSection() {
 
         <div>
           <SectionBadge>Our story</SectionBadge>
-          <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none">
+          <h2 className="max-sm:leading-[1.12] font-display text-[1.875rem] sm:text-5xl font-semibold text-white tracking-tight leading-none">
             Founded in 2026. <br/><span className="text-red-500">Built on years of experience.</span>
           </h2>
           <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-zinc-300">

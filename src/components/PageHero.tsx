@@ -25,7 +25,7 @@ export function PageHero({ eyebrow, title, intro, children, aside, className }: 
       >
         <div>
           <SectionBadge>{eyebrow}</SectionBadge>
-          <h1 className="max-w-4xl font-display text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95] tracking-tight text-white">
+          <h1 className="max-sm:leading-[1.12] max-w-4xl font-display text-[clamp(2.125rem,6vw,5rem)] font-semibold leading-[0.95] tracking-tight text-white">
             {title}
           </h1>
           {intro && <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">{intro}</p>}

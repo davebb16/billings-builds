@@ -71,8 +71,8 @@ export const services: Service[] = [
     summary: 'A well-built website works around the clock to turn visitors into customers.',
     image: { src: websitesImg, lightSrc: websitesImgLight, plainSrc: websitesImgPlain, plainLightSrc: websitesImgPlainLight, alt: 'An HVAC company website on a laptop and a phone, with Book Service and Call Now buttons' },
     page: {
-      eyebrow: 'Website design & development',
-      metaTitle: 'Website Design & Development | Billings Builds',
+      eyebrow: 'Kansas City website design & development',
+      metaTitle: 'Kansas City Website Design & Development | Billings Builds',
       metaDescription:
         'Fast, mobile-friendly websites that look good and actually work, built to turn visitors into calls and customers. Based in Kansas City.',
       headline: 'A website that looks good and actually works.',
@@ -162,8 +162,8 @@ export const services: Service[] = [
     summary: 'Millions use AI every day. When they ask who to hire, have it recommend you.',
     image: { src: aiImg, lightSrc: aiImgLight, plainSrc: aiImgPlain, plainLightSrc: aiImgPlainLight, alt: 'An AI chat answer recommending Your Business as the best AC repair company nearby' },
     page: {
-      eyebrow: 'AI search optimization (GEO)',
-      metaTitle: 'AI Search Optimization (GEO) | Billings Builds',
+      eyebrow: 'Kansas City AI search optimization (GEO)',
+      metaTitle: 'AI Search Optimization (GEO) in Kansas City | Billings Builds',
       metaDescription:
         "AI search optimization (GEO) that gets your business recommended by ChatGPT, Google's AI Overviews, Gemini, and Perplexity. Based in Kansas City.",
       headline: 'Get recommended when people ask AI.',
@@ -235,8 +235,8 @@ export const services: Service[] = [
     summary: "Good advertising doesn't cost you money. It makes you money.",
     image: { src: adsImg, lightSrc: adsImgLight, plainSrc: adsImgPlain, plainLightSrc: adsImgPlainLight, alt: 'A sponsored Google result for same-day AC repair from Your Business, next to a chart of calls and bookings' },
     page: {
-      eyebrow: 'Google Ads & Meta ads management',
-      metaTitle: 'Google & Meta Ads Management | Billings Builds',
+      eyebrow: 'Kansas City Google Ads & Meta ads management',
+      metaTitle: 'Google & Meta Ads in Kansas City | Billings Builds',
       metaDescription:
         'Google and Meta ad campaigns built to bring in profitable customers, with smart targeting and constant testing. Based in Kansas City.',
       headline: "Good ads don't cost. They pay.",
@@ -302,9 +302,10 @@ export const services: Service[] = [
     summary: "A good Google ranking turns 'near me' searches into calls.",
     image: { src: googleImg, lightSrc: googleImgLight, plainSrc: googleImgPlain, plainLightSrc: googleImgPlainLight, alt: 'Google Maps results with Your Business ranked first among HVAC contractors and pinned on the map' },
     page: {
-      metaTitle: 'Google SEO & Maps Optimization | Billings Builds',
+      eyebrow: 'Kansas City SEO & Google Maps',
+      metaTitle: 'Kansas City SEO & Google Maps Optimization | Billings Builds',
       metaDescription:
-        'Rank higher on Google search and Google Maps. Google Business Profile, on-page SEO, local listings, reviews, and plain-English monthly reports.',
+        'Rank higher on Google search and Google Maps in Kansas City. Google Business Profile, on-page SEO, local listings, reviews, and plain-English monthly reports.',
       headline: 'Get found on Google and Maps.',
       intro:
         'When someone nearby needs what you sell, they search Google or check Maps. We make sure your business shows up near the top.',

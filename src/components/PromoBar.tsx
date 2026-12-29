@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ChevronRight, X } from 'lucide-react'
-import { PROMO, PROMO_DISMISS_KEY, PROMO_END_MS } from '@/lib/promo'
-import { trackEvent, trackStartClick } from '@/lib/analytics'
+import { ChevronRight } from 'lucide-react'
+import { PROMO, PROMO_END_MS } from '@/lib/promo'
+import { trackStartClick } from '@/lib/analytics'
+import { cn } from '@/lib/utils'
 
 // Offer bar under the Navbar (rendered inside the fixed header, same width as the nav) while
 // PROMO.active. --promo-h (App.css) is the room it takes: its height plus the gap above it. Page
 // heroes add it to their top padding. Solid background on purpose: a second backdrop-blur layer
-// under the nav's made Chrome flicker the header while scrolling. Hiding the bar (dismissed, or past the deadline: see the
-// <head> script added in vite.config.ts) gives that space back.
+// under the nav's made Chrome flicker the header while scrolling. No dismiss button: it shows until the deadline (the <head>
+// script added in vite.config.ts hides it after that and gives the space back).
 // The countdown only renders after mount, so the prerendered HTML always matches the first render.
 export function PromoBar() {
   const now = useNow()
@@ -19,55 +20,62 @@ export function PromoBar() {
 
   if (!PROMO.active) return null
 
-  function dismiss() {
-    try {
-      localStorage.setItem(PROMO_DISMISS_KEY, '1')
-    } catch {
-      // Private mode etc.: still hide it for this page view
-    }
-    document.documentElement.setAttribute('data-promo-dismissed', '')
-    trackEvent('promo_dismiss')
-  }
+  // "Ends in 3 Days" (live; hidden from screen readers, the sr-only sentence says when it ends)
+  // Phones leave the seconds off in the last day ("Ends in 5h 12m") so the bar stays one line
+  const live = now !== null && now < PROMO_END_MS
+  // Desktop: the time in bold. Phones: plain, matching the rest of the line
+  const countdown = (seconds: boolean, bold: boolean) =>
+    live ? (
+      <>
+        Ends in{' '}
+        <span className={cn('tabular-nums', bold && 'font-semibold text-white')}>{formatLeft(PROMO_END_MS - now, seconds)}</span>
+      </>
+    ) : null
 
   return (
       <aside
         aria-label="Offer"
-        className="promo-bar theme-dark relative mt-2 h-[calc(var(--promo-h)-0.5rem)] rounded-2xl border border-white/8 bg-zinc-900 text-[0.8125rem] text-zinc-200 shadow-lg shadow-black/30 md:text-[0.9375rem]"
+        className="promo-bar theme-dark relative mt-2 h-[calc(var(--promo-h)-0.5rem)] rounded-2xl border border-white/8 bg-zinc-900 text-[0.625rem] text-zinc-200 min-[375px]:text-[0.6875rem] shadow-lg shadow-black/30 min-[400px]:text-[0.75rem] md:text-[0.9375rem]"
       >
-        {/* One calm sentence with an inline link (Apple-store style): no badges, no flashing */}
-        <div className="flex h-full items-center justify-center px-11">
-          <p className="flex flex-col items-center gap-y-0.5 text-center leading-snug md:flex-row md:gap-x-[0.3em]">
-            <span>
-              <span className="font-medium text-white">{PROMO.label}</span> {PROMO.text}
+        {/* One line everywhere, no badges or flashing. Desktop: offer on the left, countdown + Claim it on
+            the right. Phones: "$500 off website projects · Ends in 3 Days" on the left, Claim it on the right */}
+        <div className="flex h-full items-center justify-between gap-1.5 whitespace-nowrap pr-1.5 pl-3 leading-snug md:gap-3 md:px-6">
+          <p className="flex min-w-0 items-center gap-x-[0.3em]">
+            <span className="font-medium text-white md:hidden">{PROMO.short}</span>
+            <span className="hidden md:inline">
+              <span className="font-medium text-white">{PROMO.label}</span> {PROMO.text} {PROMO.deadline}
             </span>
-            <span className="flex items-center gap-x-[0.3em]">
-              <span>{PROMO.deadline}</span>
-              <span className="sr-only">Ends {PROMO.endsAtLabel}.</span>
-              {now !== null && now < PROMO_END_MS && (
-                // Updates live; hidden from screen readers (the sentence above says when it ends)
-                <span className="tabular-nums text-zinc-400" aria-hidden="true">
-                  Ends in {formatLeft(PROMO_END_MS - now)}.
-                </span>
+            <span className="sr-only"> Ends {PROMO.endsAtLabel}.</span>
+            {live && (
+              <span className="font-medium text-white md:hidden" aria-hidden="true">
+                <span className="mx-[0.2em]">·</span>
+                {countdown(false, false)}
+              </span>
+            )}
+          </p>
+          <p className="flex items-center gap-x-[0.3em]">
+            {live && (
+              <span className="hidden text-zinc-400 md:inline" aria-hidden="true">
+                {countdown(true, true)}.
+              </span>
+            )}
+            <Link
+              to="/start"
+              onClick={() => trackStartClick('promo_banner')}
+              className={cn(
+                'group inline-flex shrink-0 items-center font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500',
+                // Phones: a small red button (it replaces the sticky Book a Call bar while the offer runs)
+                'rounded-lg bg-red-600 px-2 py-1.5 text-on-red hover:bg-red-700',
+                // Desktop: an inline red link
+                'md:ml-[0.2em] md:rounded-none md:bg-transparent md:p-0 md:text-red-400 md:hover:bg-transparent md:hover:underline md:hover:underline-offset-4',
               )}
-              <Link
-                to="/start"
-                onClick={() => trackStartClick('promo_banner')}
-                className="group ml-[0.2em] inline-flex items-center font-medium text-red-400 hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
-              >
-                Claim it
-                <ChevronRight className="h-[1em] w-[1em] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
-            </span>
+            >
+              <span className="md:hidden">Claim</span>
+              <span className="hidden md:inline">Claim it</span>
+              <ChevronRight className="h-[1em] w-[1em] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
           </p>
         </div>
-        <button
-          type="button"
-          onClick={dismiss}
-          aria-label="Dismiss offer"
-          className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-red-500"
-        >
-          <X className="h-4 w-4" aria-hidden="true" />
-        </button>
       </aside>
   )
 }
@@ -90,13 +98,18 @@ function useNow() {
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-/** "3d 04h 12m" (no seconds, so it reads calmly); the last hour adds seconds: "12m 09s" */
-function formatLeft(ms: number) {
+/** "3 Days" while a full day or more is left; under a day "05h 12m 09s" (or "5h 12m" without seconds,
+ *  minutes rounded up so it never shows 0m while time is left) */
+function formatLeft(ms: number, seconds = true) {
   const total = Math.max(0, Math.floor(ms / 1000))
   const d = Math.floor(total / 86400)
-  const h = Math.floor((total % 86400) / 3600)
+  if (d > 0) return `${d} ${d === 1 ? 'Day' : 'Days'}`
+  if (!seconds) {
+    const mins = Math.ceil(total / 60)
+    return `${Math.floor(mins / 60)}h ${mins % 60}m`
+  }
+  const h = Math.floor(total / 3600)
   const m = Math.floor((total % 3600) / 60)
   const s = total % 60
-  if (total < 3600) return `${m}m ${pad(s)}s`
-  return `${d > 0 ? `${d}d ` : ''}${pad(h)}h ${pad(m)}m`
+  return `${pad(h)}h ${pad(m)}m ${pad(s)}s`
 }

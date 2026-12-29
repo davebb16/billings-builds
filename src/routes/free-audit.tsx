@@ -15,7 +15,7 @@ export const Route = createFileRoute('/free-audit')({
   }),
   head: () =>
     pageHead({
-      title: 'Free Marketing Audit | Billings Builds',
+      title: 'Free Marketing Audit for Kansas City Businesses | Billings Builds',
       description:
         'Get a free audit of your website, Google presence, and ads from Billings Builds. Tell us about your business and we respond within 24 hours.',
       path: '/free-audit',
@@ -34,7 +34,7 @@ function FreeAuditPage() {
         <div className="mx-auto max-w-2xl">
           <div className="mb-12 text-center">
             <SectionBadge>Free Marketing Audit</SectionBadge>
-            <h1 className="font-display text-4xl sm:text-6xl font-semibold text-white tracking-tight leading-none mb-5">
+            <h1 className="max-sm:leading-[1.12] font-display text-[1.875rem] sm:text-6xl font-semibold text-white tracking-tight leading-none mb-5">
               Find out what's costing you customers.
             </h1>
             <p className="text-zinc-400 text-lg leading-relaxed">

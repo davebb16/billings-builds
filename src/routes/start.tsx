@@ -6,7 +6,7 @@ import { pageHead } from '@/lib/site'
 export const Route = createFileRoute('/start')({
   head: () =>
     pageHead({
-      title: 'Book a Call | Billings Builds',
+      title: 'Book a Call | Kansas City Web Design | Billings Builds',
       description:
         'Book a call with our founder, or tell us about your project and we’ll get back to you within 24 hours. Websites, ads, and SEO. Based in Olathe, serving the Kansas City metro.',
       path: '/start',
@@ -38,7 +38,7 @@ function StartPage() {
         <div className="mx-auto max-w-2xl">
           <div className="mx-auto mb-12 max-w-xl text-center">
             <SectionBadge>Book a call</SectionBadge>
-            <h1 className="font-display text-4xl sm:text-6xl font-semibold text-white tracking-tight leading-none mb-5">
+            <h1 className="max-sm:leading-[1.12] font-display text-[1.875rem] sm:text-6xl font-semibold text-white tracking-tight leading-none mb-5">
             Let’s Talk About Your Website
             </h1>
             <p className="text-zinc-400 text-lg leading-relaxed">

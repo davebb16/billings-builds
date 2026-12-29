@@ -103,7 +103,7 @@ function PrivacyPolicyPage() {
           {/* Header */}
           <div className="mb-10">
             <p className="text-xs font-medium uppercase tracking-widest text-red-400 mb-3">Legal</p>
-            <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-4">
+            <h1 className="max-sm:leading-[1.12] text-[1.875rem] sm:text-5xl font-bold text-white tracking-tight mb-4">
               Privacy Policy
             </h1>
             <p className="text-zinc-500 text-sm">Last updated December 28, 2026</p>

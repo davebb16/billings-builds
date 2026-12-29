@@ -66,27 +66,24 @@ function HeroSection() {
     <section className="theme-dark relative flow-root overflow-x-clip bg-background text-foreground">
       <SpaceBackground />
 
-      <div className="section-container relative z-10 flex w-full flex-col items-center pt-[calc(8rem+var(--promo-h))] text-center sm:pt-[calc(10rem+var(--promo-h))]">
+      <div className="section-container relative z-10 flex w-full flex-col items-center pt-[calc(6.5rem+var(--promo-h))] text-center sm:pt-[calc(10rem+var(--promo-h))]">
         {/* The pill is the page's h1 (the search phrase); the big headline below is styled text */}
-        <h1 className="mb-10 inline-flex items-center rounded-full border border-white/25 bg-zinc-900/70 px-3.5 py-1.5 whitespace-nowrap font-mono text-[0.625rem] font-medium uppercase tracking-[0.1em] sm:tracking-[0.18em] text-zinc-200  backdrop-blur-sm sm:mb-12 sm:px-5 sm:py-2 sm:text-xs">
+        <h1 className="mb-6 inline-flex items-center rounded-full border border-white/25 bg-zinc-900/70 px-3.5 py-1.5 whitespace-nowrap font-mono text-[0.625rem] font-medium uppercase tracking-[0.1em] sm:tracking-[0.18em] text-zinc-200  backdrop-blur-sm sm:mb-12 sm:px-5 sm:py-2 sm:text-xs">
           The Best Web Design in Kansas City
         </h1>
-        <p className="mx-auto font-display text-[clamp(2.125rem,7vw,5.25rem)] font-semibold leading-[0.95] tracking-normal text-white">
+        <p className="max-sm:leading-[1.12] mx-auto font-display text-[clamp(2.125rem,7vw,5.25rem)] font-semibold leading-[0.95] tracking-normal text-white">
           Let's Build Your
           <br />
           <span className="text-red-500">Premium Website</span>
         </p>
 
-        <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-zinc-400 sm:text-xl">
+        <p className="mx-auto mt-4 max-w-3xl text-[0.9375rem] leading-relaxed text-zinc-400 sm:mt-6 sm:text-xl">
            Your work is high-quality. Your website should be too. We build lead generating sites for premium remodelers, builders, service businesses, and more.
         </p>
 
-        <CtaButton asChild size="lg" className="mt-8 w-full px-8 py-5 text-sm shadow-lg shadow-red-600/25 sm:w-auto">
-          <Link to="/start" onClick={() => trackStartClick('hero')}>
-            Book a Call
-            <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-          </Link>
-        </CtaButton>
+        {/* Phones: the button comes after the screenshots instead (below), except on short screens, where it
+            stays up here so it's always above the fold */}
+        <HeroButton className="mt-6 hidden w-full sm:mt-8 sm:inline-flex sm:w-auto [@media(max-height:700px)]:inline-flex" />
       </div>
 
       <HeroShots />
@@ -95,6 +92,10 @@ function HeroSection() {
         margin). Transparent like the Who we are section below, so the page grid starts at the middle of
         the screenshots */}
     <div aria-hidden="true" className="border-t border-white/10 pt-[23.75%] sm:pt-[16.25%] lg:pt-[15%]" />
+    {/* Phones: the button sits under the screenshots (z-30 keeps it above the middle screenshot's big shadow) */}
+    <div className="section-container relative z-30 pt-6 sm:hidden [@media(max-height:700px)]:hidden">
+      <HeroButton className="w-full" />
+    </div>
     </>
   )
 }
@@ -117,16 +118,27 @@ function HeroShots() {
   return (
     // The negative bottom margin is half the middle window's height (its width x 10/16 / 2, as a % of the row's
     // width), so the hero, and its starfield, ends halfway down the screenshots
-    <div className="relative z-20 mt-12 -mb-[23.75%] sm:mt-16 sm:-mb-[16.25%] lg:-mb-[15%]">
-      <Shot project={left} className={cn(frame, side, 'left-[2%] sm:left-[4%] lg:left-[8%]')} decorative={projects.length < 1} />
+    <div className="relative z-20 mt-8 -mb-[23.75%] px-4 sm:mt-16 sm:px-0 sm:-mb-[16.25%] lg:-mb-[15%]">
+      <Shot project={left} className={cn(frame, side, 'left-4 sm:left-[4%] lg:left-[8%]')} decorative={projects.length < 1} />
       <Shot
         project={middle}
-        className={cn(frame, 'relative z-20 mx-auto w-[76%] shadow-[0_30px_90px_-10px_rgba(0,0,0,0.9)] sm:w-[52%] lg:w-[48%]')}
+        className={cn(frame, 'relative z-20 mx-auto w-[78%] shadow-[0_30px_90px_-10px_rgba(0,0,0,0.9)] sm:w-[52%] lg:w-[48%]')}
         decorative={projects.length < 2}
         priority
       />
-      <Shot project={right} className={cn(frame, side, 'right-[2%] sm:right-[4%] lg:right-[8%]')} decorative={projects.length < 3} />
+      <Shot project={right} className={cn(frame, side, 'right-4 sm:right-[4%] lg:right-[8%]')} decorative={projects.length < 3} />
     </div>
+  )
+}
+
+function HeroButton({ className }: { className?: string }) {
+  return (
+    <CtaButton asChild size="lg" className={cn('px-8 py-5 text-sm shadow-lg shadow-red-600/25', className)}>
+      <Link to="/start" onClick={() => trackStartClick('hero')}>
+        Book a Call
+        <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+      </Link>
+    </CtaButton>
   )
 }
 
@@ -153,11 +165,12 @@ function Shot({ project, className, decorative, priority = false }: { project: W
 // Google rating bar at the top of Results. "Read our reviews" only links once the reviews URL is real
 function ProblemSection() {
   return (
-    <section className="border-t border-white/10 bg-background pb-20 sm:pb-28">
+    <section className="border-t border-white/10 bg-background sm:pb-28">
       {/* Opening: the text on the left, the Kansas City photo on the right, cut on a diagonal from lg up (same
-          treatment as the About hero). Phones: the photo first, full width, with a slanted bottom edge */}
+          treatment as the About hero). Phones and tablets: the photo first, full width, fading into the page
+          background, with the text starting over its faded bottom */}
       <div className="relative flex flex-col lg:block">
-        <div className="relative order-first h-64 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_82%,0_100%)] sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:order-none lg:h-auto lg:w-[40%] lg:[clip-path:polygon(32%_0,100%_0,100%_100%,0_100%)]">
+        <div className="relative order-first h-72 overflow-hidden sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:order-none lg:h-auto lg:w-[40%] lg:[clip-path:polygon(32%_0,100%_0,100%_100%,0_100%)]">
           <img
             src={kcSkyline}
             srcSet={`${kcSkyline720} 720w, ${kcSkyline960} 960w, ${kcSkyline1440} 1440w, ${kcSkyline} 1920w`}
@@ -170,15 +183,16 @@ function ProblemSection() {
             className="h-full w-full object-cover object-[center_40%]"
           />
           <span aria-hidden="true" className="photo-shade pointer-events-none absolute inset-0" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-b from-transparent to-background lg:hidden" />
         </div>
 
         {/* Heading (what we hear), the takeaway in big type, then the paragraph: one block that fades in together */}
-        <div className="section-container relative pt-12 sm:pt-16 lg:py-24">
+        <div className="section-container relative -mt-24 sm:-mt-32 lg:mt-0 lg:py-24">
         <div className="max-w-4xl lg:max-w-[58%]">
           <h2 className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-zinc-200 sm:text-base">
             What local businesses are telling us
           </h2>
-          <p className="mt-3 font-display text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95] tracking-tight text-white sm:mt-4 lg:text-[clamp(3rem,4.6vw,4.25rem)]">
+          <p className="max-sm:leading-[1.12] mt-3 font-display text-[2.125rem] font-semibold leading-[0.95] tracking-tight text-white sm:mt-4 sm:text-[clamp(2.125rem,6vw,5rem)] lg:text-[clamp(3rem,4.6vw,4.25rem)]">
             Choosing the wrong web designer is an <span className="text-red-500">expensive mistake.</span>
           </p>
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
@@ -193,23 +207,24 @@ function ProblemSection() {
 
         {/* What separates a poorly made site from ours: typical agencies & freelancers vs us */}
         {/* No heading or column labels: the X / check icons carry it (each row has screen-reader labels). From lg
-            up the list's top line sits right at the bottom of the KC photo */}
+            up the list's top line sits right at the bottom of the KC photo. Phones: smaller (14px) text with
+            extra room above and below each line */}
         <ul className="mt-12 border-t border-white/10 sm:mt-16 lg:mt-0">
           {comparison.map(({ label, problem, us }) => (
             <li
               key={label}
-              className="grid gap-4 border-b border-white/10 py-8 md:grid-cols-[12rem_1fr_1fr] md:gap-10"
+              className="grid gap-3.5 border-b border-white/10 py-9 last:border-b-0 sm:last:border-b md:grid-cols-[12rem_1fr_1fr] md:gap-10 md:py-8"
             >
               <h3 className="pt-0.5 text-xs font-semibold uppercase tracking-[0.18em] text-white">{label}</h3>
-              <p className="flex gap-3 leading-relaxed text-zinc-400">
-                <X className="mt-1 h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
+              <p className="flex gap-3 text-sm leading-relaxed text-zinc-400 md:text-base">
+                <X className="mt-0.5 h-4 w-4 md:mt-1 shrink-0 text-zinc-500" aria-hidden="true" />
                 <span>
                   <span className="sr-only">Common problem: </span>
                   {problem}
                 </span>
               </p>
-              <p className="flex gap-3 font-medium leading-relaxed text-white">
-                <Check className="mt-1 h-4 w-4 shrink-0 text-red-500" aria-hidden="true" />
+              <p className="flex gap-3 text-sm font-medium leading-relaxed text-white md:text-base">
+                <Check className="mt-0.5 h-4 w-4 md:mt-1 shrink-0 text-red-500" aria-hidden="true" />
                 <span>
                   <span className="sr-only">What we do: </span>
                   {us}
@@ -231,15 +246,16 @@ function CaseStudySection() {
   const story = featured.story
 
   return (
-    <section id="work" className="scroll-mt-28 border-t border-white/10 py-16 sm:py-24">
+    <section id="work" className="scroll-mt-28 border-t border-white/10 pt-16 sm:py-24">
       <div className="section-container relative">
         {/* Top: the story (full width so it takes fewer lines) */}
         <div>
           <div>
-            <h2 className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-zinc-200 sm:text-base">Featured Before and After</h2>
-            <p className="mt-3 font-display text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-tight text-white">
+            {/* The project name is the h2 (better for search); the small label above it is plain text */}
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-zinc-200 sm:text-base">Featured Before and After</p>
+            <h2 className="max-sm:leading-[1.12] mt-3 font-display text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-tight text-white">
               {featured.name}
-            </p>
+            </h2>
             {story && (
               <div className="mt-5 space-y-3 text-base leading-relaxed text-zinc-400 sm:text-lg">
                 {story.intro.map((paragraph) => (
@@ -259,7 +275,7 @@ function CaseStudySection() {
             <WorkCard project={featured} large caption={false} />
           )}
           {story && (
-            <div className="mt-3 flex flex-col items-start gap-2 text-sm leading-relaxed text-zinc-500 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+            <div className="mt-3 flex flex-col items-start gap-2 text-[clamp(0.625rem,3.25vw,0.8125rem)] leading-relaxed text-zinc-500 sm:flex-row sm:text-sm sm:items-baseline sm:justify-between sm:gap-6">
               <p>
                 <CaptionWithLink caption={story.caption} url={live ? featured.url : undefined} />
               </p>
@@ -268,7 +284,7 @@ function CaseStudySection() {
                   href={featured.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex shrink-0 items-center gap-1 font-medium text-zinc-300 transition-colors hover:text-white"
+                  className="group hidden shrink-0 items-center gap-1 text-sm font-medium text-zinc-300 transition-colors hover:text-white sm:inline-flex"
                 >
                   Visit site
                   <span className="sr-only"> (opens {featured.name}'s website in a new tab)</span>
@@ -290,16 +306,16 @@ function CaseStudySection() {
             </div>
             <ul className="mt-8 border-t border-white/10 md:mt-0">
               {story.fixes.map(({ label, before, after }) => (
-                <li key={label} className="grid gap-2 border-b border-white/10 py-4 md:grid-cols-[12rem_1fr_1fr] md:gap-10">
+                <li key={label} className="grid gap-3.5 border-b border-white/10 py-9 last:border-b-0 sm:last:border-b md:grid-cols-[12rem_1fr_1fr] md:gap-10 md:py-4">
                   <h3 className="pt-0.5 text-xs font-semibold uppercase tracking-[0.18em] text-white">{label}</h3>
-                  <p className="flex gap-3 leading-snug text-zinc-400">
+                  <p className="flex gap-3 text-sm leading-relaxed text-zinc-400 md:text-base md:leading-snug">
                     <X className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
                     <span>
                       <span className="sr-only">Before: </span>
                       {before}
                     </span>
                   </p>
-                  <p className="flex gap-3 font-medium leading-snug text-white">
+                  <p className="flex gap-3 text-sm font-medium leading-relaxed text-white md:text-base md:leading-snug">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-red-500" aria-hidden="true" />
                     <span>
                       <span className="sr-only">After: </span>
@@ -314,11 +330,12 @@ function CaseStudySection() {
 
         {/* Last: the client's Google review (word for word, the payoff) with a "Let's Redesign Your Site"
             card on its right. The review is styled like a review on Google (white card in both color modes,
-            Google's fonts, sizes, and colors). Phones: review first, then the card */}
+            Google's fonts, sizes, and colors). Phones: just the review */}
         {story?.review && (
-          <div className="mt-10 sm:mt-12">
+          <div className="sm:mt-12">
+          {/* Phones: the review runs edge to edge, right after the list, and ends the section */}
           <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-          <figure className="rounded-lg bg-[#fff] p-5 font-[Roboto,Arial,sans-serif] text-[#202124] shadow-lg shadow-black/30 sm:p-6">
+          <figure className="-mx-4 bg-[#fff] p-5 sm:mx-0 sm:rounded-lg font-[Roboto,Arial,sans-serif] text-[#202124] shadow-lg shadow-black/30 sm:p-6">
             <figcaption className="flex items-start gap-3">
               <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#e8710a] text-lg font-medium text-[#fff]">
                 {story.review.author.charAt(0)}
@@ -354,9 +371,10 @@ function CaseStudySection() {
               </a>
             )}
           </figure>
-          <div className="flex flex-col justify-between gap-10 rounded-lg border border-white/10 bg-card p-8 sm:p-10">
+          {/* Hidden on phones (David's call): the review stands alone there */}
+          <div className="hidden flex-col justify-between gap-10 rounded-lg border border-white/10 bg-card p-8 sm:flex sm:p-10">
             <div>
-              <p className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl">
+              <p className="max-sm:leading-[1.12] font-display text-[1.875rem] font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl">
                 Let's Redesign <span className="text-red-500">Your Site</span>
               </p>
               <p className="mt-4 text-base leading-relaxed text-zinc-400">Schedule a call to see how we would help your business.</p>
@@ -393,11 +411,12 @@ const websiteFaqs = HOME_FAQ_QUESTIONS.flatMap((q) => allWebsiteFaqs.filter((faq
 // The Website Development page's questions (services.ts), so they stay in one place
 function FaqSection() {
   return (
-    <section className="border-t border-white/10 bg-background py-20 sm:py-28">
+    <section className="border-t border-white/10 bg-background pt-20 sm:py-28">
+      {/* Phones: no bottom padding, and the last question has no line, so the list runs right into the next section */}
       <div className="section-container relative grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-red-400 sm:text-sm">FAQ</p>
-          <h2 className="mt-4 font-display text-4xl font-semibold leading-[1] tracking-tight text-white sm:text-5xl">
+          <h2 className="max-sm:leading-[1.12] mt-4 font-display text-[1.875rem] font-semibold leading-[1] tracking-tight text-white sm:text-5xl">
             Frequently asked questions
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-zinc-400 sm:text-lg">
@@ -413,7 +432,7 @@ function FaqSection() {
           </Link>
         </div>
         <div>
-          <FaqList faqs={websiteFaqs} />
+          <FaqList faqs={websiteFaqs} className="max-sm:[&>*:last-child]:border-b-0" />
         </div>
       </div>
     </section>
@@ -429,7 +448,7 @@ function WhySection() {
       <div className="section-container grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div>
           <SectionBadge className="text-zinc-400">Who we are</SectionBadge>
-          <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-[1.05]">
+          <h2 className="max-sm:leading-[1.12] font-display text-[1.875rem] sm:text-5xl font-semibold text-white tracking-tight leading-[1.05]">
             KC-based agency that prioritizes quality and speed.
           </h2>
           {/* Google rating, the reviews link stays small and muted */}
@@ -474,25 +493,41 @@ function WhySection() {
 
 
 /** The case study caption with the site's domain (e.g. "dallahcoffeeco.com") turned into a link to the live site */
+/**
+ * The before/after caption, with the site's domain as a link. Phones: "Before: …" and "After: …" each on one
+ * line (smaller text so each fits); wider screens: one running sentence
+ */
 function CaptionWithLink({ caption, url }: { caption: string; url?: string }) {
   const domain = url ? new URL(url).hostname.replace(/^www\./, '') : ''
-  const at = domain ? caption.indexOf(domain) : -1
-  if (!url || at === -1) return caption
-  return (
-    <>
-      {caption.slice(0, at)}
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-zinc-300 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-white hover:decoration-zinc-400"
-      >
-        {domain}
-        <span className="sr-only"> (opens in a new tab)</span>
-      </a>
-      {caption.slice(at + domain.length)}
-    </>
-  )
+  const split = caption.indexOf(' After:')
+  const parts = split === -1 ? [caption] : [caption.slice(0, split), caption.slice(split + 1)]
+
+  const linkify = (text: string) => {
+    const at = domain ? text.indexOf(domain) : -1
+    if (!url || at === -1) return text
+    return (
+      <>
+        {text.slice(0, at)}
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-zinc-300 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-white hover:decoration-zinc-400"
+        >
+          {domain}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        {text.slice(at + domain.length)}
+      </>
+    )
+  }
+
+  return parts.map((part, i) => (
+    <span key={i} className="block whitespace-nowrap sm:inline sm:whitespace-normal">
+      {i > 0 && <span className="hidden sm:inline"> </span>}
+      {linkify(part)}
+    </span>
+  ))
 }
 
 /** Google's "G", marking the review as one from Google */

@@ -87,7 +87,7 @@ function ServiceHero({ service }: { service: Service }) {
         <nav aria-label="Breadcrumb" className="hidden sm:block lg:col-start-1 lg:row-start-1 lg:mb-8 lg:self-end">
           <ol className="flex items-center gap-1.5 text-sm text-zinc-500">
             <li>
-              <Link to="/" hash="services" className="hover:text-white transition-colors">
+              <Link to="/services" className="hover:text-white transition-colors">
                 Services
               </Link>
             </li>
@@ -110,7 +110,7 @@ function ServiceHero({ service }: { service: Service }) {
         </div>
 
         <div className="lg:col-start-1 lg:row-start-3">
-          <h1 className="font-display font-semibold tracking-tight leading-[0.95] text-white text-[clamp(2rem,6vw,4.75rem)]">
+          <h1 className="max-sm:leading-[1.12] font-display font-semibold tracking-tight leading-[0.95] text-balance text-white text-[clamp(2rem,6vw,4.75rem)] lg:text-[clamp(2.125rem,4.1vw,4rem)]">
             {page.headline}
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-400 sm:mt-6 sm:text-lg">{page.intro}</p>
@@ -143,7 +143,7 @@ function StatsSection({ service }: { service: Service }) {
     <section className="py-20 sm:py-24 border-t border-white/5">
       <div className="section-container">
         <SectionBadge>By the numbers</SectionBadge>
-        <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none mb-14">
+        <h2 className="max-sm:leading-[1.12] font-display text-[1.875rem] sm:text-5xl font-semibold text-white tracking-tight leading-none mb-14">
           {service.page.statsHeading ?? 'The way people search has changed'}
         </h2>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -153,7 +153,7 @@ function StatsSection({ service }: { service: Service }) {
         </ul>
         {statsDetail && (
           <div className="mt-16 grid gap-8 border-t border-white/10 pt-16 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-            <h3 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight leading-none">
+            <h3 className="max-sm:leading-[1.12] font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight leading-none">
               {statsDetail.heading}
             </h3>
             <div className="space-y-5 text-lg leading-relaxed text-zinc-400">
@@ -174,7 +174,7 @@ function FaqSection({ service }: { service: Service }) {
       <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         <div>
           <SectionBadge>FAQ</SectionBadge>
-          <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none">
+          <h2 className="max-sm:leading-[1.12] font-display text-[1.875rem] sm:text-5xl font-semibold text-white tracking-tight leading-none">
             Common Questions
           </h2>
           <p className="mt-6 max-w-sm text-lg leading-relaxed text-zinc-400">
@@ -243,7 +243,7 @@ function GetStartedSection({ service }: { service: Service }) {
       <div className="section-container grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <div>
           <SectionBadge>{service.title}</SectionBadge>
-          <h2 className="font-display text-4xl sm:text-5xl font-semibold text-white tracking-tight leading-none">
+          <h2 className="max-sm:leading-[1.12] font-display text-[1.875rem] sm:text-5xl font-semibold text-white tracking-tight leading-none">
             Get Started
           </h2>
           <p className="mt-6 max-w-md text-zinc-400 leading-relaxed">

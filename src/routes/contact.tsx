@@ -9,8 +9,8 @@ import { pageHead } from '@/lib/site'
 export const Route = createFileRoute('/contact')({
   head: () =>
     pageHead({
-      title: 'Contact | Billings Builds',
-      description: 'Get in touch with Billings Builds. Email, call, or send us a message and we’ll get back to you.',
+      title: 'Contact | Kansas City Web Design | Billings Builds',
+      description: 'Get in touch with Billings Builds, a Kansas City web design agency in Olathe, KS. Email, call, or send us a message and we’ll get back to you.',
       path: '/contact',
     }),
   component: ContactPage,
@@ -39,7 +39,7 @@ function ContactPage() {
       <div className="section-container">
         <div className="mx-auto mb-14 max-w-2xl text-center">
           <SectionBadge>Contact</SectionBadge>
-          <h1 className="font-display text-4xl sm:text-6xl font-semibold text-white tracking-tight leading-none mb-5">
+          <h1 className="max-sm:leading-[1.12] font-display text-[1.875rem] sm:text-6xl font-semibold text-white tracking-tight leading-none mb-5">
             Get in touch
           </h1>
           <p className="text-zinc-400 text-lg leading-relaxed">

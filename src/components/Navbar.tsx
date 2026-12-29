@@ -103,6 +103,14 @@ export function Navbar() {
                     <div className="mt-1 border-t border-white/5 pt-1">
                       <NavigationMenuLink asChild>
                         <Link
+                          to="/services"
+                          className="flex items-center rounded-lg px-3 py-2.5 text-sm text-zinc-300 transition-colors hover:bg-white/5 hover:text-white focus:bg-white/5 focus:text-white focus:outline-none"
+                        >
+                          All services
+                        </Link>
+                      </NavigationMenuLink>
+                      <NavigationMenuLink asChild>
+                        <Link
                           to="/free-audit"
                           onClick={() => trackAuditClick('nav_services_menu')}
                           className="group/cta flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-red-500 transition-colors hover:bg-white/5 hover:text-red-400"
@@ -188,6 +196,15 @@ export function Navbar() {
                 {title}
               </Link>
             ))}
+            <Link
+              to="/services"
+              activeOptions={{ exact: true }}
+              onClick={() => setIsOpen(false)}
+              className="px-3 py-2.5 text-sm text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-all cursor-pointer"
+              activeProps={{ className: 'text-white bg-white/5' }}
+            >
+              All services
+            </Link>
             <Link
               to="/contact"
               onClick={() => setIsOpen(false)}

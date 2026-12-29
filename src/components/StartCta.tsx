@@ -14,7 +14,7 @@ export function StartCta() {
         <div className="relative -mx-4 overflow-hidden rounded-none border-y border-border bg-card px-6 py-16 sm:mx-0 sm:rounded-3xl sm:border sm:p-20">
           <div aria-hidden="true" className="dot-texture absolute inset-0 opacity-60" />
           <div className="relative grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-            <h2 className="font-display text-4xl font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl">
+            <h2 className="max-sm:leading-[1.12] font-display text-[1.875rem] font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl">
               Let's build something <span className="text-red-500">worth showing off.</span>
             </h2>
             <div>

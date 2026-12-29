@@ -189,26 +189,19 @@
 
 /* ─── Offer bar (PromoBar) ───────────────────────────────────────────────────
    The bar sits under the nav, inside the fixed header. --promo-h is the room it takes (its height
-   plus the 0.5rem gap above it): 0 with no bar, two lines on phones, one from md up. Page heroes
+   plus the 0.5rem gap above it): 0 with no bar; the bar is one line at every width. Page heroes
    add it to their top padding (pt-[calc(8rem+var(--promo-h))] etc.). vite.config.ts adds a <head> script that sets
-   data-promo-dismissed / data-promo-expired on <html> before paint; either one hides the bar,
+   data-promo-expired on <html> before paint; it hides the bar
    and expired also hides the offer note on /start (.promo-note). */
 :root {
   --promo-h: 0px;
 }
 :root:has(.promo-bar) {
-  --promo-h: 4rem;
+  --promo-h: 3.25rem;
 }
-@media (width >= 48rem) {
-  :root:has(.promo-bar) {
-    --promo-h: 3.25rem;
-  }
-}
-:root[data-promo-dismissed],
 :root[data-promo-expired] {
   --promo-h: 0px;
 }
-:root[data-promo-dismissed] .promo-bar,
 :root[data-promo-expired] .promo-bar,
 :root[data-promo-expired] .promo-note {
   display: none;

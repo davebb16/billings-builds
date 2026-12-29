@@ -22,8 +22,9 @@ const template = await readFile(join(dist, 'index.html'), 'utf8')
 // what to recrawl; it ignores changefreq and priority)
 const pages = [
   { path: '/', lastmod: '2026-12-28' },
+  { path: '/services', lastmod: '2026-12-28' },
   ...services.map((service) => ({ path: `/services/${service.slug}`, lastmod: '2026-12-28' })),
-  { path: '/about', lastmod: '2026-12-21' },
+  { path: '/about', lastmod: '2026-12-28' },
   { path: '/start', lastmod: '2026-12-28' },
   { path: '/contact', lastmod: '2026-12-28' },
   { path: '/free-audit', lastmod: '2026-12-28' },

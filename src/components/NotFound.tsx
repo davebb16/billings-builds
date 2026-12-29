@@ -9,7 +9,7 @@ export function NotFound() {
     <main className="flex min-h-svh items-center">
       <div className="section-container w-full pt-[calc(9rem+var(--promo-h))] pb-24">
         <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-red-500">404</p>
-        <h1 className="max-w-4xl font-display text-[clamp(2.75rem,7vw,5.5rem)] font-semibold leading-[0.95] tracking-tight text-white">
+        <h1 className="max-sm:leading-[1.12] max-w-4xl font-display text-[clamp(2.125rem,7vw,5.5rem)] font-semibold leading-[0.95] tracking-tight text-white">
           This page is missing.
         </h1>
         <p className="mt-8 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">

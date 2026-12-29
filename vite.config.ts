@@ -7,7 +7,7 @@ import { marked } from 'marked'
 import { readFile } from 'node:fs/promises'
 import { basename } from 'node:path'
 import path from 'path'
-import { PROMO, PROMO_DISMISS_KEY, PROMO_END_MS } from './src/lib/promo'
+import { PROMO, PROMO_END_MS } from './src/lib/promo'
 
 /**
  * Blog posts: turns `src/content/blog/<slug>.md` into a module at build time, so visitors download
@@ -67,7 +67,7 @@ function blogPosts(): Plugin {
 
 /**
  * Offer bar: a tiny inline script in <head> (so in every prerendered page) that marks <html> before
- * the first paint when the visitor dismissed the offer or it has ended. CSS in App.css then hides
+ * the first paint once the offer has ended. CSS in App.css then hides
  * the bar and closes its gap, so it never flashes. Nothing is added once PROMO.active is false.
  */
 function promoHeadScript(): Plugin {
@@ -77,8 +77,7 @@ function promoHeadScript(): Plugin {
       if (!PROMO.active) return []
       const code =
         `try{var d=document.documentElement;` +
-        `if(Date.now()>=${PROMO_END_MS})d.setAttribute('data-promo-expired','');` +
-        `if(localStorage.getItem(${JSON.stringify(PROMO_DISMISS_KEY)}))d.setAttribute('data-promo-dismissed','')}catch(e){}`
+        `if(Date.now()>=${PROMO_END_MS})d.setAttribute('data-promo-expired','')}catch(e){}`
       return [{ tag: 'script', children: code, injectTo: 'head-prepend' }]
     },
   }

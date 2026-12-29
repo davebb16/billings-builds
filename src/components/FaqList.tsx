@@ -2,14 +2,15 @@ import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import type { Faq } from '@/lib/faqs'
+import { cn } from '@/lib/utils'
 
 /**
  * Question-and-answer accordion. `forceMount` keeps closed answers in the HTML (with the `hidden`
  * attribute) instead of removing them, so search engines and AI crawlers read every answer
  */
-export function FaqList({ faqs }: { faqs: Faq[] }) {
+export function FaqList({ faqs, className }: { faqs: Faq[]; className?: string }) {
   return (
-    <Accordion type="single" collapsible className="border-t border-white/10">
+    <Accordion type="single" collapsible className={cn('border-t border-white/10', className)}>
       {faqs.map(({ question, answer, link, sources }) => (
         <AccordionItem key={question} value={question} className="border-white/10">
           <AccordionTrigger className="cursor-pointer py-6 font-display text-lg font-medium text-white hover:text-red-500 hover:no-underline">
