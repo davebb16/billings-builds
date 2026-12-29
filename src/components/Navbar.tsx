@@ -189,7 +189,7 @@ export function Navbar() {
 
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <CtaButton asChild size="sm" className="hover:translate-y-0">
+            <CtaButton asChild size="sm">
               <Link to="/start" onClick={() => trackAuditClick('nav')}>
                 Book a Call
               </Link>
@@ -269,7 +269,7 @@ export function Navbar() {
             About Us
           </Link>
           <div className="mt-auto pt-6">
-            <CtaButton asChild size="lg" className="w-full py-6 text-base hover:translate-y-0">
+            <CtaButton asChild size="lg" className="w-full py-6 text-base">
               <Link
                 to="/start"
                 onClick={() => {

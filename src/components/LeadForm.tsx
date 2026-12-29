@@ -49,12 +49,14 @@ const contactSchema = z.object({
   website: z.string().trim(),
   phone: z.string().trim().min(7, 'Please enter a phone number'),
   // Only asked on /start (the book-a-call flow)
+  email: z.string().trim(),
   revenue: z.string(),
   ready: z.string(),
 })
 
-/** /start asks two more questions before they pick a time */
+/** /start also asks for their email and two more questions before they pick a time */
 const bookCallSchema = contactSchema.extend({
+  email: z.string().trim().email('Please enter a valid email address'),
   revenue: z.string().min(1, 'Please choose a range'),
   ready: z.string().min(1, 'Please choose yes or no'),
 })
@@ -194,7 +196,7 @@ export function LeadForm({
 
   const contactForm = useForm<ContactValues>({
     resolver: zodResolver(bookCall ? bookCallSchema : contactSchema),
-    defaultValues: { firstName: '', lastName: '', businessName: '', website: '', phone: '', revenue: '', ready: '' },
+    defaultValues: { firstName: '', lastName: '', businessName: '', website: '', phone: '', email: '', revenue: '', ready: '' },
   })
 
   // Fill in anything they already gave us on another form (saved in their browser only). Done after
@@ -208,6 +210,7 @@ export function LeadForm({
       businessName: saved.businessName ?? '',
       website: saved.website ?? '',
       phone: saved.phone ?? '',
+      email: saved.email ?? '',
       revenue: '',
       ready: '',
     })
@@ -219,12 +222,13 @@ export function LeadForm({
   // Step 1 email: the lead itself (name, business, website, phone)
   const lead = useMutation({
     mutationFn: (contact: ContactValues) =>
-      // Include their email if they gave it to us on an earlier form
-      sendLead('New lead', leadForms[type], contact, { email: knownEmail() }),
+      // Forms that don't ask for an email still include it if they gave it to us on an earlier form
+      sendLead('New lead', leadForms[type], contact, { email: contact.email || knownEmail() }),
     onSuccess: (_data, contact) => {
       saveVisitorInfo({
         name: `${contact.firstName} ${contact.lastName}`.trim(),
         phone: contact.phone,
+        email: contact.email,
         businessName: contact.businessName,
         website: contact.website,
       })
@@ -293,27 +297,53 @@ export function LeadForm({
       {step === 1 ? (
         <Form {...contactForm}>
           <form onSubmit={contactForm.handleSubmit(onContactSubmit)} className="space-y-5" noValidate>
-            <FormField
-              control={contactForm.control}
-              name="phone"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className={labelClass}>
-                    Phone <RequiredMark />
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      type="tel"
-                      autoComplete="tel"
-                      placeholder="(555) 000-0000"
-                      className={fieldClass}
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-400 text-xs" />
-                </FormItem>
+            <div className={cn('grid grid-cols-1 gap-5 sm:gap-4', bookCall && 'sm:grid-cols-2')}>
+              <FormField
+                control={contactForm.control}
+                name="phone"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className={labelClass}>
+                      Phone <RequiredMark />
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        type="tel"
+                        autoComplete="tel"
+                        placeholder="(555) 000-0000"
+                        className={fieldClass}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-400 text-xs" />
+                  </FormItem>
+                )}
+              />
+              {/* /start only: the calendar needs it, so we ask once here and fill it in there */}
+              {bookCall && (
+                <FormField
+                  control={contactForm.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className={labelClass}>
+                        Email <RequiredMark />
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          type="email"
+                          autoComplete="email"
+                          placeholder="jane@yourbusiness.com"
+                          className={fieldClass}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-red-400 text-xs" />
+                    </FormItem>
+                  )}
+                />
               )}
-            />
+            </div>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-4">
               <FormField
                 control={contactForm.control}
@@ -463,7 +493,7 @@ export function LeadForm({
               type="submit"
               size="lg"
               disabled={lead.isPending}
-              className="w-full text-sm py-5 hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full text-sm py-5 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {lead.isPending ? (
                 <>
@@ -489,6 +519,7 @@ export function LeadForm({
         <PickATime
           firstName={contactForm.getValues('firstName')}
           name={`${contactForm.getValues('firstName')} ${contactForm.getValues('lastName')}`.trim()}
+          email={contactForm.getValues('email')}
         />
       ) : (
         <div className="space-y-6">
@@ -580,7 +611,7 @@ function StepTabs({ step }: { step: 1 | 2 }) {
 }
 
 /** Step 2 on /start: the Cal.com booking calendar, embedded, with their name filled in */
-function PickATime({ firstName, name }: { firstName: string; name: string }) {
+function PickATime({ firstName, name, email }: { firstName: string; name: string; email: string }) {
   return (
     <div>
       <div className="px-6 pt-6 pb-5 sm:px-10 sm:pt-8">
@@ -597,7 +628,7 @@ function PickATime({ firstName, name }: { firstName: string; name: string }) {
             </div>
           }
         >
-          <CalBooking name={name} />
+          <CalBooking name={name} email={email} />
         </Suspense>
       </div>
     </div>
@@ -796,7 +827,7 @@ function AnswersStep({
             type="submit"
             size="lg"
             disabled={isPending}
-            className="flex-1 text-sm py-5 hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex-1 text-sm py-5 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isPending ? (
               <>

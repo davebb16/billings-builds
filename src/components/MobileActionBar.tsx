@@ -25,7 +25,7 @@ export function MobileActionBar() {
           <Phone className="h-4 w-4" aria-hidden="true" />
           Call
         </a>
-        <CtaButton asChild className="h-11 text-sm hover:translate-y-0">
+        <CtaButton asChild className="h-11 text-sm">
           <Link to="/start" onClick={() => trackStartClick('mobile_bar')}>
             Book a Call
             <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />

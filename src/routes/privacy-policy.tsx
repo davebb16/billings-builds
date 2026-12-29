@@ -389,8 +389,9 @@ function PrivacyPolicyPage() {
                   <BulletItem>
                     <strong className="text-zinc-300">Service Providers — Cal.com and Google Calendar.</strong>{' '}
                     If you book a call with us, you do it in a booking calendar provided by Cal.com,
-                    Inc. Cal.com collects the details you enter there (such as your name, email
-                    address, and answers to our booking questions) and sends them to us. The booking
+                    Inc. We fill in the name and email address you already gave us. Cal.com collects
+                    the details in that form (such as your name, email address, and answers to our
+                    booking questions) and sends them to us. The booking
                     is then added to our Google Calendar, provided by Google LLC, so we can hold the
                     call. Cal.com's{' '}
                     <a

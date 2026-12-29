@@ -365,7 +365,7 @@ export function StartForm() {
             type="submit"
             size="lg"
             disabled={mutation.isPending}
-            className="w-full py-5 text-sm hover:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full py-5 text-sm disabled:cursor-not-allowed disabled:opacity-60"
           >
             {mutation.isPending ? (
               <>

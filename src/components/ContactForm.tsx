@@ -218,7 +218,7 @@ export function ContactForm() {
           type="submit"
           size="lg"
           disabled={mutation.isPending}
-          className="w-full text-sm py-5 hover:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full text-sm py-5 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {mutation.isPending ? (
             <>

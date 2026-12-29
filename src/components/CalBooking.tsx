@@ -8,10 +8,10 @@ const BRAND_RED = '#dc2626' // red-600, our CtaButton color
 
 /**
  * Step 2 on /start: our Cal.com booking calendar (synced with the Google Workspace calendar), with the
- * name from step 1 filled in. Loaded only when step 2 opens (LeadForm imports it lazily), so the
+ * name and email from step 1 filled in. Loaded only when step 2 opens (LeadForm imports it lazily), so the
  * Cal.com script never loads for people who don't get that far. Follows the visitor's light/dark setting.
  */
-export default function CalBooking({ name }: { name: string }) {
+export default function CalBooking({ name, email }: { name: string; email: string }) {
   const [theme] = useState<'dark' | 'light'>(() =>
     window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark',
   )
@@ -46,7 +46,7 @@ export default function CalBooking({ name }: { name: string }) {
     <Cal
       namespace={NAMESPACE}
       calLink={CAL_LINK}
-      config={{ name, theme, layout: 'month_view' }}
+      config={{ name, email, theme, layout: 'month_view' }}
       className="min-h-[560px] w-full"
     />
   )
