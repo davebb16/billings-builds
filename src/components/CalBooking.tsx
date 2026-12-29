@@ -1,7 +1,7 @@
 import Cal, { getCalApi } from '@calcom/embed-react'
 import { useEffect, useState } from 'react'
 import { CAL_LINK } from '@/lib/contactInfo'
-import { trackEvent } from '@/lib/analytics'
+import { trackCallBooked } from '@/lib/analytics'
 
 const NAMESPACE = 'consultation'
 const BRAND_RED = '#dc2626' // red-600, our CtaButton color
@@ -18,6 +18,7 @@ export default function CalBooking({ name }: { name: string }) {
 
   useEffect(() => {
     let cancelled = false
+    let stopListening: (() => void) | undefined
     void getCalApi({ namespace: NAMESPACE }).then((cal) => {
       if (cancelled) return
       cal('ui', {
@@ -30,11 +31,14 @@ export default function CalBooking({ name }: { name: string }) {
           light: { 'cal-brand': BRAND_RED, 'cal-bg': 'transparent', 'cal-bg-muted': 'transparent', 'cal-border-booker': 'transparent', 'cal-border-subtle': 'transparent' },
         },
       })
-      // Key event in GA4. Never send the booking details themselves
-      cal('on', { action: 'bookingSuccessful', callback: () => trackEvent('call_booked', { location: 'start_page' }) })
+      // Counts the booking in GA4 and Google Ads. Never send the booking details themselves
+      const onBooked = { action: 'bookingSuccessful' as const, callback: () => trackCallBooked() }
+      cal('on', onBooked)
+      stopListening = () => cal('off', onBooked)
     })
     return () => {
       cancelled = true
+      stopListening?.() // or going back to step 1 and returning would count one booking twice
     }
   }, [theme])
 

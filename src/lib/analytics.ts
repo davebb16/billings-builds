@@ -1,6 +1,10 @@
 // Google Analytics 4. The Measurement ID is public (it ships in the page source anyway).
 const GA_MEASUREMENT_ID = 'G-LQ201750BM'
 
+// Google Ads: the account, and the one conversion we count (a finished call booking)
+const ADS_ID = 'AW-18663157319'
+const ADS_BOOKED_CALL = `${ADS_ID}/4ofECOKop9cdEMfcpMNF`
+
 // Only the live site reports, so local dev, local production builds, and Vercel preview deploys
 // don't pollute the data.
 const enabled =
@@ -28,6 +32,8 @@ export function initAnalytics() {
   window.gtag = gtag
   gtag('js', new Date())
   gtag('config', GA_MEASUREMENT_ID)
+  // Remembers which ad click brought the visitor here. No remarketing (the privacy policy says so)
+  gtag('config', ADS_ID, { allow_ad_personalization_signals: false })
 
   const script = document.createElement('script')
   script.async = true
@@ -39,6 +45,15 @@ export function initAnalytics() {
 export function trackEvent(name: string, params?: GtagParams) {
   if (!enabled || typeof window === 'undefined') return
   window.gtag?.('event', name, params)
+}
+
+/**
+ * A finished call booking: the GA4 event plus the Google Ads conversion. This is the only thing that counts
+ * as an ad conversion, so never call it from a button click or a form submission.
+ */
+export function trackCallBooked() {
+  trackEvent('call_booked', { location: 'start_page' })
+  trackEvent('conversion', { send_to: ADS_BOOKED_CALL, value: 1, currency: 'USD' })
 }
 
 /** Where on the site a button or link lives, so reports show which ones bring in inquiries */
