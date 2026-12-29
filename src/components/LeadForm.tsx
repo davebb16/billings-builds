@@ -548,14 +548,15 @@ function StepTabs({ step }: { step: 1 | 2 }) {
             key={label}
             aria-current={current ? 'step' : undefined}
             className={cn(
-              'flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-sm font-medium sm:px-5 sm:text-base',
-              current ? 'border-white/20 bg-white/[0.08] text-white' : 'border-white/8 bg-transparent text-zinc-500',
+              // Light mode: white cards like the form below, and a soft gray number instead of a black one
+              'flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-sm font-medium light:bg-card sm:px-5 sm:text-base',
+              current ? 'border-white/20 bg-white/[0.08] text-white light:shadow-soft' : 'border-white/8 bg-transparent text-zinc-500',
             )}
           >
             <span
               className={cn(
                 'flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold',
-                current ? 'bg-white text-zinc-950' : 'bg-white/5 text-zinc-500',
+                current ? 'bg-white text-zinc-950 light:bg-zinc-800 light:text-zinc-200' : 'bg-white/5 text-zinc-500',
               )}
             >
               {i + 1}

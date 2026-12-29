@@ -134,7 +134,7 @@ export function BeforeAfterSlider({ before, after, name }: BeforeAfterSliderProp
   return (
     <div
       ref={containerRef}
-      className="relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 select-none"
+      className="relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 shadow-soft select-none"
       style={{ aspectRatio: `${before.width} / ${before.height}` }}
     >
       {/* New site underneath with its "After" tag. The old site and its "Before" tag sit on top, cut off
@@ -176,7 +176,7 @@ export function BeforeAfterSlider({ before, after, name }: BeforeAfterSliderProp
 
       {/* Divider and handle */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-white/60" style={{ left: `${position}%` }}>
-        <span className="absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-zinc-900/85 text-zinc-200 shadow-lg shadow-black/40 backdrop-blur-sm">
+        <span className="absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-zinc-900/85 text-zinc-200 shadow-soft backdrop-blur-sm">
           <MoveHorizontal className="h-5 w-5" />
         </span>
       </div>

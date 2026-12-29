@@ -10,10 +10,10 @@ export function CtaButton({ className, ...props }: CtaButtonProps) {
       className={cn(
         // red-600 (not 500) so white text meets WCAG AA contrast (4.9:1)
         'relative isolate overflow-hidden bg-red-600 text-on-red font-semibold cursor-pointer',
-        'shadow-md shadow-red-500/20',
+        'shadow-md shadow-red-500/15',
         // Hover: lifts a little, the glow grows, the red deepens, and the arrow nudges forward
         'transition-[translate,scale,background-color,box-shadow] duration-300 ease-out',
-        'hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-lg hover:shadow-red-500/35',
+        'hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-lg hover:shadow-red-500/25',
         'active:translate-y-0 active:scale-[0.98] active:duration-100',
         '[&>svg:last-child]:transition-transform [&>svg:last-child]:duration-300 [&>svg:last-child]:ease-out hover:[&>svg:last-child]:translate-x-1',
         // A soft light sweep across the button (fixed white so it stays light in light mode)

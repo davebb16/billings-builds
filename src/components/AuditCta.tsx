@@ -13,7 +13,7 @@ export function AuditCta() {
       {/* Lines above and below from sm up (on phones the full-bleed card has its own) */}
       <div className="section-container">
         {/* Phones: a full-bleed band (no side or vertical padding, square corners). sm and up: a rounded card */}
-        <div className="relative -mx-4 overflow-hidden rounded-none border-y border-border bg-card px-6 py-16 text-center sm:mx-0 sm:rounded-3xl sm:border sm:p-20">
+        <div className="relative -mx-4 overflow-hidden rounded-none border-y border-border bg-card px-6 py-16 text-center sm:mx-0 sm:rounded-3xl sm:border sm:p-20 sm:shadow-soft">
           <div className="relative z-10">
             <h2 className="max-sm:leading-[1.12] mx-auto max-w-3xl text-3xl font-bold text-white sm:text-5xl md:text-6xl">
               Ready for a website as good as your work?

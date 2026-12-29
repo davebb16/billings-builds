@@ -20,7 +20,8 @@ function Investment() {
   return (
     <div className="rounded-2xl border border-red-500 bg-card p-6 sm:p-10">
       <h2 className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-red-400">Typical investment</h2>
-      <p className="mt-3 font-display text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
+      {/* Phones: the text shrinks with the screen so "Most sites run $1,500–$3,000," always fits on one line */}
+      <p className="mt-3 font-display text-[min(1.5rem,calc((100vw-5.25rem)/14.5))] font-semibold leading-tight tracking-tight whitespace-nowrap text-white sm:text-3xl">
         Most sites run <span className="text-red-500">$1,500–$3,000</span>, <br/>with larger sites {' '}
         <span className="text-red-500">$6,000+</span>.
       </p>

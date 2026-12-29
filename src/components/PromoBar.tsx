@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 
 // Offer bar under the Navbar (rendered inside the fixed header, same width as the nav) while
 // PROMO.active. --promo-h (App.css) is the room it takes: its height plus the gap above it. Page
-// heroes add it to their top padding. Slightly see-through, with no backdrop-blur on purpose: over the
+// heroes add it to their top padding. Light in light mode on every page, the dark home hero included (--promo-bg). Slightly see-through, with no backdrop-blur on purpose: over the
 // animated starfield Chrome re-blurs it every frame, a flicker risk (same as the nav). Don't go below 88% opacity: the red link is
 // already under AA contrast while a white card is behind it. No dismiss button: it shows until the deadline (the <head>
 // script added in vite.config.ts hides it after that and gives the space back).
@@ -36,7 +36,7 @@ export function PromoBar() {
   return (
       <aside
         aria-label="Offer"
-        className="promo-bar theme-dark relative mt-2 h-[calc(var(--promo-h)-0.5rem)] rounded-2xl border border-white/8 bg-zinc-900/88 text-[0.625rem] text-zinc-200 min-[375px]:text-[0.6875rem] shadow-lg shadow-black/30 min-[400px]:text-[0.75rem] md:text-[0.9375rem]"
+        className="promo-bar relative mt-2 h-[calc(var(--promo-h)-0.5rem)] rounded-2xl border border-white/8 bg-(--promo-bg) text-[0.625rem] text-zinc-200 min-[375px]:text-[0.6875rem] shadow-soft min-[400px]:text-[0.75rem] md:text-[0.9375rem]"
       >
         {/* One line everywhere, no badges or flashing. Desktop: offer on the left, countdown + Claim on
             the right. Phones: "$500 off website projects · Ends in 3 Days" on the left, Claim on the right */}
@@ -72,7 +72,8 @@ export function PromoBar() {
               )}
             >
               Claim
-              <ChevronRight className="h-[1em] w-[1em] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              {/* Phones: nudged up, since at that size the font's letters sit above the middle of their line */}
+              <ChevronRight className="h-[1em] w-[1em] -translate-y-[0.12em] transition-transform md:translate-y-0 group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </p>
         </div>

@@ -97,7 +97,7 @@ function HeroSection() {
         <div className="pt-[23.75%] sm:pt-[16.25%] lg:pt-[15%]" />
       </div>
     </div>
-    {/* Phones: the button sits under the screenshots (z-30 keeps it above the middle screenshot's big shadow) */}
+    {/* Phones: the button sits under the screenshots (z-30 keeps it above the screenshots) */}
     <div className="section-container relative z-30 pt-6 sm:hidden [@media(max-height:700px)]:hidden">
       <HeroButton className="w-full" />
     </div>
@@ -117,8 +117,8 @@ function HeroShots() {
   if (projects.length === 0) return null
   const [left, middle, right] = [0, 1, 2].map((i) => projects[i % projects.length])
 
-  const frame = 'overflow-hidden rounded-xl border border-white/15 bg-zinc-900 sm:rounded-2xl'
-  const side = 'absolute top-1/2 z-10 w-[64%] -translate-y-1/2 shadow-2xl shadow-black/60 sm:w-[42%] lg:w-[38%]'
+  const frame = 'overflow-hidden rounded-xl border border-white/15 bg-zinc-900 shadow-soft sm:rounded-2xl'
+  const side = 'absolute top-1/2 z-10 w-[64%] -translate-y-1/2 sm:w-[42%] lg:w-[38%]'
 
   return (
     // The max width keeps the outer edges of the side windows (84% of it from lg up) inside the header's width
@@ -129,7 +129,7 @@ function HeroShots() {
         <Shot project={left} className={cn(frame, side, 'left-4 sm:left-[4%] lg:left-[8%]')} decorative={projects.length < 1} />
         <Shot
           project={middle}
-          className={cn(frame, 'relative z-20 mx-auto w-[78%] shadow-[0_30px_90px_-10px_rgba(0,0,0,0.9)] sm:w-[52%] lg:w-[48%]')}
+          className={cn(frame, 'relative z-20 mx-auto w-[78%] sm:w-[52%] lg:w-[48%]')}
           decorative={projects.length < 2}
           priority
         />
@@ -141,7 +141,7 @@ function HeroShots() {
 
 function HeroButton({ className }: { className?: string }) {
   return (
-    <CtaButton asChild size="lg" className={cn('px-8 py-5 text-sm shadow-lg shadow-red-600/25', className)}>
+    <CtaButton asChild size="lg" className={cn('px-8 py-5 text-sm', className)}>
       <Link to="/start" onClick={() => trackStartClick('hero')}>
         Book a Call
         <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
@@ -173,10 +173,11 @@ function Shot({ project, className, decorative, priority = false }: { project: W
 // Google rating bar at the top of Results. "Read our reviews" only links once the reviews URL is real
 function ProblemSection() {
   return (
-    <section className="border-t border-white/10 bg-background sm:pb-28">
+    <section className="border-t border-white/10 bg-background light:bg-card sm:pb-28">
       {/* Opening: the text on the left, the Kansas City photo on the right, cut on a diagonal from lg up (same
           treatment as the About hero). Phones and tablets: the photo first, full width, fading into the page
-          background, with the text starting over its faded bottom */}
+          background, with the text starting over its faded bottom
+          (light mode fades sooner, or the dark text is hard to read on the grass) */}
       <div className="relative flex flex-col lg:block">
         <div className="relative order-first h-72 overflow-hidden sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:order-none lg:h-auto lg:w-[40%] lg:[clip-path:polygon(32%_0,100%_0,100%_100%,0_100%)]">
           <img
@@ -191,7 +192,7 @@ function ProblemSection() {
             className="h-full w-full object-cover object-[center_40%]"
           />
           <span aria-hidden="true" className="photo-shade pointer-events-none absolute inset-0" />
-          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-b from-transparent to-background lg:hidden" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px h-3/4 bg-gradient-to-b from-transparent to-background light:to-card light:to-60% lg:hidden" />
         </div>
 
         {/* Heading (what we hear), the takeaway in big type, then the paragraph: one block that fades in together */}
@@ -343,7 +344,7 @@ function CaseStudySection() {
           <div className="sm:mt-12">
           {/* Phones: the review runs edge to edge, right after the list, and ends the section */}
           <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-          <figure className="-mx-4 bg-[#fff] p-5 sm:mx-0 sm:rounded-lg font-[Roboto,Arial,sans-serif] text-[#202124] shadow-lg shadow-black/30 sm:p-6">
+          <figure className="-mx-4 bg-[#fff] p-5 sm:mx-0 sm:rounded-lg font-[Roboto,Arial,sans-serif] text-[#202124] shadow-soft sm:p-6">
             <figcaption className="flex items-start gap-3">
               <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#e8710a] text-lg font-medium text-[#fff]">
                 {story.review.author.charAt(0)}
@@ -380,7 +381,7 @@ function CaseStudySection() {
             )}
           </figure>
           {/* Hidden on phones (David's call): the review stands alone there */}
-          <div className="hidden flex-col justify-between gap-10 rounded-lg border border-white/10 bg-card p-8 sm:flex sm:p-10">
+          <div className="hidden flex-col justify-between gap-10 rounded-lg border border-white/10 bg-card p-8 shadow-soft sm:flex sm:p-10">
             <div>
               <p className="max-sm:leading-[1.12] font-display text-[1.875rem] font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl">
                 Let's Redesign <span className="text-red-500">Your Site</span>
@@ -419,7 +420,7 @@ const websiteFaqs = HOME_FAQ_QUESTIONS.flatMap((q) => allWebsiteFaqs.filter((faq
 // The Website Development page's questions (services.ts), so they stay in one place
 function FaqSection() {
   return (
-    <section className="border-t border-white/10 bg-background pt-20 sm:py-28">
+    <section className="border-t border-white/10 bg-background light:bg-card pt-20 sm:py-28">
       {/* Phones: no bottom padding, and the last question has no line, so the list runs right into the next section */}
       <div className="section-container relative grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div>

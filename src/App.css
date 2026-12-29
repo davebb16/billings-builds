@@ -27,6 +27,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* For the rare style the flipped colors can't handle, e.g. `light:bg-card` (ignores .theme-dark) */
+@custom-variant light (@media (prefers-color-scheme: light));
 
 @theme {
   /* Always white, even in light mode (text on red buttons) */
@@ -36,6 +38,9 @@
 }
 
 @theme inline {
+  /* The one shadow for cards, bars, and screenshots (`shadow-soft`); each theme sets its strength */
+  --shadow-soft: var(--soft-shadow);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -96,6 +101,8 @@
   --grid-line: oklch(1 0 0 / 3%);
   --dot-color: oklch(1 0 0 / 10%);
   --glass-bg: oklch(1 0 0 / 4%);
+  --promo-bg: oklch(21% 0.006 285.885 / 88%);
+  --soft-shadow: 0 1px 2px oklch(0 0 0 / 20%), 0 8px 24px -8px oklch(0 0 0 / 45%);
   --glass-border: oklch(1 0 0 / 10%);
   --ring: oklch(0.638 0.239 25);
 
@@ -135,6 +142,8 @@
     --grid-line: oklch(0 0 0 / 4.5%);
     --dot-color: oklch(0 0 0 / 12%);
     --glass-bg: oklch(1 0 0);
+    --promo-bg: oklch(1 0 0 / 92%);
+    --soft-shadow: 0 1px 2px oklch(0 0 0 / 5%), 0 8px 24px -8px oklch(0 0 0 / 14%);
     --glass-border: oklch(0 0 0 / 8%);
 
     /* Flipped gray scale */
@@ -170,6 +179,8 @@
   --grid-line: oklch(1 0 0 / 3%);
   --dot-color: oklch(1 0 0 / 10%);
   --glass-bg: oklch(1 0 0 / 4%);
+  --promo-bg: oklch(21% 0.006 285.885 / 88%);
+  --soft-shadow: 0 1px 2px oklch(0 0 0 / 20%), 0 8px 24px -8px oklch(0 0 0 / 45%);
   --glass-border: oklch(1 0 0 / 10%);
   --color-white: #fff;
   --color-zinc-50: oklch(98.5% 0 0);
