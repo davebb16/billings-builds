@@ -53,9 +53,8 @@ export function SpaceBackground() {
 
     // ── init ──────────────────────────────────────────────────────────────────
 
-    function initStars() {
-      const count = Math.min(MAX_STARS, Math.round((w * h) / PIXELS_PER_STAR))
-      stars = Array.from({ length: count }, () => ({
+    function createStar(): StarData {
+      return {
         x: Math.random() * w,
         y: Math.random() * h,
         z: Math.random(),
@@ -63,7 +62,21 @@ export function SpaceBackground() {
         baseOpacity: Math.random() * 0.6 + 0.25,
         twinklePhase: Math.random() * Math.PI * 2,
         twinkleSpeed: Math.random() * 0.8 + 0.3,
-      }))
+      }
+    }
+
+    // Keeps the stars already there (moved in proportion to the new size) and only adds or drops the
+    // difference. Making a new random set on every resize made the whole sky jump
+    function fitStars(prevW: number, prevH: number) {
+      const count = Math.min(MAX_STARS, Math.round((w * h) / PIXELS_PER_STAR))
+      if (prevW > 0 && prevH > 0) {
+        for (const s of stars) {
+          s.x *= w / prevW
+          s.y *= h / prevH
+        }
+      }
+      stars.length = Math.min(stars.length, count)
+      while (stars.length < count) stars.push(createStar())
     }
 
     function spawnShooter() {
@@ -99,16 +112,26 @@ export function SpaceBackground() {
     function resize() {
       // Above 2x the extra pixels aren't visible on a soft background, just slower
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      w = el.offsetWidth
-      h = el.offsetHeight
-      el.width = w * dpr
-      el.height = h * dpr
+      const nextW = el.offsetWidth
+      const nextH = el.offsetHeight
+      const pixelW = Math.floor(nextW * dpr)
+      const pixelH = Math.floor(nextH * dpr)
+      // Nothing changed: setting the canvas size would wipe it for no reason
+      if (nextW === w && nextH === h && el.width === pixelW && el.height === pixelH) return
+      if (nextW === 0 || nextH === 0) return
+
+      const prevW = w
+      const prevH = h
+      w = nextW
+      h = nextH
+      el.width = pixelW
+      el.height = pixelH
       cx.scale(dpr, dpr)
-      mouse.x = w / 2
-      mouse.y = h / 2
-      target.x = w / 2
-      target.y = h / 2
-      initStars()
+      if (prevW === 0) {
+        mouse.x = target.x = w / 2
+        mouse.y = target.y = h / 2
+      }
+      fitStars(prevW, prevH)
 
       nebula.width = el.width
       nebula.height = el.height
@@ -117,6 +140,9 @@ export function SpaceBackground() {
         nctx.scale(dpr, dpr)
         drawNebula(nctx)
       }
+
+      // Setting the canvas size cleared it: redraw now, or it's blank until the next animation frame
+      draw(performance.now())
     }
 
     // ── draw helpers ──────────────────────────────────────────────────────────
@@ -227,7 +253,7 @@ export function SpaceBackground() {
 
     // ── loop ──────────────────────────────────────────────────────────────────
 
-    function loop(timestamp: number) {
+    function draw(timestamp: number) {
       const t = timestamp * 0.001
 
       if (!reduced) {
@@ -239,7 +265,10 @@ export function SpaceBackground() {
       cx.drawImage(nebula, 0, 0, w, h)
       drawStars(t)
       if (!reduced) drawShooters(timestamp)
+    }
 
+    function loop(timestamp: number) {
+      draw(timestamp)
       raf = requestAnimationFrame(loop)
     }
 

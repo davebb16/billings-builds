@@ -7,8 +7,9 @@ import { cn } from '@/lib/utils'
 
 // Offer bar under the Navbar (rendered inside the fixed header, same width as the nav) while
 // PROMO.active. --promo-h (App.css) is the room it takes: its height plus the gap above it. Page
-// heroes add it to their top padding. Solid background on purpose: a second backdrop-blur layer
-// under the nav's made Chrome flicker the header while scrolling. No dismiss button: it shows until the deadline (the <head>
+// heroes add it to their top padding. Slightly see-through, with no backdrop-blur on purpose: over the
+// animated starfield Chrome re-blurs it every frame, a flicker risk (same as the nav). Don't go below 88% opacity: the red link is
+// already under AA contrast while a white card is behind it. No dismiss button: it shows until the deadline (the <head>
 // script added in vite.config.ts hides it after that and gives the space back).
 // The countdown only renders after mount, so the prerendered HTML always matches the first render.
 export function PromoBar() {
@@ -35,10 +36,10 @@ export function PromoBar() {
   return (
       <aside
         aria-label="Offer"
-        className="promo-bar theme-dark relative mt-2 h-[calc(var(--promo-h)-0.5rem)] rounded-2xl border border-white/8 bg-zinc-900 text-[0.625rem] text-zinc-200 min-[375px]:text-[0.6875rem] shadow-lg shadow-black/30 min-[400px]:text-[0.75rem] md:text-[0.9375rem]"
+        className="promo-bar theme-dark relative mt-2 h-[calc(var(--promo-h)-0.5rem)] rounded-2xl border border-white/8 bg-zinc-900/88 text-[0.625rem] text-zinc-200 min-[375px]:text-[0.6875rem] shadow-lg shadow-black/30 min-[400px]:text-[0.75rem] md:text-[0.9375rem]"
       >
-        {/* One line everywhere, no badges or flashing. Desktop: offer on the left, countdown + Claim it on
-            the right. Phones: "$500 off website projects · Ends in 3 Days" on the left, Claim it on the right */}
+        {/* One line everywhere, no badges or flashing. Desktop: offer on the left, countdown + Claim on
+            the right. Phones: "$500 off website projects · Ends in 3 Days" on the left, Claim on the right */}
         <div className="flex h-full items-center justify-between gap-1.5 whitespace-nowrap pr-1.5 pl-3 leading-snug md:gap-3 md:px-6">
           <p className="flex min-w-0 items-center gap-x-[0.3em]">
             <span className="font-medium text-white md:hidden">{PROMO.short}</span>
@@ -67,11 +68,10 @@ export function PromoBar() {
                 // Phones: a small red button (it replaces the sticky Book a Call bar while the offer runs)
                 'rounded-lg bg-red-600 px-2 py-1.5 text-on-red hover:bg-red-700',
                 // Desktop: an inline red link
-                'md:ml-[0.2em] md:rounded-none md:bg-transparent md:p-0 md:text-red-400 md:hover:bg-transparent md:hover:underline md:hover:underline-offset-4',
+                'md:ml-[0.2em] md:rounded-none md:bg-transparent md:p-0 md:text-red-500 md:hover:bg-transparent md:hover:underline md:hover:underline-offset-4',
               )}
             >
-              <span className="md:hidden">Claim</span>
-              <span className="hidden md:inline">Claim it</span>
+              Claim
               <ChevronRight className="h-[1em] w-[1em] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </p>

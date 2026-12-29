@@ -69,7 +69,7 @@ export function trackAuditClick(location: CtaLocation) {
   trackEvent('audit_cta_click', { location })
 }
 
-/** A "Book a Call" button or link to /start (also the offer bar's "Claim it") */
+/** A "Book a Call" button or link to /start (also the offer bar's "Claim") */
 export function trackStartClick(location: CtaLocation) {
   trackEvent('start_project_click', { location })
 }

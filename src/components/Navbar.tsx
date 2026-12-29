@@ -40,7 +40,7 @@ export function Navbar() {
         className={cn(
           // No backdrop-blur on purpose: Chrome re-draws a blurred bar when scrolling stops (under the fixed
           // grain overlay), and it flickered in and out over the hero screenshots. A near-solid background
-          // instead (same reason PromoBar is solid)
+          // instead (same reason PromoBar has no blur)
           'w-full rounded-2xl px-5 py-3 transition-[background-color,border-color,box-shadow] duration-300',
           scrolled
             ? 'bg-zinc-950/95 border border-white/10 shadow-2xl shadow-black/50'

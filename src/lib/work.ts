@@ -1,4 +1,6 @@
 // Featured projects on the homepage ("See Our Work" scrolls here). Two or three projects.
+import aetherComfort800 from '@/assets/images/work/aether-comfort-800.webp'
+import aetherComfort1600 from '@/assets/images/work/aether-comfort-1600.webp'
 import crWindowCleaners800 from '@/assets/images/work/cr-window-cleaners-800.webp'
 import crWindowCleaners1600 from '@/assets/images/work/cr-window-cleaners-1600.webp'
 import dallahBefore800 from '@/assets/images/work/dallah-coffee-before-800.webp'
@@ -38,7 +40,19 @@ export interface WorkProject {
   }
 }
 
+// Order = the home hero's screenshots: left, middle (in front), right
 export const work: WorkProject[] = [
+  {
+    name: 'Aether Comfort Heating & Air',
+    type: 'Heating and cooling, Kansas City',
+    url: '[AETHER COMFORT URL]',
+    image: {
+      src: aetherComfort1600,
+      srcSet: `${aetherComfort800} 800w, ${aetherComfort1600} 1600w`,
+      alt: 'Aether Comfort Heating & Air homepage: a "Same-day HVAC repair in Kansas City" headline over a photo of a technician working on an AC unit, with a Call Now button and a quick estimate form',
+    },
+    concept: true,
+  },
   {
     name: 'Dallah Coffee Co.',
     type: 'Coffee cart catering, Kansas City',
@@ -104,12 +118,6 @@ export const work: WorkProject[] = [
       srcSet: `${crWindowCleaners800} 800w, ${crWindowCleaners1600} 1600w`,
       alt: 'C&R Window Cleaners homepage: a large monogram logo over a photo of reflective office windows, with a Get a Free Quote button',
     },
-  },
-  {
-    name: '[PROJECT NAME]',
-    type: '[PROJECT TYPE]',
-    url: '[PROJECT URL]',
-    concept: true,
   },
 ]
 

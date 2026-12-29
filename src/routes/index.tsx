@@ -67,8 +67,9 @@ function HeroSection() {
       <SpaceBackground />
 
       <div className="section-container relative z-10 flex w-full flex-col items-center pt-[calc(6.5rem+var(--promo-h))] text-center sm:pt-[calc(10rem+var(--promo-h))]">
-        {/* The pill is the page's h1 (the search phrase); the big headline below is styled text */}
-        <h1 className="mb-6 inline-flex items-center rounded-full border border-white/25 bg-zinc-900/70 px-3.5 py-1.5 whitespace-nowrap font-mono text-[0.625rem] font-medium uppercase tracking-[0.1em] sm:tracking-[0.18em] text-zinc-200  backdrop-blur-sm sm:mb-12 sm:px-5 sm:py-2 sm:text-xs">
+        {/* The pill is the page's h1 (the search phrase); the big headline below is styled text. No
+            backdrop-blur: the starfield behind it redraws every frame, so Chrome would re-blur nonstop */}
+        <h1 className="mb-6 inline-flex items-center rounded-full border border-white/25 bg-zinc-900/85 px-3.5 py-1.5 whitespace-nowrap font-mono text-[0.625rem] font-medium uppercase tracking-[0.1em] sm:tracking-[0.18em] text-zinc-200 sm:mb-12 sm:px-5 sm:py-2 sm:text-xs">
           The Best Web Design in Kansas City
         </h1>
         <p className="max-sm:leading-[1.12] mx-auto font-display text-[clamp(2.125rem,7vw,5.25rem)] font-semibold leading-[0.95] tracking-normal text-white">
@@ -88,10 +89,14 @@ function HeroSection() {
 
       <HeroShots />
     </section>
-    {/* Room for the half of the screenshots that hangs below the hero (same widths as HeroShots' negative
-        margin). Transparent like the Who we are section below, so the page grid starts at the middle of
+    {/* Room for the half of the screenshots that hangs below the hero (same widths as HeroShots' max width
+        and negative margin). Transparent like the Who we are section below, so the page grid starts at the middle of
         the screenshots */}
-    <div aria-hidden="true" className="border-t border-white/10 pt-[23.75%] sm:pt-[16.25%] lg:pt-[15%]" />
+    <div aria-hidden="true" className="border-t border-white/10">
+      <div className="mx-auto max-w-[90.4rem]">
+        <div className="pt-[23.75%] sm:pt-[16.25%] lg:pt-[15%]" />
+      </div>
+    </div>
     {/* Phones: the button sits under the screenshots (z-30 keeps it above the middle screenshot's big shadow) */}
     <div className="section-container relative z-30 pt-6 sm:hidden [@media(max-height:700px)]:hidden">
       <HeroButton className="w-full" />
@@ -116,17 +121,20 @@ function HeroShots() {
   const side = 'absolute top-1/2 z-10 w-[64%] -translate-y-1/2 shadow-2xl shadow-black/60 sm:w-[42%] lg:w-[38%]'
 
   return (
-    // The negative bottom margin is half the middle window's height (its width x 10/16 / 2, as a % of the row's
+    // The max width keeps the outer edges of the side windows (84% of it from lg up) inside the header's width
+    // (76rem) on big screens; the spacer after the hero uses the same one. The negative bottom margin is half the middle window's height (its width x 10/16 / 2, as a % of the row's
     // width), so the hero, and its starfield, ends halfway down the screenshots
-    <div className="relative z-20 mt-8 -mb-[23.75%] px-4 sm:mt-16 sm:px-0 sm:-mb-[16.25%] lg:-mb-[15%]">
-      <Shot project={left} className={cn(frame, side, 'left-4 sm:left-[4%] lg:left-[8%]')} decorative={projects.length < 1} />
-      <Shot
-        project={middle}
-        className={cn(frame, 'relative z-20 mx-auto w-[78%] shadow-[0_30px_90px_-10px_rgba(0,0,0,0.9)] sm:w-[52%] lg:w-[48%]')}
-        decorative={projects.length < 2}
-        priority
-      />
-      <Shot project={right} className={cn(frame, side, 'right-4 sm:right-[4%] lg:right-[8%]')} decorative={projects.length < 3} />
+    <div className="mx-auto max-w-[90.4rem]">
+      <div className="relative z-20 mt-8 -mb-[23.75%] px-4 sm:mt-16 sm:px-0 sm:-mb-[16.25%] lg:-mb-[15%]">
+        <Shot project={left} className={cn(frame, side, 'left-4 sm:left-[4%] lg:left-[8%]')} decorative={projects.length < 1} />
+        <Shot
+          project={middle}
+          className={cn(frame, 'relative z-20 mx-auto w-[78%] shadow-[0_30px_90px_-10px_rgba(0,0,0,0.9)] sm:w-[52%] lg:w-[48%]')}
+          decorative={projects.length < 2}
+          priority
+        />
+        <Shot project={right} className={cn(frame, side, 'right-4 sm:right-[4%] lg:right-[8%]')} decorative={projects.length < 3} />
+      </div>
     </div>
   )
 }
@@ -149,7 +157,7 @@ function Shot({ project, className, decorative, priority = false }: { project: W
       <img
         src={image.src}
         srcSet={image.srcSet}
-        sizes="(min-width: 640px) 52vw, 78vw"
+        sizes="(min-width: 1447px) 695px, (min-width: 640px) 52vw, 78vw"
         // A repeated project (filling a slot) is decoration: don't read it twice
         alt={decorative ? '' : image.alt}
         width={1600}
@@ -382,7 +390,7 @@ function CaseStudySection() {
             <Link
               to="/start"
               onClick={() => trackStartClick('case_study')}
-              className="group inline-flex items-center gap-2 self-start text-sm font-semibold uppercase tracking-[0.18em] text-red-400 transition-colors hover:text-red-300"
+              className="group inline-flex items-center gap-2 self-start text-sm font-semibold uppercase tracking-[0.18em] text-red-500 transition-colors hover:text-red-400"
             >
               Book a Call
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -415,7 +423,7 @@ function FaqSection() {
       {/* Phones: no bottom padding, and the last question has no line, so the list runs right into the next section */}
       <div className="section-container relative grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-red-400 sm:text-sm">FAQ</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-red-500 sm:text-sm">FAQ</p>
           <h2 className="max-sm:leading-[1.12] mt-4 font-display text-[1.875rem] font-semibold leading-[1] tracking-tight text-white sm:text-5xl">
             Frequently asked questions
           </h2>
@@ -425,7 +433,7 @@ function FaqSection() {
           <Link
             to="/start"
             onClick={() => trackStartClick('faq')}
-            className="group mt-6 inline-flex items-center gap-1.5 font-medium text-red-400 transition-colors hover:text-red-300"
+            className="group mt-6 inline-flex items-center gap-1.5 font-medium text-red-500 transition-colors hover:text-red-400"
           >
             Book a call
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
