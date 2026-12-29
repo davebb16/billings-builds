@@ -106,7 +106,7 @@ function PrivacyPolicyPage() {
             <h1 className="max-sm:leading-[1.12] text-[1.875rem] sm:text-5xl font-bold text-white tracking-tight mb-4">
               Privacy Policy
             </h1>
-            <p className="text-zinc-500 text-sm">Last updated December 28, 2026</p>
+            <p className="text-zinc-500 text-sm">Last updated December 29, 2026</p>
           </div>
 
           <div className="space-y-8">
@@ -165,13 +165,14 @@ function PrivacyPolicyPage() {
                 </SummaryPoint>
                 <SummaryPoint label="How do we process your information?">
                   We process your information to respond to your inquiries, communicate with you
-                  about potential or ongoing engagements, and understand how visitors use our
-                  website so we can improve it.
+                  about potential or ongoing engagements, understand how visitors use our website so
+                  we can improve it, and measure how well our ads work.
                 </SummaryPoint>
                 <SummaryPoint label="In what situations and with which parties do we share personal information?">
                   We share your information with EmailJS to deliver contact form submissions to us
-                  and with Google Analytics to measure website usage, and may share it in connection
-                  with a business transfer. We do not sell your data. Learn more in Section 3.
+                  and with Google to measure website usage and the results of our ads (Google
+                  Analytics and Google Ads), and may share it in connection with a business transfer.
+                  We do not sell your data. Learn more in Section 3.
                 </SummaryPoint>
                 <SummaryPoint label="How do we keep your information safe?">
                   We have adequate organizational and technical processes in place to protect your
@@ -286,7 +287,14 @@ function PrivacyPolicyPage() {
                 <p className="mt-3">
                   When you submit our contact form, we record that a submission happened along with
                   the type of business and budget range you selected. We do not send your name, email
-                  address, phone number, or message to Google Analytics.
+                  address, phone number, or message to Google Analytics or Google Ads.
+                </p>
+                <p className="mt-3">
+                  <strong className="text-zinc-300">Google Ads.</strong> We advertise on Google. If you
+                  click one of our ads, Google adds an identifier to the link that brings you to our
+                  website. Google uses that identifier and cookies to tell us whether an ad click led to
+                  an action on our website, such as submitting a form or booking a call. The reports we
+                  see do not tell us who you are.
                 </p>
                 <p className="mt-3">
                   To save you from typing the same details twice, our forms remember the name,
@@ -304,8 +312,8 @@ function PrivacyPolicyPage() {
                 <p>
                   <em>
                     In Short: We process your information to respond to your inquiries,
-                    communicate with you about potential or ongoing engagements, and improve our
-                    website.
+                    communicate with you about potential or ongoing engagements, improve our
+                    website, and measure our advertising.
                   </em>
                 </p>
                 <p className="mt-3">
@@ -323,11 +331,18 @@ function PrivacyPolicyPage() {
                     We use aggregated Google Analytics data to see which pages are visited, how
                     people find us, and which parts of the site lead to inquiries.
                   </BulletItem>
+                  <BulletItem>
+                    <strong className="text-zinc-300">To measure our advertising.</strong> We use Google
+                    Ads and Google Analytics to see which of our ads lead to inquiries and booked
+                    calls, and to improve how our ad budget is spent. This includes Google's automated
+                    bidding, which uses those results to decide when to show our ads.
+                  </BulletItem>
                 </ul>
                 <p className="mt-3">
-                  We do not use your information for targeted advertising, fraud scoring, or
-                  profiling, and we do not combine analytics data with the details you submit
-                  through our contact form.
+                  We do not use your visit to our website to show you ads on other websites (also called
+                  remarketing), and we do not upload customer lists to Google Ads. We do not use your
+                  information for fraud scoring or profiling, and we do not combine analytics or
+                  advertising data with the details you submit through our contact form.
                 </p>
               </Section>
 
@@ -338,8 +353,8 @@ function PrivacyPolicyPage() {
                 <p>
                   <em>
                     In Short: We share your information with EmailJS to deliver your form
-                    submission to us and with Google Analytics to measure website usage, and may
-                    share it in the event of a business transfer. We do not sell your data.
+                    submission to us and with Google to measure website usage and the results of our
+                    ads, and may share it in the event of a business transfer. We do not sell your data.
                   </em>
                 </p>
                 <p className="mt-3">
@@ -420,6 +435,21 @@ function PrivacyPolicyPage() {
                       Google Analytics Opt-out Browser Add-on
                     </a>
                     .
+                  </BulletItem>
+                  <BulletItem>
+                    <strong className="text-zinc-300">Advertising Measurement with Google Ads.</strong>{' '}
+                    When an ad click leads to a form submission or a booked call, that result is
+                    shared with Google Ads, provided by Google LLC. It does not include your name,
+                    email address, phone number, or message. You can control the ads Google shows you in{' '}
+                    <a
+                      href="https://myadcenter.google.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-red-400 hover:text-red-300 transition-colors"
+                    >
+                      Google's My Ad Center
+                    </a>
+                    , and you can prevent this measurement by blocking cookies in your browser.
                   </BulletItem>
                   <BulletItem>
                     <strong className="text-zinc-300">Business Transfers.</strong> We may share or
@@ -523,8 +553,8 @@ function PrivacyPolicyPage() {
                 <p className="mt-3">
                   <strong className="text-zinc-300">Legal basis for processing:</strong> We process
                   your personal information on the basis of <em>legitimate interest</em> — specifically,
-                  our legitimate interest in responding to your project inquiry and in understanding
-                  how our website is used. You may object to
+                  our legitimate interest in responding to your project inquiry, in understanding
+                  how our website is used, and in measuring our advertising. You may object to
                   this processing at any time by contacting us, in which case we will cease
                   processing your information for that purpose.
                 </p>
@@ -632,8 +662,9 @@ function PrivacyPolicyPage() {
                   </BulletItem>
                 </ul>
                 <p className="mt-3 text-zinc-500 text-xs italic">
-                  Note: We do not engage in targeted advertising, the sale of personal data, or
-                  profiling. The opt-out right above is listed for completeness as required by
+                  Note: We use Google Ads to measure the results of our own ads (see Section 3). We do
+                  not engage in targeted advertising based on your activity across other websites, the
+                  sale of personal data, or profiling. The opt-out right above is listed for completeness as required by
                   applicable state law.
                 </p>
 
@@ -706,8 +737,9 @@ function PrivacyPolicyPage() {
                 </p>
                 <div className="mt-4 p-5 rounded-xl bg-white/4 border border-white/8 text-zinc-300">
                   <p className="font-medium text-white">Billings Builds LLC</p>
-                  <p>21950 215th St</p>
-                  <p>Gallatin, MO 64640</p>
+                  <p>c/o Registered Agents Inc.</p>
+                  <p>117 South Lexington Street, Ste 100</p>
+                  <p>Harrisonville, MO 64701</p>
                   <p>United States</p>
                 </div>
               </Section>

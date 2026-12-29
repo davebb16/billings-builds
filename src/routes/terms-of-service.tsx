@@ -26,7 +26,7 @@ function TermsOfServicePage() {
               Terms of Service
             </h1>
             <p className="text-zinc-500 text-sm">
-              Effective May 27, 2026 &nbsp;·&nbsp; Last updated May 27, 2026
+              Effective May 27, 2026 &nbsp;·&nbsp; Last updated December 29, 2026
             </p>
           </div>
 
@@ -322,7 +322,10 @@ function TermsOfServicePage() {
               </p>
               <div className="mt-4 p-5 rounded-xl bg-white/4 border border-white/8">
                 <p className="text-white font-medium">Billings Builds LLC</p>
-                <p className="text-zinc-400 text-sm mt-1">21950 215th St, Gallatin, MO 64640</p>
+                <p className="text-zinc-400 text-sm mt-1">c/o Registered Agents Inc.</p>
+                <p className="text-zinc-400 text-sm mt-1">
+                  117 South Lexington Street, Ste 100, Harrisonville, MO 64701
+                </p>
               </div>
               <p className="mt-6 text-zinc-600 text-xs">
                 Have a project in mind?{' '}
