@@ -1,5 +1,6 @@
 import { useMobileActionBarVisible } from '@/hooks/useMobileActionBarVisible'
-import { cn } from '@/lib/utils'
+import { cn, isLiveUrl } from '@/lib/utils'
+import { BBB_PROFILE_URL, BBB_SEAL_SRC } from '@/lib/contactInfo'
 import { Link } from '@tanstack/react-router'
 import { siFacebook, siInstagram, siTiktok, siX, type SimpleIcon } from 'simple-icons'
 
@@ -45,7 +46,24 @@ export function Footer() {
   return (
     <footer className={cn('border-t border-white/8', barVisible && 'pb-20 md:pb-0')}>
       <div className="section-container flex flex-col items-center gap-6 py-10 text-sm text-zinc-500 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <span className="order-last lg:order-none lg:justify-self-start">© {__BUILD_YEAR__} Billings Builds LLC</span>
+        {/* Far left: BBB's official seal (loaded from BBB and linked to our profile, as their seal code requires),
+            then the copyright */}
+        <div className="order-last flex items-center gap-8 lg:order-none lg:justify-self-start">
+          {isLiveUrl(BBB_PROFILE_URL) && (
+            <a href={`${BBB_PROFILE_URL}/#sealclick`} target="_blank" rel="nofollow noopener noreferrer" className="shrink-0">
+              <img
+                src={BBB_SEAL_SRC}
+                alt="Billings Builds, LLC BBB Business Review"
+                width={69}
+                height={145}
+                loading="lazy"
+                decoding="async"
+                className="h-20 w-auto"
+              />
+            </a>
+          )}
+          <span>© {__BUILD_YEAR__} Billings Builds LLC</span>
+        </div>
 
         <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
           {footerLinks.map(({ to, label }) => (
