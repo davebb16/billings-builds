@@ -46,14 +46,14 @@ const comparison = [
   },
   {
     label: 'Design',
-    problem: 'Many established designers are building websites that still look like they were built in 2005. They damage your company’s image, and as a result, bring in less customers.',
+    problem: 'Many established designers are building websites that still look like they were built in 2005. They damage your company’s image, and as a result, bring in fewer customers.',
     us: 'Every website is built with the latest web standards in mind, so you get a modern, custom design that makes your company look as good as your work. It loads fast and is optimized to be shown more often on Google and AI searches.',
   },
   {
     label: 'Attention to detail',
     problem:
       'Cheap sites thrown together with basic templates or AI, with little strategy or attention to detail. They do a poor job generating leads and they hurt your image.',
-    us: 'We plan your entire site around getting you more calls. Our sites are visually stricking and modern. Each one is built from scratch for your unique needs.',
+    us: 'We plan your entire site around getting you more calls. Our sites are visually striking and modern. Each one is built from scratch for your unique needs.',
   },
 ]
 
@@ -205,7 +205,7 @@ function ProblemSection() {
             Choosing the wrong web designer is an <span className="text-red-500">expensive mistake.</span>
           </p>
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-          We hear it often: a business owner spent thousands of dollars on a website. They waited months. The result? A website that brings in less customers, or a dated site that looks like it was made twenty years ago. Here's what we do help Kansas City businesses avoid that mistake.
+          We hear it often: a business owner spent thousands of dollars on a website. They waited months. The result? A website that brings in fewer customers, or a dated site that looks like it was made twenty years ago. Here's what we do to help Kansas City businesses avoid that mistake.
           </p>
         </div>
         </div>

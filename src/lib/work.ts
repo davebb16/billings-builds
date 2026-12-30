@@ -74,7 +74,7 @@ export const work: WorkProject[] = [
       intro: [
         'Dallah Coffee Co. is a family-owned mobile coffee catering business based out of Kansas City. After they requested a new site, we audited their original Squarespace site, and found clear issues with accessibility, SEO, performance, and conversion. We designed, built, and launched their fully custom site in under a week.'
       ],
-      caption: 'Before: screenshot taken after Ahmad reahed out. After: the live site at dallahcoffeeco.com, December 2026.',
+      caption: 'Before: screenshot taken after Ahmad reached out. After: the live site at dallahcoffeeco.com, December 2026.',
       // Word for word from Ahmad's review on our Google Business Profile
       review: {
         author: 'Ahmad',

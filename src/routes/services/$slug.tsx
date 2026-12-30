@@ -178,7 +178,7 @@ function FaqSection({ service }: { service: Service }) {
             Common Questions
           </h2>
           <p className="mt-6 max-w-sm text-lg leading-relaxed text-zinc-400">
-          Answers to the our most frequent questions. Have 
+          Answers to our most frequent questions. Have 
   another question? Send it below and talk it 
   over with an expert.
           </p>
